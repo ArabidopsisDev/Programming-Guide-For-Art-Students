@@ -1,0 +1,29 @@
+{
+  "reference_pdf_pages": 56,
+  "rule": "One visual composition in the Word/PDF reference equals one HTML figure. Drawing-layer annotations are preserved with PDF crops; formulas remain MathML in the text flow.",
+  "figures": [
+    {"label": "图1.1", "pages": [5], "asset": "figure-word-1-1.png", "mode": "pdf_crop", "checked": true},
+    {"label": "图1.2", "pages": [7, 8], "asset": "figure-word-1-2.png", "mode": "stitched_pdf_crop", "checked": true},
+    {"label": "挑战已完成提示", "pages": [18], "asset": "figure-4d9786f1d30c.png", "mode": "embedded_image", "checked": true},
+    {"label": "图2.5", "pages": [23], "asset": "figure-d3e3db6926ca.png", "mode": "embedded_image", "checked": true},
+    {"label": "重力练习示意图", "pages": [24], "asset": "figure-word-gravity.png", "mode": "pdf_crop", "checked": true},
+    {"label": "图3.1", "pages": [35], "asset": "figure-18df82c03758.jpg", "mode": "embedded_image", "checked": true},
+    {"label": "宝箱品质练习图", "pages": [38], "asset": "figure-word-treasure-grade.png", "mode": "pdf_crop", "checked": true},
+    {"label": "极值点函数图", "pages": [40], "asset": "figure-1ca741122399.png", "mode": "embedded_image", "checked": true},
+    {"label": "图4.1", "pages": [43], "asset": "figure-a541440df802.png", "mode": "embedded_image", "checked": true},
+    {"label": "图4.2", "pages": [43], "asset": "figure-word-4-2.png", "mode": "pdf_crop", "checked": true},
+    {"label": "图4.3", "pages": [45, 46], "asset": "figure-word-4-3.png", "mode": "stitched_pdf_crop", "checked": true},
+    {"label": "图4.4", "pages": [47], "asset": "figure-d7e97264790b.png", "mode": "embedded_image", "checked": true},
+    {"label": "图4.5", "pages": [49], "asset": "figure-b573db08b8ec.png", "mode": "embedded_image", "checked": true},
+    {"label": "图4.6 字符串分割", "pages": [50], "asset": "figure-word-4-6-split.png", "mode": "pdf_crop", "checked": true},
+    {"label": "图4.6 字符串拼接", "pages": [51], "asset": "figure-word-4-6-join.png", "mode": "pdf_crop", "checked": true},
+    {"label": "难度提示框", "pages": [53], "asset": "figure-ee867d04e364.png", "mode": "embedded_image", "checked": true},
+    {"label": "CR400AF 示例图", "pages": [53], "asset": "figure-3758c2679bae.png", "mode": "deduplicated_embedded_image", "checked": true},
+    {"label": "图4.7 车厢插入", "pages": [53], "asset": "figure-word-4-7-simple.png", "mode": "pdf_crop", "checked": true},
+    {"label": "图4.7 插入过程", "pages": [54], "asset": "figure-word-4-7-process.png", "mode": "pdf_crop", "checked": true},
+    {"label": "图4.8", "pages": [54], "asset": "figure-word-4-8.png", "mode": "pdf_crop", "checked": true},
+    {"label": "链表比喻表情图", "pages": [54], "asset": "figure-c59ca50e0e76.png", "mode": "embedded_image", "checked": true},
+    {"label": "图4.9", "pages": [55], "asset": "figure-word-4-9.png", "mode": "pdf_crop", "checked": true},
+    {"label": "图4.10", "pages": [56], "asset": "figure-word-4-10.png", "mode": "pdf_crop", "checked": true}
+  ]
+}

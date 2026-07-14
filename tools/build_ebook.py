@@ -26,6 +26,10 @@ from PIL import Image
 SOURCE = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
 JXR_DECODER = Path(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else None
+TRANSLATION_FILE = OUT / "translations" / "en.json"
+TRANSLATION_DATA = json.loads(TRANSLATION_FILE.read_text(encoding="utf-8")) if TRANSLATION_FILE.exists() else {"translations": {}}
+EN_TRANSLATIONS = TRANSLATION_DATA.get("translations", {})
+MISSING_TRANSLATIONS: set[str] = set()
 
 FORMULAS = {
     "54530ed22898": {
@@ -45,6 +49,46 @@ FORMULAS = {
         "html": '<math display="block"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>A</mi><mi mathvariant="normal">cos</mi><mo>(</mo><mi>ω</mi><mi>x</mi><mo>+</mo><mi>φ</mi><mo>)</mo><mo>,</mo><mspace width=".7em"/><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>k</mi><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mspace width=".7em"/><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal">max</mi><mo>{</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>,</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo></math>',
     },
 }
+
+IMAGE_PATH_ALIASES = {
+    # Word stores these two train diagrams as overlapping PNG/JPEG-XR layers.
+    # Keep the clean PNG once instead of publishing both layers in sequence.
+    "assets/images/figure-26ffc0f10bc1.png": "assets/images/figure-3758c2679bae.png",
+}
+
+FIGURE_PATH_OVERRIDES = {
+    # These figures contain Word drawing-layer annotations. The complete
+    # composition is cropped from the PDF reference instead of reconstructing
+    # it from the embedded bitmap fragments.
+    40: ["assets/images/figure-word-1-1.png"],
+    44: ["assets/images/figure-word-1-2.png"],
+    45: [],
+    237: ["assets/images/figure-word-treasure-grade.png"],
+    291: ["assets/images/figure-word-4-3.png"],
+    293: [],
+    341: ["assets/images/figure-word-4-7-simple.png"],
+    343: ["assets/images/figure-word-4-7-process.png"],
+    346: ["assets/images/figure-word-4-8.png"],
+    348: ["assets/images/figure-word-4-9.png"],
+}
+
+CAPTION_FIGURE_PATHS = {
+    "图4.2 顺序表结构": ["assets/images/figure-word-4-2.png"],
+    "图4.6字符串的分割": ["assets/images/figure-word-4-6-split.png"],
+    "图4.6字符串的拼接": ["assets/images/figure-word-4-6-join.png"],
+    "图4.10 插入过程与数组的相应关系": ["assets/images/figure-word-4-10.png"],
+}
+
+POST_PARAGRAPH_FIGURES = {
+    150: {"paths": ["assets/images/figure-word-gravity.png"], "caption": ""},
+    # In Word this reaction image is floated beside the paragraph following
+    # Figure 4.8; its anchor happens to live in the caption paragraph.
+    347: {"paths": ["assets/images/figure-c59ca50e0e76.png"], "caption": ""},
+}
+
+# Text that is part of a cropped Word drawing layer and would otherwise appear
+# twice in HTML (once as body text and once inside the complete figure).
+SUPPRESSED_PARAGRAPH_INDICES = {327}
 
 
 @dataclass
@@ -162,6 +206,17 @@ def linked_text(text: str) -> str:
     return pattern.sub(r'<a href="\1" rel="noreferrer">\1</a>', escaped).replace("\n", "<br>")
 
 
+def english_text(text: str) -> str:
+    if not re.search(r"[\u3400-\u9fff]", text):
+        return text
+    key = hashlib.sha256(text.encode("utf-8")).hexdigest()[:20]
+    item = EN_TRANSLATIONS.get(key, {})
+    if item.get("source") == text and item.get("en"):
+        return str(item["en"])
+    MISSING_TRANSLATIONS.add(text)
+    return "Translation pending."
+
+
 CSHARP_KEYWORDS = {
     "abstract", "as", "base", "break", "case", "catch", "checked", "class", "const", "continue",
     "default", "delegate", "do", "else", "enum", "event", "explicit", "extern", "false", "finally",
@@ -212,8 +267,17 @@ def formula_markup(formula_id: str, display: str = "inline") -> str:
     )
 
 
-def paragraph_html(text: str, formulas: list[str]) -> str:
+def paragraph_html(text: str, formulas: list[str], language: str = "zh") -> str:
     if formulas == ["54530ed22898", "bf9ce9a46eae"]:
+        if language == "en":
+            cleaned = text.replace("given by , taking .", "given by", 1)
+            marker = "given by"
+            if marker in cleaned:
+                before, after = cleaned.split(marker, 1)
+                return (
+                    f'{linked_text(before + marker)} {formula_markup(formulas[0])}, '
+                    f'taking {formula_markup(formulas[1])}.{linked_text(after)}'
+                )
         before, _, rest = text.partition("关系式为")
         rest = rest.replace("，取。", "", 1)
         return (
@@ -221,6 +285,12 @@ def paragraph_html(text: str, formulas: list[str]) -> str:
             f'取 {formula_markup(formulas[1])}。{linked_text(rest)}'
         )
     if formulas == ["eb6d4cd61bb6"]:
+        if language == "en":
+            cleaned = text.replace("that: .", "that:", 1)
+            marker = "that:"
+            if marker in cleaned:
+                before, after = cleaned.split(marker, 1)
+                return f'{linked_text(before + marker)} {formula_markup(formulas[0])}.{linked_text(after)}'
         cleaned = text.replace("德·摩根定律指出：。", "德·摩根定律指出：", 1)
         marker = "德·摩根定律指出："
         if marker in cleaned:
@@ -327,6 +397,7 @@ def image_paths(paragraph: Paragraph, images_dir: Path) -> list[str]:
                 ids.append(rid)
                 ext = image_extension(getattr(part, "content_type", ""), Path(str(getattr(part, "partname", ""))).suffix)
                 path = save_image(part.blob, ext, images_dir)
+                path = IMAGE_PATH_ALIASES.get(path, path)
                 if path not in paths:
                     paths.append(path)
     return paths
@@ -339,10 +410,10 @@ def parse_document() -> None:
     images.mkdir(parents=True, exist_ok=True)
     paragraph_index = -1
     active_section: Section | None = None
-    next_text: dict[int, str] = {}
+    next_nonempty: dict[int, tuple[int, str]] = {}
     nonempty = [(i, p.text.strip()) for i, p in enumerate(doc.paragraphs) if p.text.strip()]
     for pos, (index, _) in enumerate(nonempty):
-        next_text[index] = nonempty[pos + 1][1] if pos + 1 < len(nonempty) else ""
+        next_nonempty[index] = nonempty[pos + 1] if pos + 1 < len(nonempty) else (-1, "")
 
     for item in iter_block_items(doc):
         if isinstance(item, Paragraph):
@@ -352,36 +423,56 @@ def parse_document() -> None:
                 active_section = section
             if active_section is None or section is None or paragraph_index in active_section.skip_indices:
                 continue
+            if paragraph_index in SUPPRESSED_PARAGRAPH_INDICES:
+                continue
             text = paragraph_text(item)
             paths = image_paths(item, images)
-            formulas: list[str] = []
-            if paths:
-                next_caption = next_text.get(paragraph_index, "")
-                caption = text if re.match(r"^(图|清单)\s*\d", text) else next_caption
-                if not re.match(r"^(图|清单)\s*\d", caption):
-                    caption = "原书插图"
-                for path in paths:
-                    if path.startswith("formula:"):
-                        formulas.append(path.split(":", 1)[1])
-                    else:
-                        active_section.blocks.append({"kind": "image", "path": path, "caption": caption})
-                        active_section.image_count += 1
-                if not text and not formulas:
-                    continue
-            if not text and not formulas:
+            if paragraph_index in FIGURE_PATH_OVERRIDES:
+                paths = FIGURE_PATH_OVERRIDES[paragraph_index]
+            if text in CAPTION_FIGURE_PATHS:
+                paths = CAPTION_FIGURE_PATHS[text]
+            formulas = [path.split(":", 1)[1] for path in paths if path.startswith("formula:")]
+            image_group = [path for path in paths if not path.startswith("formula:")]
+            is_caption = bool(re.match(r"^图\s*\d", text))
+            next_index, next_text = next_nonempty.get(paragraph_index, (-1, ""))
+            next_is_caption = bool(re.match(r"^图\s*\d", next_text))
+            caption = text if is_caption else (next_text if next_is_caption else "")
+
+            if not text and not formulas and not image_group:
                 continue
-            num_id = None
-            if item._p.pPr is not None and item._p.pPr.numPr is not None and item._p.pPr.numPr.numId is not None:
-                num_id = str(item._p.pPr.numPr.numId.val)
-            active_section.blocks.append({
-                "kind": "paragraph",
-                "text": text,
-                "style": item.style.name if item.style else "",
-                "numbered": item._p.pPr is not None and item._p.pPr.numPr is not None,
-                "num_id": num_id,
-                "formulas": formulas,
-            })
-            if not re.match(r"^(图|清单)\s*\d", text):
+
+            # Prose anchored to a floating image belongs before that image. A
+            # caption paragraph is consumed by the figure instead of emitted
+            # again as body text.
+            if (text and not is_caption) or formulas:
+                num_id = None
+                if item._p.pPr is not None and item._p.pPr.numPr is not None and item._p.pPr.numPr.numId is not None:
+                    num_id = str(item._p.pPr.numPr.numId.val)
+                active_section.blocks.append({
+                    "kind": "paragraph",
+                    "text": text,
+                    "style": item.style.name if item.style else "",
+                    "numbered": item._p.pPr is not None and item._p.pPr.numPr is not None,
+                    "num_id": num_id,
+                    "formulas": formulas,
+                })
+
+            if image_group:
+                previous = active_section.blocks[-1] if active_section.blocks else None
+                if is_caption and previous and previous.get("kind") == "image" and previous.get("caption") == caption:
+                    additions = [path for path in image_group if path not in previous["paths"]]
+                    previous["paths"].extend(additions)
+                else:
+                    additions = list(dict.fromkeys(image_group))
+                    active_section.blocks.append({"kind": "image", "paths": additions, "caption": caption})
+                active_section.image_count += len(additions)
+
+            injected = POST_PARAGRAPH_FIGURES.get(paragraph_index)
+            if injected:
+                active_section.blocks.append({"kind": "image", **injected})
+                active_section.image_count += len(injected["paths"])
+
+            if text and not is_caption:
                 active_section.text_chars += len(re.sub(r"\s+", "", text))
         elif isinstance(item, Table) and active_section is not None:
             block = table_to_block(item)
@@ -397,21 +488,30 @@ def parse_document() -> None:
 
 
 def render_table(rows: list[list[str]]) -> str:
+    def cell_html(cell: str) -> str:
+        translated = english_text(cell)
+        if translated == cell:
+            return linked_text(cell)
+        return (
+            f'<span class="lang-zh">{linked_text(cell)}</span>'
+            f'<span class="lang-en">{linked_text(translated)}</span>'
+        )
+
     if not rows:
         return ""
     if len(rows) == 1 and rows[0] and all(re.match(r"^【\d+】", cell.strip()) for cell in rows[0]):
         return '<div class="answer-strip" aria-label="填空参考答案">' + "".join(
-            f'<span class="answer-chip">{linked_text(cell)}</span>' for cell in rows[0]
+            f'<span class="answer-chip">{cell_html(cell)}</span>' for cell in rows[0]
         ) + "</div>"
     head = rows[0]
     body = rows[1:]
     parts = ['<div class="table-wrap"><table>']
     if len(rows) > 1:
-        parts.append("<thead><tr>" + "".join(f"<th scope=\"col\">{linked_text(cell)}</th>" for cell in head) + "</tr></thead>")
+        parts.append("<thead><tr>" + "".join(f"<th scope=\"col\">{cell_html(cell)}</th>" for cell in head) + "</tr></thead>")
     parts.append("<tbody>")
     data_rows = body if body else rows
     for row in data_rows:
-        parts.append("<tr>" + "".join(f"<td>{linked_text(cell)}</td>" for cell in row) + "</tr>")
+        parts.append("<tr>" + "".join(f"<td>{cell_html(cell)}</td>" for cell in row) + "</tr>")
     parts.append("</tbody></table></div>")
     return "".join(parts)
 
@@ -434,7 +534,7 @@ def render_blocks(section: Section) -> str:
                     list_open = False
                 if exercises_open:
                     parts.append("</section>")
-                parts.append('<section class="exercise-set"><div class="exercise-title"><span>练习题</span><small>Exercises</small></div>')
+                parts.append('<section class="exercise-set"><div class="exercise-title"><span class="lang-zh">练习题</span><span class="lang-en">Exercises</span></div>')
                 exercises_open = True
                 continue
             is_caption = bool(re.match(r"^(图|清单)\s*\d", text))
@@ -444,7 +544,10 @@ def render_blocks(section: Section) -> str:
                     list_open = False
                 parts.append('<blockquote class="quoted-passage">')
                 quote_open = True
-            content = paragraph_html(text, block.get("formulas", []))
+            translated = english_text(text)
+            content_zh = paragraph_html(text, block.get("formulas", []), "zh")
+            content_en = paragraph_html(translated, block.get("formulas", []), "en")
+            content = f'<span class="lang-zh">{content_zh}</span><span class="lang-en">{content_en}</span>'
             if block["numbered"]:
                 if not list_open:
                     parts.append('<ol class="book-list">')
@@ -472,10 +575,23 @@ def render_blocks(section: Section) -> str:
                     parts.append("</blockquote>")
                     quote_open = False
         elif block["kind"] == "image":
-            caption = html.escape(block["caption"] or "原书插图")
+            raw_caption = block.get("caption", "")
+            translated_caption = english_text(raw_caption) if raw_caption else ""
+            paths = block.get("paths", [])
+            images = []
+            for index, path in enumerate(paths, 1):
+                alt = raw_caption or "正文插图"
+                if len(paths) > 1:
+                    alt = f"{alt}（{index}/{len(paths)}）"
+                images.append(f'<img src="{path}" alt="{html.escape(alt)}" loading="lazy">')
+            figcaption = (
+                f'<figcaption><span class="lang-zh">{html.escape(raw_caption)}</span>'
+                f'<span class="lang-en">{html.escape(translated_caption)}</span></figcaption>'
+                if raw_caption else ""
+            )
             parts.append(
-                f'<figure class="book-figure"><img src="{block["path"]}" alt="{caption}" loading="lazy">'
-                f'<figcaption>{caption}</figcaption></figure>'
+                f'<figure class="book-figure" data-image-count="{len(paths)}">'
+                f'<div class="figure-stack">{"".join(images)}</div>{figcaption}</figure>'
             )
         elif block["kind"] == "code":
             parts.append(
@@ -502,7 +618,7 @@ def nav_links(current: str) -> str:
     parts = []
     for filename, zh, en, slug in links:
         active = " active" if slug == current else ""
-        draft = '<span class="nav-draft">编写中</span>' if next((s for s in SECTIONS if s.slug == slug and s.status == "draft"), None) else ""
+        draft = '<span class="nav-draft"><span class="lang-zh">编写中</span><span class="lang-en">Draft</span></span>' if next((s for s in SECTIONS if s.slug == slug and s.status == "draft"), None) else ""
         parts.append(
             f'<a class="toc-link{active}" href="{filename}" data-page="{slug}">'
             f'<span class="toc-zh">{zh}</span><span class="toc-en">{en}</span>{draft}</a>'
@@ -531,13 +647,13 @@ def page_shell(*, title: str, current: str, main: str, description: str, prev_li
   <a class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <header class="mobile-bar">
-    <a class="mobile-title" href="index.html">写给文科生的编程指南</a>
-    <button class="menu-button" type="button" aria-label="打开目录" aria-expanded="false">目录</button>
+    <a class="mobile-title" href="index.html"><span class="lang-zh">写给文科生的编程指南</span><span class="lang-en">A Programming Guide for Humanities Students</span></a>
+    <button class="menu-button" type="button" aria-label="打开目录" aria-expanded="false"><span class="lang-zh">目录</span><span class="lang-en">Menu</span></button>
   </header>
   <aside class="sidebar" aria-label="全书目录">
     <div class="sidebar-head">
-      <a href="index.html" class="book-mark"><span>写给文科生的</span><strong>编程指南</strong></a>
-      <p>Programming for Humanities Students</p>
+      <a href="index.html" class="book-mark"><span class="lang-zh">写给文科生的</span><strong class="lang-zh">编程指南</strong><span class="lang-en">A Programming Guide for</span><strong class="lang-en">Humanities Students</strong></a>
+      <p><span class="lang-zh">Programming for Humanities Students</span><span class="lang-en">写给文科生的编程指南</span></p>
     </div>
     <nav class="toc">{nav_links(current)}</nav>
     <div class="sidebar-controls">
@@ -550,7 +666,7 @@ def page_shell(*, title: str, current: str, main: str, description: str, prev_li
   </aside>
   <div class="sidebar-scrim" hidden></div>
   <main id="main" class="page-main">{main}{pager}
-    <footer class="site-footer"><span>Arabidopsis Zopiclone / 著</span><a href="LICENSE">AGPL-3.0</a></footer>
+    <footer class="site-footer"><span>Arabidopsis / <span class="lang-zh">著</span><span class="lang-en">Author</span></span><a href="LICENSE">AGPL-3.0</a></footer>
   </main>
 </body>
 </html>'''
@@ -563,9 +679,9 @@ def render_section_page(section: Section, position: int) -> str:
     header = f'''
 <article class="chapter">
   <header class="chapter-header">
-    <p class="chapter-kicker">{section.label_zh} <span>/ {section.label_en}</span></p>
-    <h1>{section.title_zh}</h1>
-    <p class="chapter-title-en">{section.title_en}</p>
+    <p class="chapter-kicker"><span class="lang-zh">{section.label_zh} / {section.label_en}</span><span class="lang-en">{section.label_en} / {section.label_zh}</span></p>
+    <h1><span class="lang-zh">{section.title_zh}</span><span class="lang-en">{section.title_en}</span></h1>
+    <p class="chapter-title-en"><span class="lang-zh">{section.title_en}</span><span class="lang-en">{section.title_zh}</span></p>
     <div class="chapter-summary"><span class="lang-zh">{section.summary_zh}</span><span class="lang-en">{section.summary_en}</span></div>
     <dl class="chapter-meta">
       <div><dt data-i18n="difficulty">难度</dt><dd><span class="lang-zh">{section.difficulty_zh}</span><span class="lang-en">{section.difficulty_en}</span></dd></div>
@@ -574,7 +690,6 @@ def render_section_page(section: Section, position: int) -> str:
       <div><dt data-i18n="illustrations">插图</dt><dd>{section.image_count}</dd></div>
     </dl>
     {status}
-    <p class="original-note">English navigation and chapter overview are enabled. The complete body text is preserved in its original Chinese.</p>
   </header>
   <div class="chapter-body">{render_blocks(section)}</div>
   <button class="completion-button" type="button" data-complete="{section.slug}"><span data-i18n="markComplete">标记本章已读</span></button>
@@ -595,29 +710,30 @@ def render_section_page(section: Section, position: int) -> str:
 
 def render_index() -> str:
     total_minutes = sum(section.read_minutes for section in SECTIONS if section.status == "published")
+    total_figures = sum(section.image_count for section in SECTIONS)
     cards = []
     for section in SECTIONS:
         draft = '<span class="card-status"><span class="lang-zh">编写中</span><span class="lang-en">Draft</span></span>' if section.status == "draft" else ""
         cards.append(f'''
 <a class="chapter-card" href="{section.filename}" data-search="{html.escape(section.label_zh + ' ' + section.label_en + ' ' + section.title_zh + ' ' + section.title_en)}">
-  <div class="card-top"><span>{section.label_zh}</span>{draft}</div>
-  <h2>{section.title_zh}</h2><p class="card-en">{section.title_en}</p>
+  <div class="card-top"><span class="lang-zh">{section.label_zh}</span><span class="lang-en">{section.label_en}</span>{draft}</div>
+  <h2><span class="lang-zh">{section.title_zh}</span><span class="lang-en">{section.title_en}</span></h2><p class="card-en"><span class="lang-zh">{section.title_en}</span><span class="lang-en">{section.title_zh}</span></p>
   <p class="card-summary"><span class="lang-zh">{section.summary_zh}</span><span class="lang-en">{section.summary_en}</span></p>
-  <div class="card-meta"><span><b data-i18n="difficulty">难度</b> {section.difficulty_zh}</span><span><b data-i18n="readingTime">阅读时间</b> {section.read_minutes} min</span><span><b data-i18n="exerciseTime">习题时间</b> {section.exercise_time_zh}</span></div>
+  <div class="card-meta"><span><b data-i18n="difficulty">难度</b> <span class="lang-zh">{section.difficulty_zh}</span><span class="lang-en">{section.difficulty_en}</span></span><span><b data-i18n="readingTime">阅读时间</b> {section.read_minutes} min</span><span><b data-i18n="exerciseTime">习题时间</b> <span class="lang-zh">{section.exercise_time_zh}</span><span class="lang-en">{section.exercise_time_en}</span></span></div>
 </a>''')
     main = f'''
 <section class="cover">
   <div class="cover-rule"></div>
   <p class="cover-edition">A PRACTICAL GUIDE · C# EDITION</p>
-  <h1>写给文科生的<br>编程指南</h1>
-  <p class="cover-en">A Programming Guide for Humanities Students</p>
+  <h1><span class="lang-zh">写给文科生的<br>编程指南</span><span class="lang-en">A Programming Guide<br>for Humanities Students</span></h1>
+  <p class="cover-en"><span class="lang-zh">A Programming Guide for Humanities Students</span><span class="lang-en">写给文科生的编程指南</span></p>
   <p class="cover-deck"><span class="lang-zh">从输入与输出开始，认真地把程序设计学明白。</span><span class="lang-en">Begin with input and output, then learn to understand how programs really work.</span></p>
-  <div class="cover-author"><span>Arabidopsis</span><small>著 / Author</small></div>
+  <div class="cover-author"><span>Arabidopsis</span><small><span class="lang-zh">著</span><span class="lang-en">Author</span></small></div>
   <a class="start-reading" href="preface.html"><span data-i18n="start">开始阅读</span><span aria-hidden="true">→</span></a>
 </section>
 <section class="contents-section">
   <div class="contents-head"><div><p>CONTENTS</p><h2 data-i18n="contents">章节目录</h2></div>
-    <div class="book-stats"><span>4 <small data-i18n="chapters">章</small></span><span>{total_minutes} <small data-i18n="minutes">分钟正文</small></span><span>54 <small data-i18n="media">项媒体</small></span></div>
+    <div class="book-stats"><span>4 <small data-i18n="chapters">章</small></span><span>{total_minutes} <small data-i18n="minutes">分钟正文</small></span><span>{total_figures} <small data-i18n="illustrations">幅插图</small></span></div>
   </div>
   <label class="chapter-search"><span class="sr-only">搜索章节</span><input type="search" id="chapter-search" placeholder="搜索章节 / Search chapters"></label>
   <div class="chapter-grid">{''.join(cards)}</div>
@@ -671,7 +787,7 @@ button, input { font: inherit; }
 .cover > * { min-width: 0; }
 .cover-rule { position: absolute; left: clamp(40px, 10vw, 150px); top: 11%; width: 46px; height: 5px; background: var(--accent); }
 .cover-edition { margin: 0 0 42px; color: var(--muted); font: 11px var(--sans); letter-spacing: .18em; }
-.cover h1 { margin: 0; max-width: 700px; font-size: clamp(48px, 7vw, 92px); font-weight: 600; line-height: 1.15; letter-spacing: .03em; }
+.cover h1 { margin: 0; max-width: 700px; font-size: clamp(48px, 7vw, 92px); font-weight: 600; line-height: 1.15; letter-spacing: .03em; overflow-wrap: break-word; }
 .cover-en { max-width: 100%; margin: 22px 0 0; color: var(--accent); font: italic clamp(17px, 2vw, 24px)/1.5 Georgia, serif; overflow-wrap: anywhere; }
 .cover-deck { max-width: 590px; margin: 44px 0 0; color: var(--muted); font-size: 17px; line-height: 2; }
 .cover-author { margin-top: 52px; display: flex; align-items: baseline; gap: 10px; font-family: var(--sans); }
@@ -700,11 +816,11 @@ button, input { font: inherit; }
 .card-meta { display: flex; flex-wrap: wrap; gap: 12px 18px; color: var(--muted); font: 11px var(--sans); }
 .card-meta b { color: var(--ink); font-weight: 500; margin-right: 3px; }
 .source-note { color: var(--muted); margin: 28px 0 0; font-size: 13px; line-height: 1.8; }
-.chapter { max-width: 870px; margin: 0 auto; padding: 90px 48px 30px; }
+.chapter { max-width: 870px; min-width: 0; margin: 0 auto; padding: 90px 48px 30px; }
 .chapter-header { position: relative; padding: 0 0 52px; border-bottom: 1px solid var(--ink); }
 .chapter-kicker { margin: 0 0 26px; color: var(--accent); font: 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
 .chapter-kicker span { color: var(--muted); }
-.chapter-header h1 { margin: 0; font-size: clamp(36px, 5.5vw, 62px); line-height: 1.24; font-weight: 600; letter-spacing: .01em; }
+.chapter-header h1 { margin: 0; max-width: 100%; font-size: clamp(36px, 5.5vw, 62px); line-height: 1.24; font-weight: 600; letter-spacing: .01em; overflow-wrap: break-word; }
 .chapter-title-en { margin: 16px 0 0; color: var(--muted); font: italic 18px/1.5 Georgia, serif; }
 .chapter-summary { max-width: 690px; margin: 32px 0 0; color: var(--muted); font-size: 16px; line-height: 1.9; }
 .chapter-meta { margin: 36px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
@@ -716,6 +832,7 @@ button, input { font: inherit; }
 [data-lang="en"] .original-note { display: block; }
 .chapter-body { padding-top: 50px; font-size: 17px; line-height: 2; }
 .chapter-body > p { margin: 0 0 1.15em; text-align: justify; text-justify: inter-ideograph; }
+[data-lang="en"] .chapter-body > p { text-align: left; overflow-wrap: anywhere; }
 .chapter-body a { color: var(--accent); text-underline-offset: 3px; }
 .chapter-body .caption { color: var(--muted); font-size: 13px; text-align: center; margin: -.4rem 0 1.7rem; }
 .chapter-body .answer { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 17px 20px; text-align: left; font-size: 15px; }
@@ -790,6 +907,7 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
   .cover { padding: 75px 26px 54px; justify-content: flex-start; }
   .cover-rule { left: 26px; top: 46px; }
   .cover h1 { font-size: 46px; }
+  [data-lang="en"] .cover h1 { font-size: 40px; letter-spacing: 0; overflow-wrap: anywhere; }
   .cover-en { font-size: 16px; }
   .cover-deck { margin-top: 30px; }
   .cover-author { margin-top: 36px; }
@@ -800,6 +918,7 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
   .chapter-card { padding: 24px 20px; min-height: auto; }
   .chapter { padding: 60px 20px 20px; }
   .chapter-header h1 { font-size: 38px; }
+  [data-lang="en"] .chapter-header h1 { font-size: 34px; letter-spacing: 0; overflow-wrap: anywhere; }
   .chapter-meta { grid-template-columns: 1fr 1fr; }
   .chapter-body { font-size: 16px; line-height: 1.92; }
   .exercise-set { margin-left: -10px; margin-right: -10px; padding: 28px 16px; }
@@ -833,7 +952,8 @@ JS = r'''(() => {
     document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.dataset.i18n; if (dict[lang][key]) el.textContent = dict[lang][key]; });
   };
   document.querySelectorAll('[data-lang-choice]').forEach(b => b.addEventListener('click', () => applyLanguage(b.dataset.langChoice)));
-  applyLanguage(localStorage.getItem('ebook-lang') || 'zh');
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  applyLanguage(['zh', 'en'].includes(requestedLanguage) ? requestedLanguage : (localStorage.getItem('ebook-lang') || 'zh'));
 
   const applyTheme = (theme) => { root.dataset.theme = theme; localStorage.setItem('ebook-theme', theme); };
   applyTheme(localStorage.getItem('ebook-theme') || 'paper');
@@ -1035,6 +1155,12 @@ def write_outputs() -> None:
 def main() -> None:
     parse_document()
     write_outputs()
+    if MISSING_TRANSLATIONS:
+        examples = " | ".join(sorted(MISSING_TRANSLATIONS)[:3])
+        raise RuntimeError(
+            f"Missing {len(MISSING_TRANSLATIONS)} English translations. "
+            f"Run tools/translate_with_deepseek.py first. Examples: {examples}"
+        )
     print(json.dumps({s.slug: {"minutes": s.read_minutes, "images": s.image_count, "code": s.code_blocks, "tables": s.data_tables} for s in SECTIONS}, ensure_ascii=False))
 
 

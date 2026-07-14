@@ -38,7 +38,7 @@ button, input { font: inherit; }
 .cover > * { min-width: 0; }
 .cover-rule { position: absolute; left: clamp(40px, 10vw, 150px); top: 11%; width: 46px; height: 5px; background: var(--accent); }
 .cover-edition { margin: 0 0 42px; color: var(--muted); font: 11px var(--sans); letter-spacing: .18em; }
-.cover h1 { margin: 0; max-width: 700px; font-size: clamp(48px, 7vw, 92px); font-weight: 600; line-height: 1.15; letter-spacing: .03em; }
+.cover h1 { margin: 0; max-width: 700px; font-size: clamp(48px, 7vw, 92px); font-weight: 600; line-height: 1.15; letter-spacing: .03em; overflow-wrap: break-word; }
 .cover-en { max-width: 100%; margin: 22px 0 0; color: var(--accent); font: italic clamp(17px, 2vw, 24px)/1.5 Georgia, serif; overflow-wrap: anywhere; }
 .cover-deck { max-width: 590px; margin: 44px 0 0; color: var(--muted); font-size: 17px; line-height: 2; }
 .cover-author { margin-top: 52px; display: flex; align-items: baseline; gap: 10px; font-family: var(--sans); }
@@ -67,11 +67,11 @@ button, input { font: inherit; }
 .card-meta { display: flex; flex-wrap: wrap; gap: 12px 18px; color: var(--muted); font: 11px var(--sans); }
 .card-meta b { color: var(--ink); font-weight: 500; margin-right: 3px; }
 .source-note { color: var(--muted); margin: 28px 0 0; font-size: 13px; line-height: 1.8; }
-.chapter { max-width: 870px; margin: 0 auto; padding: 90px 48px 30px; }
+.chapter { max-width: 870px; min-width: 0; margin: 0 auto; padding: 90px 48px 30px; }
 .chapter-header { position: relative; padding: 0 0 52px; border-bottom: 1px solid var(--ink); }
 .chapter-kicker { margin: 0 0 26px; color: var(--accent); font: 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
 .chapter-kicker span { color: var(--muted); }
-.chapter-header h1 { margin: 0; font-size: clamp(36px, 5.5vw, 62px); line-height: 1.24; font-weight: 600; letter-spacing: .01em; }
+.chapter-header h1 { margin: 0; max-width: 100%; font-size: clamp(36px, 5.5vw, 62px); line-height: 1.24; font-weight: 600; letter-spacing: .01em; overflow-wrap: break-word; }
 .chapter-title-en { margin: 16px 0 0; color: var(--muted); font: italic 18px/1.5 Georgia, serif; }
 .chapter-summary { max-width: 690px; margin: 32px 0 0; color: var(--muted); font-size: 16px; line-height: 1.9; }
 .chapter-meta { margin: 36px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
@@ -83,6 +83,7 @@ button, input { font: inherit; }
 [data-lang="en"] .original-note { display: block; }
 .chapter-body { padding-top: 50px; font-size: 17px; line-height: 2; }
 .chapter-body > p { margin: 0 0 1.15em; text-align: justify; text-justify: inter-ideograph; }
+[data-lang="en"] .chapter-body > p { text-align: left; overflow-wrap: anywhere; }
 .chapter-body a { color: var(--accent); text-underline-offset: 3px; }
 .chapter-body .caption { color: var(--muted); font-size: 13px; text-align: center; margin: -.4rem 0 1.7rem; }
 .chapter-body .answer { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 17px 20px; text-align: left; font-size: 15px; }
@@ -157,6 +158,7 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
   .cover { padding: 75px 26px 54px; justify-content: flex-start; }
   .cover-rule { left: 26px; top: 46px; }
   .cover h1 { font-size: 46px; }
+  [data-lang="en"] .cover h1 { font-size: 40px; letter-spacing: 0; overflow-wrap: anywhere; }
   .cover-en { font-size: 16px; }
   .cover-deck { margin-top: 30px; }
   .cover-author { margin-top: 36px; }
@@ -167,6 +169,7 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
   .chapter-card { padding: 24px 20px; min-height: auto; }
   .chapter { padding: 60px 20px 20px; }
   .chapter-header h1 { font-size: 38px; }
+  [data-lang="en"] .chapter-header h1 { font-size: 34px; letter-spacing: 0; overflow-wrap: anywhere; }
   .chapter-meta { grid-template-columns: 1fr 1fr; }
   .chapter-body { font-size: 16px; line-height: 1.92; }
   .exercise-set { margin-left: -10px; margin-right: -10px; padding: 28px 16px; }

@@ -10,7 +10,8 @@
     document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.dataset.i18n; if (dict[lang][key]) el.textContent = dict[lang][key]; });
   };
   document.querySelectorAll('[data-lang-choice]').forEach(b => b.addEventListener('click', () => applyLanguage(b.dataset.langChoice)));
-  applyLanguage(localStorage.getItem('ebook-lang') || 'zh');
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  applyLanguage(['zh', 'en'].includes(requestedLanguage) ? requestedLanguage : (localStorage.getItem('ebook-lang') || 'zh'));
 
   const applyTheme = (theme) => { root.dataset.theme = theme; localStorage.setItem('ebook-theme', theme); };
   applyTheme(localStorage.getItem('ebook-theme') || 'paper');

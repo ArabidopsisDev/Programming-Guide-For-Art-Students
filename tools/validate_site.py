@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -49,6 +50,12 @@ def main() -> None:
         math_count += source.count("<math ")
         syntax_token_count += source.count('class="tok-')
         answer_strip_count += source.count('class="answer-strip"')
+        if page.name != "index.html" and 'class="chapter-body"' in source and 'class="lang-en"' not in source:
+            errors.append(f"{page.name}: missing English content layer")
+        if re.search(r'data-image-count="(?!1")\d+"', source):
+            errors.append(f"{page.name}: a visual composition is split into multiple HTML images")
+        if re.search(r'<p class="caption"><span class="lang-zh">图\s*\d', source):
+            errors.append(f"{page.name}: figure caption is duplicated as a body paragraph")
         if not parser.has_title:
             errors.append(f"{page.name}: missing title")
         if "<html lang=" not in source:
@@ -90,6 +97,16 @@ def main() -> None:
                 image.verify()
         except Exception as exc:
             errors.append(f"{image_path.relative_to(root)}: invalid image ({exc})")
+
+    audit_path = root / "tools" / "figure-audit.json"
+    if audit_path.exists():
+        audit = json.loads(audit_path.read_text(encoding="utf-8"))
+        for figure in audit.get("figures", []):
+            asset = root / "assets" / "images" / figure["asset"]
+            if not asset.exists():
+                errors.append(f"figure audit: missing {figure['asset']}")
+            if not figure.get("checked"):
+                errors.append(f"figure audit: unchecked {figure.get('label', figure['asset'])}")
 
     if errors:
         print("Site validation failed:")

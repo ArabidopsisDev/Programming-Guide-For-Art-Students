@@ -13,6 +13,27 @@ python tools/validate_site.py .
 
 生成器会更新章节 HTML、媒体资源、`book-meta.json` 和 `tools/source-state.json`。`source-state.json` 保存源文件与生成器的 SHA-256、最近一次成功更新时间、已登记公式和生成页面列表，可用于判断工作进度。
 
+英文正文保存在 `translations/en.json`，以原文摘要为键。Word 新增或改写段落后，先运行：
+
+```powershell
+python tools/translate_with_deepseek.py "文科生如何学好编程.docx" "translations/en.json"
+```
+
+脚本会隐藏输入 API Key，逐批保存进度，只翻译新增或变化的内容；Key 不会写入文件。构建器会拒绝发布缺少英文译文的新段落，避免英文模式悄悄混入未翻译的中文。
+
+## Word 浮动标注与整图截取
+
+Word 中的箭头、文字框和结构图可能位于绘图层，无法通过解压 `.docx` 的媒体文件完整取得。当前这类插图以 Word 导出的 PDF 为视觉基准，整图保存在 `assets/images/figure-word-*.png`，生成器按原位置插入，并让题注只出现一次。
+
+需要更新这些图时：
+
+1. 用 Microsoft Word 将最新文稿导出为 PDF；
+2. 用 Poppler 将第 5、7、8、24、38、43、45、46、50、51、53、54、55、56 页渲染为 240 DPI PNG，文件名格式为 `page-05-05.png`；
+3. 运行 `python tools/extract_annotated_figures.py <页面目录> assets/images`；
+4. 对照 PDF 检查裁切边界，再重建并验证网站。
+
+如果 Word 增删内容导致页码变化，应先更新 `extract_annotated_figures.py` 中的页码和坐标，不能沿用旧裁切结果。
+
 ## 公式规则
 
 Word 中的旧版公式可能以 WMF/EMF 保存。直接转成 PNG 容易出现字形重叠、基线错乱或缩放失真，因此生成器对已知公式使用原生 MathML。

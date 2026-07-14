@@ -1,0 +1,1378 @@
+{
+  "meta": {
+    "model": "deepseek-v4-flash",
+    "updated_at_utc": "2026-07-14T21:48:44+00:00",
+    "source_sha256": "fe7b6856f0d8f443924e275752eea12cf3c593496eaec09e7be991586cc582f5",
+    "source_strings": 342
+  },
+  "translations": {
+    "2e7dfd744b345e436999": {
+      "source": "写给文科生的编程指南",
+      "en": "A Beginner's Guide to Programming for Humanities Students"
+    },
+    "4482e9856718e173531b": {
+      "source": "Arabidopsis Zopiclone / 著",
+      "en": "Arabidopsis Zopiclone / Author"
+    },
+    "c22d301d1256d332907c": {
+      "source": "前言 / Preface",
+      "en": "Preface"
+    },
+    "66cc7fe301ea39b41cd0": {
+      "source": "那堪鹣鲽无空阔，滚滚行星宇宙宽。",
+      "en": "How can the mandarin ducks endure the vast emptiness, as planets roll across the boundless cosmos."
+    },
+    "a44fa25a7c602af7df7a": {
+      "source": "我们会在这本书中讲得更细吗？当然会的。",
+      "en": "Will we go into more detail in this book? Of course we will."
+    },
+    "116d91814d21d02132e6": {
+      "source": "我们会在这本书中讲得更简单吗？恰恰相反，它更难。",
+      "en": "Will we make it simpler in this book? On the contrary, it is harder."
+    },
+    "9728cf4d72c90f8466da": {
+      "source": "第一部分",
+      "en": "Part One"
+    },
+    "790ac143fd586dc79c01": {
+      "source": "纯    粹",
+      "en": "Pure"
+    },
+    "64af5fa7b9a7b231ee8f": {
+      "source": "俗话说得好，“万事开头难”。事实上，我也是犹豫和挣扎了很久，才决定编写这本指南的。我其实也非常怀疑我是否能够坚持写完这本指南，如果你看到了它，就说明我坚持下来了，那么你就更不应该半途而废了，对吧。",
+      "en": "As the saying goes, 'The beginning is always the hardest.' In fact, I hesitated and struggled for a long time before deciding to write this guide. I was also very doubtful whether I could persist in completing it. If you are reading this, it means I did persevere, so you should not give up halfway, right?"
+    },
+    "dfebb59f66b0bfaf7149": {
+      "source": "人总是需要及时反馈的，这样才能获得更多前行和学习的动力。我曾在一段时间内尝试过在刚开始教学编程时就引入UI界面，这样在一开始，学员的动力似乎确实强了许多，但不幸的是，最终课程完成率却大大的降低了。我认为这可能来源于两个原因，其一，UI界面看起来确实很新奇，但实际却大大增加了学习负担，这样我们就难以抓住重点，也更难学到真正有用的东西。其二，一开始就把最有意思的东西讲出来了，这也会导致我们学习后面课程的动力降低。这就像动作游戏一样，真正吸引人的往往是各种花哨的技能和操作，但是如果从一开始就学习这些技巧，反而会适得其反。因此动作游戏通常会设置一个平滑的难度曲线，让你在坚持中不断收获快乐。基于此，我们的教程会从最简单的控制台程序开始一步步深入。当然，如果你注意观察的话，应该能发现这本指南里没有绪论章节，这是因为绪论会真的打消一个人的学习热情。作为一个零基础的小白来说，快速上手编写出一个简单的程序比学习软件工程学科的历史要重要一万倍。",
+      "en": "People always need timely feedback to gain more motivation to move forward and learn. I once tried introducing a UI interface at the very beginning of teaching programming, which seemed to boost students' motivation initially, but unfortunately, the course completion rate dropped significantly. I believe this may be due to two reasons. First, while the UI interface looks novel, it actually increases the learning burden, making it harder to grasp the key points and learn truly useful things. Second, revealing the most interesting content at the start reduces motivation for later parts of the course. It's like an action game: the flashy skills and moves are what attract people, but learning them from the start can backfire. Therefore, action games usually set a smooth difficulty curve, allowing you to gain joy through persistence. Based on this, our tutorial will start from the simplest console program and gradually go deeper. Of course, if you pay attention, you may notice that this guide does not have an introductory chapter, because introductions can really kill a person's enthusiasm for learning. For a complete beginner, quickly getting started with writing a simple program is ten thousand times more important than learning the history of software engineering."
+    },
+    "b314155203384740bdc8": {
+      "source": "这一部分叫做“纯粹”。顾名思义，我们将抛开花哨的外壳和对于程序设计本身的偏见，逐步地，系统性地学好编程。",
+      "en": "This part is called 'Pure.' As the name suggests, we will set aside flashy exteriors and prejudices about programming, and learn programming step by step and systematically."
+    },
+    "9134b008252f267ca072": {
+      "source": "第一章",
+      "en": "Chapter 1"
+    },
+    "2a328759919d233cc7ba": {
+      "source": "编程其实就是输入和输出",
+      "en": "Programming Is Essentially Input and Output"
+    },
+    "b76f7577a60ebd0a08f8": {
+      "source": "小白要学习编程，第一步就是要对“编程”一词祛魅。很多人总是以为编程就是使用计算机进行复杂的数学运算，需要有极强的数学功底，程序设计语言就是一种复杂的数学语言，但事实并不是这样的。无论是无数顶尖工科选手趋之若鹜的ACM-ICPC大学生程序设计竞赛，还是我们平时使用的看起来非常复杂的软件，都只是在做一件简单的事：接收用户输入，然后输出我们想要的结果。比如在使用Word时，软件接收一系列来自你的操作，比如输入文字，调整格式，然后输出你想要的格式文档，如此而已。",
+      "en": "For a beginner to learn programming, the first step is to demystify the term 'programming.' Many people think programming involves complex mathematical calculations and requires strong mathematical skills, and that programming languages are complex mathematical languages. But that is not the case. Whether it's the ACM-ICPC collegiate programming contest, which attracts countless top engineering students, or the seemingly complex software we use daily, they all do one simple thing: receive user input and output the desired result. For example, when using Word, the software receives a series of operations from you, such as typing text and adjusting formatting, and then outputs the formatted document you want. That's all."
+    },
+    "cb7be6a5090a858047ee": {
+      "source": "我们将使用C#来编写程序，不同于Python，C#是一门简洁且优雅的强类型语言，能够全面的覆盖脚本、桌面应用、网页、物联网应用等这些常见的开发场景。我们不使用Python教学的目的就是为了强有力的约束我们初学时可能出现的诸多不规范行为，同时选择C#是看重了它的简洁性。如果你能够系统的学完这本指南，应该也能能很轻松的读懂Python代码，毕竟现在大部分的语言的语法都是高度重合的。",
+      "en": "We will use C# to write programs. Unlike Python, C# is a concise and elegant strongly typed language that comprehensively covers common development scenarios such as scripting, desktop applications, web applications, and IoT applications. The reason we do not use Python for teaching is to strongly constrain the many irregular behaviors that may occur when we are beginners. At the same time, we choose C# for its conciseness. If you can systematically complete this guide, you should be able to easily read Python code, since most languages today have highly overlapping syntax."
+    },
+    "9fd1763c5006e2cdd486": {
+      "source": "选择C#还有一个好处就是几乎不需要配置环境，微软会帮助我们完成这些繁杂的步骤，我们只需安装开发套件即可。使用浏览器访问以下地址：https://visualstudio.microsoft.com/zh-hans/，并点击“免费下载”按钮下载安装器。下载完成后，打开安装器，并选择安装Visual Studio 2026 Community，随后在弹出的工作载荷页面选中“.NET桌面开发”，最后点击“安装”即可，如图1.1所示。",
+      "en": "Another advantage of choosing C# is that it requires almost no environment configuration. Microsoft helps us with these tedious steps; we just need to install the development kit. Use a browser to visit the following address: https://visualstudio.microsoft.com/zh-hans/, and click the 'Free download' button to download the installer. After downloading, open the installer, select Visual Studio 2026 Community, then on the workload page that appears, check '.NET desktop development,' and finally click 'Install,' as shown in Figure 1.1."
+    },
+    "ab7645b0d91c3fcfd2ac": {
+      "source": "需要注意的是，Visual Studio（下称VS）是一款非常沉重的开发套件，随着后期其它功能的安装，软件的体积将会膨胀到20GB以上，这对我们的C盘是一个非常沉重的打击，因此我们需要修改软件的安装位置到D盘或者其它空闲较大的盘符，这也包含在我们的安装教程中。",
+      "en": "Note that Visual Studio (hereafter VS) is a very heavy development kit. As other features are installed later, the software size will expand to over 20GB, which is a heavy blow to our C drive. Therefore, we need to change the installation location to drive D or another drive with more free space, which is also included in our installation tutorial."
+    },
+    "c59d3dabcd2b1e9ed8fd": {
+      "source": "在等待安装的过程中，我想跟你聊聊如何才能学好编程。随着AI技术的快速发展，编程已然在全社会蔚然成风，社交媒体上当然也充满了跟编程有关的帖子，其中就不乏许多把书画的五颜六色，笔记做了一本又一本的学习者。或许你也认为这是一种不错的学习方法，先把代码记下来背过，才能写出实际的代码。",
+      "en": "While waiting for the installation, I want to talk to you about how to learn programming well. With the rapid development of AI technology, programming has become popular across society, and social media is full of posts about programming, including many learners who color their books and take notes extensively. You might think this is a good learning method: first memorize the code, then write actual code."
+    },
+    "1334d15e1dce5bdbb942": {
+      "source": "图1.1 安装Visual Studio与相关工作载荷",
+      "en": "Figure 1.1 Installing Visual Studio and related workloads"
+    },
+    "1626c4e460e108ce7dce": {
+      "source": "然而，软件工程是一门以实践为前提的学科，在我看来，无论是人文社科，还是理工农医，一切强调要记笔记和背诵代码的人都是王八蛋。学习编程的最好办法就是找个喜欢的东西做一下，然后你就会发现在不知不觉间你把什么都学会了。考虑到初学者可能难以决定自己要做什么样的项目，这本指南为每一章都提供了丰富的练习，同时在每一个部分都专门使用一章的篇幅进行项目练习。大家在学完每一个章节后也要及时完成相关的练习，当然如果你本身就有一个项目作为驱动，那这些练习题可以挑几道简单的做，或者干脆不做也罢。练习题的意义就是在尝试创建实际的工程环境，其效果是不如真正的项目的。",
+      "en": "However, software engineering is a practice-oriented discipline. In my opinion, whether in humanities, social sciences, or STEM fields, anyone who emphasizes taking notes and memorizing code is a jerk. The best way to learn programming is to find something you like to do, and then you will find that you learn everything without realizing it. Considering that beginners may find it difficult to decide what project to do, this guide provides abundant exercises for each chapter and dedicates a full chapter in each part to project practice. After completing each chapter, you should promptly finish the related exercises. Of course, if you already have a project as a driver, you can pick a few simple exercises or skip them altogether. The purpose of exercises is to simulate real engineering environments, but their effect is not as good as a real project."
+    },
+    "a3749aad96bc22dc3753": {
+      "source": "虽说编程用途千千万，但是归根结底，主要方向有两个：科研方向，算法设计与研发；工程方向，特定领域软件工程。笔者上大学前也是一直未能理解科研和工程之间有何区别，并且认为学者和工程师是同一类人。之后才明白，对于学者而言，编程语言偏向于一个工具，他们的任务是探索未知，上推人类的知识上界；而对于工程师而言，编程语言偏向于一位伙伴，他们的任务是让更好的东西服务更多的人，下放人类的知识下界。我们作为非科班选手而言，多多少少在数理思维上有些缺陷，很难成为实际意义上的计算机科学家。但是编写一些有趣的软件，处理一系列真实生活中亟待解决的问题，在稍加学习后还是可以是手拿把掐的。",
+      "en": "Although programming has countless uses, there are ultimately two main directions: scientific research (algorithm design and development) and engineering (domain-specific software engineering). Before entering university, I never understood the difference between research and engineering, thinking scholars and engineers were the same. Later I realized that for scholars, programming languages are tools; their task is to explore the unknown and push the upper bound of human knowledge. For engineers, programming languages are partners; their task is to make better things serve more people and lower the lower bound of human knowledge. As non-CS majors, we may have some deficiencies in mathematical thinking, making it hard to become true computer scientists. However, after some learning, we can easily write interesting software and solve real-life problems."
+    },
+    "b146d54c1eda5c3bd55c": {
+      "source": "不同于Python的随地大小文件，C#要求你将代码按照项目来组织。我们现在经常使用敏捷开发方法编写软件，这类方法通常无法提前准确预估项目的大小，在极端情况下就会如同笔者一样，从一个简单的想法开始不断扩大，最后从几十行代码变成几万行代码，颇有些浩浩乎如冯虚御风，而不知其所止的感觉。做过视频剪辑的都知道，视频项目对文件的限制并不严格，这就会导致部分剪辑师懒得将文件整合为一个项目，而是东一个西一个的随意放置以节省工作量，虽然对于小项目而言没什么问题，但是项目规模扩大后，一旦某个视频丢失或者需求发生更改，都会带来一场灾难，所以大部分编程语言框架都对项目组织方式有着严格的规定。想编写代码，首先需要创建一个项目。图1.2展示了使用Visual Studio创建一个控制台应用的过程，创建完成之后，按下F5键，VS便会自动帮我们编译并运行当前项目，预期效果是出现一个显示Hello，World的黑框，这个黑框的名字叫控制台，我们第一部分编写的程序将全部在控制台中运行。",
+      "en": "Unlike Python's casual file organization, C# requires you to organize code into projects. We often use agile development methods to write software, which usually cannot accurately estimate project size in advance. In extreme cases, like mine, a simple idea expands from dozens of lines to tens of thousands of lines, feeling like riding the wind without knowing where it ends. Those who have done video editing know that video projects have loose file constraints, leading some editors to avoid organizing files into projects, scattering them around to save effort. While fine for small projects, once the project scales, losing a video or changing requirements can cause a disaster. Therefore, most programming language frameworks have strict rules for project organization. To write code, you first need to create a project. Figure 1.2 shows the process of creating a console application using Visual Studio. After creation, press F5, and VS will automatically compile and run the project. The expected result is a black box displaying 'Hello, World.' This black box is called the console, and all programs in Part One will run in the console."
+    },
+    "e4d0b588b854b2520ebd": {
+      "source": "可能在创建项目的过程中，你对为什么要取消勾选“使用顶级语句”产生了疑惑，并且如果你询问了AI，通常会得到一个“顶级语句的程序更加简洁清晰”之类的答案，因此你可能主观上还是想使用顶级语句的。但遗憾的是，顶级语句是C#的一个失败之举，C#是一门注重体系化、结构化的语言，顶级语句会破坏代码原有的清晰的语义和结构，除非你确定你的项目只是一个简单的脚本，否则在任何情况下都不应该使用顶级语句。清晰的语言与结构，也是我选择C#这样一门语言展开的原因，它可以让你知道你的代码为什么能运行起来，而不是像Python一样，它只给了你一块白板让你往里面写东西，你虽然知道写的东西可以运行，但不知道为什么可以运行，这种知其然而不知其所以然的状态是非常危险的。笔者接触的第一门编程语言是易语言，之后就转去学习了Python，学习之后就处于一种懵懵懂懂的状态，再然后被面向对象狠狠的上了一课，闹出了很多笑话，差点直接丧失学习的动力。因此笔者还是认为先学习一门体系化的语言为好，搞懂基本原理，会给之后的学习减少许多阻碍。",
+      "en": "During project creation, you might wonder why we uncheck 'Use top-level statements.' If you ask AI, you'll usually get an answer like 'Top-level statements make programs more concise and clear,' so you might subjectively want to use them. Unfortunately, top-level statements are a failed feature of C#. C# is a language that emphasizes systematization and structure; top-level statements break the clear semantics and structure of the code. Unless you are sure your project is just a simple script, you should never use top-level statements. Clear language and structure are also why I chose C#: it lets you understand why your code runs, unlike Python, which gives you a blank slate to write on. You know it runs but not why, a dangerous state of knowing the how but not the why. My first programming language was Easy Language, then I switched to Python, ending up in a daze. Then object-oriented programming gave me a hard lesson, causing many jokes and nearly killing my motivation. Therefore, I believe it's better to learn a systematic language first, understand the basics, and reduce obstacles for future learning."
+    },
+    "12a08d2d290037bbba03": {
+      "source": "图1.2 创建新项目流程",
+      "en": "Figure 1.2 New project creation process"
+    },
+    "da00c179e7deeb8ea8b0": {
+      "source": "稍等片刻，项目即可创建完成，你现在应该能看到VS默认为新项目创建的11行代码：",
+      "en": "Wait a moment, the project will be created. You should now see the 11 lines of code that VS generates by default for a new project:"
+    },
+    "39553f4c05992aa1074a": {
+      "source": "清单1.1 创建项目自带的示例代码",
+      "en": "Listing 1.1 Default sample code from project creation"
+    },
+    "4ea9166e3f44b1a01489": {
+      "source": "老实说，这看起来确实挺可怕的，尤其是对于一个初学者而言。笔者在第一次尝试学习C#时，就是直接被这个基本代码模板吓退了，但是在学习之后，你就会发现C#实际上是一门相对而言非常简单、简洁的语言。",
+      "en": "Honestly, this looks quite intimidating, especially for a beginner. When I first tried to learn C#, I was scared off by this basic code template. But after learning, you'll find that C# is actually a relatively simple and concise language."
+    },
+    "1d568c0618a37280a766": {
+      "source": "这些看似复杂的代码实际上分为三个层级，每一层使用两个大括号包裹住代码，这种首尾由大括号包裹的一行或多行代码称为代码块（Code Block）。就像狮子等动物会用尿液标记自己的领地一样，代码块使用一对大括号标定自己的作用域，在块内声明的变量等，在块外就无法使用了，当然，我们以后还会进一步介绍相关的生命周期等一系列问题。清单1.2展示了示例代码中的块。",
+      "en": "These seemingly complex codes are actually divided into three levels, each wrapped in a pair of curly braces. Such code wrapped in curly braces is called a code block. Just as lions mark their territory with urine, code blocks use curly braces to define their scope. Variables declared inside a block cannot be used outside it. We will discuss lifecycle and related issues later. Listing 1.2 shows the blocks in the sample code."
+    },
+    "6e5e55f88e2e3c5a01c6": {
+      "source": "清单1.2 整合和标定代码块的示例代码",
+      "en": "Listing 1.2 Sample code with code blocks integrated and marked"
+    },
+    "2b8162076e9988964628": {
+      "source": "在我们的代码中，第一层代码块上面是命名空间（Namespace），它用于区分自己的项目与别人的项目，一般地，一个完整的项目均会处于同一个命名空间下。命名空间下面的代码块提示所有在该块中的代码均属于指定命名空间。例如在我们的项目中，笔者在创建项目时，给项目起名为CSharpStudy，因此所有代码都在CSharpStudy这个命名空间下，如果你通过VS新建一个.cs文件，生成的代码模板也会默认带有命名空间代码块。",
+      "en": "In our code, above the first code block is the namespace, which distinguishes your project from others. Generally, a complete project resides under the same namespace. The code block below the namespace indicates that all code in that block belongs to the specified namespace. For example, in our project, I named the project CSharpStudy, so all code is under the CSharpStudy namespace. If you create a new .cs file via VS, the generated code template will also include a namespace code block by default."
+    },
+    "e28f171e8aef0cbe8cac": {
+      "source": "在命名空间中包含诸多的类（Class），一个项目通常包含许多个功能，现在可以将类简要的理解为功能，一个类就是项目中的一组功能。应当注意的是，一般一个类也代表一个文件，当然你也可以一个文件里面写好几个类，但是这样不太合乎周礼。当然类也有自己的名字，例如这里示例代码中的类名就为Program。当然类前面还有一个internal，这个修饰符（Modifier）的作用就是将这个类调整为整个项目中都可见的，我们大可先不必去管他。",
+      "en": "Within the namespace, there are many classes. A project usually contains many functions; for now, you can think of a class as a function, i.e., a set of functions in the project. Note that generally one class corresponds to one file, though you can write multiple classes in one file, but that is not proper. Classes also have names; for example, the class in the sample code is named Program. There is also the modifier 'internal' before the class, which makes the class visible throughout the project. We can ignore it for now."
+    },
+    "d24e29b64ff4369943f9": {
+      "source": "最后一层代码块就是函数（Function），函数就是类里的具体功能，一个函数完成一个指定的功能，我们现在这个函数的功能就是向着控制台输出一个Hello, World!。很多人一听到“函数”这个词就会感到比较恐惧，仿佛中学学习数学时的噩梦又缠了上来。但是编程中函数的概念和数学中的函数还是有很多不同的，如果你的英语学的还可以，你应该知道Function这个词本身就有一个释义叫做功能，在编程中，函数更倾向于“功能”而非“数学表达式”。如果你以前刷到过相关的帖子，那么你或许知晓其实这个函数还有另一种称呼叫做方法（Method），虽然这两个词看起来大相径庭，但是表达的含义都是编程中的那个函数。但是由于现在语言律师（不探究设计、不探究框架、不探究算法，只是一味研究语言特性和钻牛角尖，还引以为傲的一类杠精）遍地走，为了避免被这类人抨击，笔者还是觉得有必要对函数和方法做一个简单的区分的。一般只有在面向对象编程中，实例对象的函数称之为方法，不过你如果没碰上魔怔人，管函数叫方法或者把方法叫函数都可以，没人在乎这些。",
+      "en": "The innermost code block is the function. A function is a specific functionality within a class, and each function performs a designated task. The function in our current code outputs \"Hello, World!\" to the console. Many people feel intimidated by the term \"function,\" as if the nightmare of middle school math has returned. However, the concept of a function in programming differs significantly from that in mathematics. If you have a decent grasp of English, you might know that the word \"function\" itself has a definition meaning \"functionality.\" In programming, a function leans more toward \"functionality\" than \"mathematical expression.\" If you've come across related posts before, you might know that this function is also called a \"method.\" Although these two words seem quite different, they both refer to the same programming construct. However, since language lawyers (a type of argumentative person who doesn't explore design, frameworks, or algorithms but only studies language features and nitpicks, taking pride in it) are everywhere, to avoid being criticized by them, I think it's necessary to make a simple distinction between functions and methods. Generally, only in object-oriented programming, the functions of instance objects are called methods. But if you don't encounter obsessive people, you can call a function a method or a method a function—no one cares."
+    },
+    "49256920851f7ad5ecab": {
+      "source": "对于函数，我们发现也有两个修饰符，static和void。其中static表示该函数是静态的，一切应用程序总会从Program类的静态Main函数开始执行。如果没有这个函数（一个典型的情况就是不小心把Main写成了Mian），那么应用程序将无法启动运行。在学习面向对象技术之前，我们编写的所有函数都将是静态的。void则表示该函数不需要返回任何东西。",
+      "en": "For functions, we also notice two modifiers: static and void. static indicates that the function is static. Every application always starts executing from the static Main function of the Program class. Without this function (a typical case is accidentally writing \"Mian\" instead of \"Main\"), the application cannot start. Before learning object-oriented technology, all functions we write will be static. void indicates that the function does not need to return anything."
+    },
+    "1435bf1ec080c18baaea": {
+      "source": "在函数的代码块中就要编写具体功能了，不难注意到，示例项目中的函数只有一行代码，这行代码的功能就是向控制台输出信息。我们调用了一个函数，之后传入\"Hello, World!\"这个参数，就可以把Hello, World!输出到控制台上。将这句话打上一个引号是为了将其转换为一段文本，在任何的编程语言中，文本都需要以双引号包裹，否则编译器将无法区分这一段东西到底是不需要解析的普通文本，还是需要解析的代码。之后，我们将这个文本传入到向控制台输出的WriteLine函数，程序的功能就完成了。",
+      "en": "In the code block of the function, we write the specific functionality. It's easy to notice that the function in the example project has only one line of code, which outputs information to the console. We call a function and pass the parameter \"Hello, World!\" to output Hello, World! to the console. Wrapping this sentence in quotation marks converts it into a piece of text. In any programming language, text must be enclosed in double quotes; otherwise, the compiler cannot distinguish whether this piece is ordinary text that doesn't need parsing or code that needs parsing. Then, we pass this text to the WriteLine function that outputs to the console, and the program's functionality is complete."
+    },
+    "95e126ec87069feeeb74": {
+      "source": "那么，我们既然调用的是WriteLine函数，为什么实际代码中使用的函数前面加了一个Console呢？还记得我们刚刚聊过的代码三级结构吗？分别是命名空间——类——函数，所以Console是类，我们调用了Console类下面的一个称之为WriteLine的函数，不同层级之间使用点符号（.）连接。而Console是控制台的意思，所以说我们就是调用了控制台类的输出一行的函数，那当然可以完成我们预期的功能。",
+      "en": "So, since we are calling the WriteLine function, why is there a Console before the function used in the actual code? Remember the three-level code structure we just discussed? It is namespace—class—function. So Console is a class, and we call a function named WriteLine under the Console class. Different levels are connected using the dot symbol (.). Console means console, so we are calling the function of the console class that outputs a line, which naturally accomplishes our intended functionality."
+    },
+    "bf688d155a0b185f1552": {
+      "source": "这时候，你可以又会有新的疑惑，那么命名空间呢，我们需要调用的难道不是一个命名空间.类名.函数名的函数吗？这个想法一点也没错，反而印证出你有清晰的逻辑。这个办法存在一个小问题，就是会让调用变得比较冗长，如果加上命名空间名的话，这个函数就会变成System.Console.WriteLine。当代码结构变得比较复杂，那么这种冗长的调用就会让人感到红温，因此编程需要都有一个机制，就是通过引入命名空间来省略对于命名空间名称的显式限定。你在代码中没有看到任何用于引入命名空间的部分的原因是，这些杂活.NET已经帮你做好了。在我们创建的项目的obj\\Debug\\net10.0目录下，你会发现有一个我们没创建过的[项目名].GlobalUsings.g.cs文件，这个自动生成的文件里面已经为我们声明好了全局自动引入的命名空间，典型的该文件内容如清单1.3所示。",
+      "en": "At this point, you might have a new question: what about the namespace? Shouldn't we call a function as namespace.classname.functionname? This idea is not wrong at all; on the contrary, it shows you have clear logic. There is a small problem with this approach: it makes the call quite verbose. If we include the namespace name, the function becomes System.Console.WriteLine. When the code structure becomes more complex, such verbose calls can be frustrating. Therefore, programming languages need a mechanism to omit explicit qualification of the namespace name by importing namespaces. The reason you don't see any part for importing namespaces in the code is that .NET has already done this grunt work for you. In the obj\\Debug\\net10.0 directory of the project we created, you will find a file named [ProjectName].GlobalUsings.g.cs that we didn't create. This auto-generated file has already declared globally auto-imported namespaces for us. A typical content of this file is shown in Listing 1.3."
+    },
+    "b08ae4ccce6e8c01ec1b": {
+      "source": "清单1.3 自动生成的全局引用代码",
+      "en": "Listing 1.3 Auto-generated global using code"
+    },
+    "a0a89f761b62045bfca9": {
+      "source": "其中的第二行就是引入了System命名空间，由于该命名空间已被全局引入，因此我们无需再手动指定命名空间，指定通过类名.函数名调用即可。需要注意的是有一种例外，就是你引入的别的命名空间中也有重名的函数，这时候就发生了二义性（Ambiguity）问题，编译器也不知道你到底需要调用哪个函数，所以你需要使用完整名来限定这个方法。",
+      "en": "The second line imports the System namespace. Since this namespace is globally imported, we don't need to manually specify the namespace; we can just call it by classname.functionname. Note that there is an exception: if another namespace you import also has a function with the same name, an ambiguity problem occurs, and the compiler doesn't know which function you want to call. In that case, you need to use the full name to qualify the method."
+    },
+    "deab3b7c5c3a133a885c": {
+      "source": "在很多情况下，你需要手动引用一些命名空间，这时候你就需要用到using语句。该语句需要放置在文件的最前面，命名空间的上方，所有代码块之外。比如你想调用Marshal.AddRef函数，如果直接调用则会出现错误，提示当前上下文中不存在，这时候你需要手动引入该函数所在的命名空间，其中using语句加在最前面，如清单1.4所示。",
+      "en": "In many cases, you need to manually reference some namespaces. In such cases, you need to use the using statement. This statement should be placed at the very top of the file, above the namespace, and outside all code blocks. For example, if you want to call the Marshal.AddRef function, calling it directly will result in an error indicating that it does not exist in the current context. In this case, you need to manually import the namespace where the function resides, with the using statement added at the top, as shown in Listing 1.4."
+    },
+    "a3aa57708111c3e1dbe0": {
+      "source": "清单1.4手动引入命名空间",
+      "en": "Listing 1.4 Manually importing a namespace"
+    },
+    "68298ab635289913e8f1": {
+      "source": "最后，我们来聊聊刚才提到的.Net到底是什么。水无本则竭，木无本而折，.Net就是C#的本，C#失去了.Net就如同鱼失去了水。",
+      "en": "Finally, let's talk about what .NET actually is. Water has no source, and trees have no roots; .NET is the root of C#. Without .NET, C# is like a fish out of water."
+    },
+    "4b6ce6bc383a88b9e02c": {
+      "source": "所以咱们.Net程序员，这个东西，你一定要明白，不然的话，学到最后，你连人家祖宗是谁都不知道，那你学了就白学了。",
+      "en": "So, as .NET programmers, you must understand this; otherwise, after learning everything, you won't even know who your ancestor is, and your learning will be in vain."
+    },
+    "c3584ea3f2d82f30570f": {
+      "source": "——赵剑宇",
+      "en": "——Zhao Jianyu"
+    },
+    "bca4caebb5186e9f4807": {
+      "source": "虽然你编写了代码，你在代码里写了函数、创建了对象，但电脑硬件其实根本看不懂这些高级玩意儿。当你按下运行键时，.NET的运行时就开始工作了：它负责把你的代码翻译成CPU能听懂的机器码，帮你管理内存（类似C++的语言需要手动管理内存，门槛相对更高，而C#前期就不需要你操心这个），还要确保你的程序运行得既安全又稳定。同时，.Net给你提供了一系列的工具，记得我们刚才调用的Console.WriteLine吗？你之所以能一句话就把文字打印到屏幕上，是因为.NET已经在它的基础类库里帮你写好了最底层的逻辑。无论是处理文件（System.IO）、发送网络请求（System.Net.Http），还是处理复杂的数学运算，.NET都给你准备好了现成的工具箱。你不需要从零开始造轮子，只需要像拼积木一样把这些功能组合起来。总而言之，.Net是C#运行的平台，只要有了.Net，你就只管编写功能就行了，而.Net需要考虑的就很多了。脱离了.Net的C#就仿佛是被展平的大脑皮层，有气而无力了。",
+      "en": "Although you write code, create functions, and instantiate objects in your code, computer hardware actually doesn't understand these high-level things at all. When you press the run button, the .NET runtime starts working: it translates your code into machine code that the CPU can understand, manages memory for you (languages like C++ require manual memory management, which has a higher barrier, while C# doesn't require you to worry about that in the early stages), and ensures your program runs safely and stably. At the same time, .NET provides you with a series of tools. Remember the Console.WriteLine we called earlier? The reason you can print text to the screen with a single statement is that .NET has already written the underlying logic for you in its base class library. Whether it's handling files (System.IO), sending network requests (System.Net.Http), or performing complex mathematical operations, .NET has ready-made toolboxes for you. You don't need to reinvent the wheel; you just need to combine these features like building blocks. In summary, .NET is the platform on which C# runs. As long as you have .NET, you only need to focus on writing functionality, while .NET has a lot to consider. C# without .NET is like a flattened cerebral cortex—it has form but no strength."
+    },
+    "1ec17f73b899ccd9adfa": {
+      "source": "讲到这里你现在可能觉得自己还没完全搞懂namespace、class、static这些词，这完全正常。你不需要在第一章就完全的搞懂它们。你只需要理解程序结构，知道按照这个模板写，程序就能跑。剩下的，后面的章节会一点点填满。你今天的任务只有一个——让那个黑框弹出来，你做到了。关掉VS，去休息吧，明天我们将继续学习。",
+      "en": "At this point, you might feel that you haven't fully understood words like namespace, class, and static. That's completely normal. You don't need to fully understand them in the first chapter. You just need to understand the program structure and know that by following this template, the program can run. The rest will be filled in gradually in the following chapters. Your only task today is to make that black box pop up, and you've done it. Close VS and go rest. Tomorrow we will continue learning."
+    },
+    "8f67d906eb76c0e07557": {
+      "source": "本来我想在这里开始讲输入的，但是缺少了变量的概念，你可能会对有返回值的函数感到疑惑，所以我决定把输出的具体实现方法拿到下一节来讲。好了，那就欲知后事如何，且听下回分解吧。",
+      "en": "I originally wanted to start talking about input here, but without the concept of variables, you might be confused about functions with return values. So I decided to discuss the specific implementation method of output in the next section. Well, if you want to know what happens next, listen to the next chapter's breakdown."
+    },
+    "f00fe209ba1bef55d2a2": {
+      "source": "练习题",
+      "en": "Exercises"
+    },
+    "963d25b8b5636ce0e623": {
+      "source": "请试着删除Main函数的static修饰符，程序还能运行吗，是否出现了一些错误而无法编译？",
+      "en": "Try deleting the static modifier from the Main function. Can the program still run? Does it produce errors that prevent compilation?"
+    },
+    "50b57dc0e4d99eff027a": {
+      "source": "第二章",
+      "en": "Chapter 2"
+    },
+    "329c74b1350d326672b2": {
+      "source": "用变量和运算描绘世间万物",
+      "en": "Depicting Everything in the World with Variables and Operations"
+    },
+    "f5075e5804c8c9e7040e": {
+      "source": "赵本山和宋丹丹的相声《钟点工》中提到过一个问题：要把大象放冰箱，总共分几步？答案是三步：第一步，把冰箱门打开；第二步，把大象装进去；第三步，把冰箱门关上。编写程序的步骤跟把大象装进冰箱里的步骤如出一辙：编写一个程序分三步：第一步，输入数据，第二步，处理数据，第三步，输出数据。我们已经了解了使用控制台进行数据的输入和输出，下面我们将使用变量和运算进行简单的数据处理。",
+      "en": "In the cross talk \"The Bellhop\" by Zhao Benshan and Song Dandan, a question was raised: How many steps does it take to put an elephant in a refrigerator? The answer is three steps: Step 1, open the refrigerator door; Step 2, put the elephant in; Step 3, close the refrigerator door. The steps to write a program are exactly the same as putting an elephant in a refrigerator: writing a program takes three steps: Step 1, input data; Step 2, process data; Step 3, output data. We have already learned about data input and output using the console. Next, we will use variables and operations for simple data processing."
+    },
+    "c758721eb0332cb30661": {
+      "source": "变量，顾名思义，就是会变化的量。世界上的一切事物都处于运动变化之中，运动是无条件的、绝对的。只有这些可以不断变化的变量可以描绘世界万物。使用var关键字可以声明一个变量，方式为：var 变量名 = 变量值。例如我们想定义一个年龄变量age，便可以通过var age = 18的方式声明一个名为age的变量，它的值为18，类型自动推断且固定为int。当然，变量可能有很多种不同的形式，例如表示年龄的整数，表示价格的小数，表示一句话的字符串，表示真假的布尔值等等。我们将其称之为变量的类型（Type），也可以称之为数据类型。几种常见的数据类型如下图2.1所示。",
+      "en": "A variable, as the name suggests, is a quantity that can change. Everything in the world is in motion and change; motion is unconditional and absolute. Only these ever-changing variables can depict everything in the world. Use the var keyword to declare a variable: var variableName = variableValue. For example, if we want to define an age variable, we can declare a variable named age with a value of 18 via var age = 18. Its type is automatically inferred and fixed as int. Of course, variables can come in many different forms, such as integers representing age, decimals representing price, strings representing a sentence, booleans representing true/false, etc. We call this the type of the variable, also known as the data type. Several common data types are shown in Figure 2.1."
+    },
+    "dd7162f5441959005da9": {
+      "source": "图2.1 常见数据类型",
+      "en": "Figure 2.1 Common data types"
+    },
+    "718dd4cd9aeb9a160fd7": {
+      "source": "由于C#是一门强类型语言，任何一个变量一旦被声明，其类型随即被固定，该变量只能存储其所属类型的数据，而不能存储其它类型的数据。例如我们刚才声明的年龄是一个整数，那么你就不能将它的值修改为一个小数。但是在形如Python一类的语言中，数据类型通常是动态的，你可以随意的修改变量，但是这么做会极大的降低程序的可维护性，这也是笔者没有选择Python作为教程语言的原因之一。笔者强烈建议你养成固定数据类型的习惯，在使用Python一类的语言时，也可以主动使用可选的强类型包来固定数据类型。使用动态类型的前提就是你已经拥有了驾驭这些类型的能力，否则每一次使用动态类型都是给自己的路上挖了一个坑，一开始使用固定类型正是在锻炼你的这方面能力。事实上，C#最新的会议正在试图通过引入一些方案来对这方面做折中，可惜的是目前给出的方案实在是不孚众望。我们在后面讲解动态语言运行时会谈及这一部分，但就目前来看，使用固定的类型是最好的选择。",
+      "en": "Since C# is a strongly typed language, once a variable is declared, its type is immediately fixed. The variable can only store data of its own type and cannot store data of other types. For example, the age we just declared is an integer, so you cannot change its value to a decimal. However, in languages like Python, data types are usually dynamic, and you can modify variables freely. But doing so greatly reduces the maintainability of the program, which is one of the reasons I did not choose Python as the tutorial language. I strongly recommend that you develop the habit of fixing data types. Even when using languages like Python, you can actively use optional strong typing packages to fix data types. The prerequisite for using dynamic types is that you already have the ability to handle these types; otherwise, every use of dynamic types is digging a pit for yourself. Using fixed types from the start is precisely training this ability. In fact, the latest C# meetings are trying to compromise on this by introducing some proposals, but unfortunately, the current proposals are not satisfactory. We will discuss this part later when we talk about dynamic language runtime, but for now, using fixed types is the best choice."
+    },
+    "98d3ee8f578e75c1cccb": {
+      "source": "变量可以被传入到函数中，这时候的变量就成为函数的参数（Parameter），例如我们上一章刚刚提到的Console.WriteLine函数。如清单2.1所示，我们将Hello, World!这个字符串转换为了一个变量，之后再传入这个输出函数，不难发现程序的执行结果跟之前是一样的。因此，这个函数实际上需要接收参数的就是一个变量，任何函数都是这样，接收0到多个变量，返回0或1个值，这些被接收的变量称之为函数的参数列表（Parameter List）。",
+      "en": "Variables can be passed into functions, at which point they become parameters of the function, such as the Console.WriteLine function we just mentioned in the previous chapter. As shown in Listing 2.1, we convert the string \"Hello, World!\" into a variable and then pass it into the output function. It's easy to see that the program's execution result is the same as before. Therefore, what this function actually receives as parameters are variables. Any function works this way: it receives 0 or more variables and returns 0 or 1 value. These received variables are called the parameter list of the function."
+    },
+    "b0e821ddac4d2880d0ae": {
+      "source": "参数这个词也可以被简写为param，不过当你开始使用param这个词的时候，你就会惊奇的发现自己再也不会拼parameter了。就像我们经常会给一个没什么重要意义的临时变量起名为temp，然后用多了就会发现已经无法拼写temporary这个词一样。当然我写这段话的目的并不是反对使用简写，相反的，简写是一个流行、方便的选择，当你在别人的代码中看到这种简写时，你能反应出来的最相近的词往往就是它的真实含义，例如info指代information，src指代source。但是一定不要使用毫无语义的简写，例如WebController不能叫wc，ModelData更不能叫md。这里有一个非常经典的笑话，如果你平时经常浏览类似于小红书一类的社交平台，或许已经看到了这个帖子。",
+      "en": "The word \"parameter\" can also be abbreviated as \"param.\" However, once you start using \"param,\" you'll be surprised to find that you can never spell \"parameter\" again. It's like how we often name a temporary variable with little significance as \"temp,\" and after using it too much, we find we can no longer spell \"temporary.\" Of course, I'm not writing this to oppose using abbreviations. On the contrary, abbreviations are a popular and convenient choice. When you see such abbreviations in others' code, the closest word you can think of is often its true meaning, such as \"info\" for \"information\" and \"src\" for \"source.\" But never use abbreviations without semantic meaning. For example, WebController should not be called \"wc,\" and ModelData should not be called \"md.\" There is a classic joke here; if you often browse social platforms like Xiaohongshu, you might have already seen this post."
+    },
+    "9e6c125c39452cfe335a": {
+      "source": "中国为什么用脏话写代码",
+      "en": "Why China Uses Profanity to Write Code"
+    },
+    "5b6cdb513e9682436a45": {
+      "source": "大家好我是Sven。",
+      "en": "Hello everyone, I'm Sven."
+    },
+    "e65e6d0a399078e9231f": {
+      "source": "今天我的代码合并请求差点让我被保安赶出大楼，我现在正在恶补中国网络脏话大全。",
+      "en": "Today, my code merge request almost got me kicked out of the building by security. I'm now cramming a comprehensive dictionary of Chinese internet profanity."
+    },
+    "1c9ff02c41f91c6c0752": {
+      "source": "上周我接手了一个离职中国同事的项目。我发现他的核心代码里频繁出现两个神秘的字母组合：wc和md。为了更好地融入本土团队我特意去中文互联网上进行了查询。网友们非常明确地告诉我wc是我操的缩写，代表一种极度震撼的情绪；而md是妈的的意思，是一句用来表达愤怒的古老咒语。我受到了极大的文化震撼，我以为我发现了一种神秘的东方赛博朋克哲学:中国程序员竟然通过在代码里写入恶毒的咒语来恐吓系统里的bug——只要你骂得足够脏代码就会乖乖运行。这简直太硬核了，非常符合我们维京人的战斗精神。",
+      "en": "Last week, I took over a project from a Chinese colleague who had left the company. I noticed that two mysterious letter combinations frequently appeared in his core code: wc and md. To better integrate into the local team, I specifically searched the Chinese internet for information. Netizens clearly told me that wc is an abbreviation for \"wǒ cāo\" (I f***), representing an extremely shocking emotion, while md stands for \"mā de\" (damn it), an ancient curse used to express anger. I was greatly culturally shocked, thinking I had discovered a mysterious Eastern cyberpunk philosophy: Chinese programmers actually intimidate bugs in the system by writing malicious curses into the code—as long as you curse dirty enough, the code will obediently run. This is incredibly hardcore and perfectly matches our Viking fighting spirit."
+    },
+    "254a6da65063d90824b2": {
+      "source": "为了向这种伟大的本土编程文化致敬我决定在我的新项目里将其发扬光大，我目前负责开发公司最新的核心支付网关，这是一项非常严肃的工作。为了展现我强大的赛博法力我把最高级别的支付入口变量命名为，super_wc，为了镇压所有可能的系统崩溃我把最底层的报错拦截器命名为fatal_md。",
+      "en": "To pay tribute to this great local programming culture, I decided to promote it in my new project. I am currently responsible for developing the company's latest core payment gateway, which is a very serious job. To showcase my powerful cyber magic, I named the highest-level payment entry variable super_wc, and to suppress all possible system crashes, I named the lowest-level error interceptor fatal_md."
+    },
+    "8104ed858b0d5dce9e3d": {
+      "source": "下午我们在大会议室进行代码审查。我把我那段充满东方战斗精神的代码投屏在了巨大的显示器上。会议室里死一般的寂静。十五个中国程序员死死盯着屏幕上的超级我操和致命妈的。没有一个人敲打键盘。大家都用一种看精神病人的眼神看着我。主管深吸了一口气。他问我：Sven你是不是对公司的薪酬制度有什么极端的暴力倾向。",
+      "en": "In the afternoon, we conducted a code review in the large conference room. I projected my code full of Eastern fighting spirit onto the huge monitor. There was dead silence in the conference room. Fifteen Chinese programmers stared at the screen showing \"super wǒ cāo\" and \"fatal mā de.\" No one typed. Everyone looked at me as if I were a mental patient. The team lead took a deep breath and asked me: \"Sven, do you have any extreme violent tendencies toward the company's compensation system?\""
+    },
+    "8e0d478ddba571f3fa36": {
+      "source": "我挺起胸膛，非常自豪地说完全没有。我只是在使用中国传统的赛博法术来稳定我们的支付系统。接着我非常认真地向整个会议室解释了脏话咒语和bug之间的五行相克关系。我以为大家会为我惊人的文化融合能力鼓掌，但主管绝望地用双手捂住了脸。",
+      "en": "I puffed out my chest and said proudly, \"Not at all. I am simply using traditional Chinese cyber spells to stabilize our payment system.\" Then I very seriously explained to the entire conference room the five-element mutual restraint relationship between curse words and bugs. I thought everyone would applaud my amazing cultural integration ability, but the team lead covered his face with both hands in despair."
+    },
+    "942625918d19b63555cf": {
+      "source": "坐在我旁边的好心同事用极其微弱的声音告诉我真相：那个离职的同事当时只是在正常使用英文缩写。wc代表的是Web Controller也就是网络控制器，md代表的是Model Data也就是模型数据。",
+      "en": "The kind colleague sitting next to me told me the truth in an extremely faint voice: that former colleague was just using English abbreviations normally. wc stands for Web Controller, and md stands for Model Data."
+    },
+    "8944fdc8f709030a16a2": {
+      "source": "根本没有人在代码里施展赛博法术，只有我一个人像个傻子一样在支付网关里疯狂骂街。",
+      "en": "No one was casting cyber spells in the code; only I, like a fool, was furiously swearing in the payment gateway."
+    },
+    "8d35b828149639597555": {
+      "source": "我现在正坐在工位上一行一行地把我的赛博咒语改回无聊的英文单词。",
+      "en": "I am now sitting at my desk, line by line, changing my cyber curses back into boring English words."
+    },
+    "89751bfa289fc604ca17": {
+      "source": "我觉得中国互联网的缩写文化实在太危险了。它差一点就让公司的核心支付系统变成了一个只会口吐芬芳的数字流氓。",
+      "en": "I think the abbreviation culture on the Chinese internet is really dangerous. It almost turned the company's core payment system into a digital hooligan that only spews profanity."
+    },
+    "3afda59c8d48f6e647f8": {
+      "source": "因此笔者并不建议你使用现在中文互联网上流行的首字母缩写，例如文中的WebController，一般我们是不会使用简写的，如果确实想偷懒，你宁可管它叫Controller或者WebCtrl，也不要写成wc，这将可能会导致严重的误解，甚至有可能你自己回头看代码的时候也认不出来。除了缩写之外，命名变量还需要遵守一些规范，一部分是硬性遵守的，如果不遵守程序将直接出现错误并不通过编译，这一部分规范很简单，只有两条，分别是：",
+      "en": "Therefore, the author does not recommend using the popular initial abbreviations on the Chinese internet. For example, for WebController in the text, we generally do not use abbreviations. If you really want to be lazy, you would rather call it Controller or WebCtrl than write wc, which could lead to serious misunderstandings, and even you yourself might not recognize it when looking back at the code. Besides abbreviations, naming variables also requires following some conventions. Some are mandatory; if not followed, the program will directly error and fail to compile. This part is simple, with only two rules:"
+    },
+    "3bcd3463dc54f1360f07": {
+      "source": "（1）变量只能以数字、字母和下划线命名；",
+      "en": "(1) Variables can only be named with digits, letters, and underscores;"
+    },
+    "8d0d6f15ceeceb1320af": {
+      "source": "（2）变量名不能以数字开头，不能与关键字重名。",
+      "en": "(2) Variable names cannot start with a digit and cannot duplicate keywords."
+    },
+    "9f73405331d789edd62e": {
+      "source": "还有一部分不是硬性遵守的，但是不遵守会大大降低代码的可维护性，这一部分内容比较多，但是我们现在只需要学习两条：",
+      "en": "There is also a part that is not mandatory, but not following it will greatly reduce code maintainability. This part has more content, but for now we only need to learn two rules:"
+    },
+    "b417beb75cada9e3caf6": {
+      "source": "（1）如果变量由多个单词构成，那么除了第一个单词外，其余单词的首字母均为大写，例如currentIndex；",
+      "en": "(1) If a variable consists of multiple words, then except for the first word, the first letter of each subsequent word should be uppercase, e.g., currentIndex;"
+    },
+    "8ee330579ecc8eb1428a": {
+      "source": "（2）不要在变量中滥用下划线（_）符号。",
+      "en": "(2) Do not abuse the underscore (_) symbol in variables."
+    },
+    "edf9d17b922dbe1e3eeb": {
+      "source": "究其根本，是因为我们现在使用的变量都是局部变量（Local Variable），一般需要遵守小驼峰规则（Camel Case）。不过我们现在不需要关心什么是局部变量，只需要先遵守好这些规则就好了。",
+      "en": "The fundamental reason is that the variables we currently use are local variables, which generally need to follow the camel case rule. But we don't need to worry about what local variables are now; just follow these rules first."
+    },
+    "dd809482a9be7e9cc1e3": {
+      "source": "变量除了可以直接用固定值创建外，还有一种重要的来源就是函数的返回值，我们已经学习了使用WriteLine函数进行输出，与之相对的，你有可能已经猜到了ReadLine函数可以用于输入，该函数的行为就是读取用户的一行输入，并以字符串的形式返回，既然是以字符串的形式返回了，那么我们当然可以通过一个字符串变量来进行捕获。清单2.1展示了一个简易的“复读机”程序，该程序读取用户的输入，随即输出用户刚刚的输入。",
+      "en": "Besides creating variables directly with fixed values, another important source is the return value of functions. We have already learned to use the WriteLine function for output. Correspondingly, you may have guessed that the ReadLine function can be used for input. This function reads a line of user input and returns it as a string. Since it returns as a string, we can of course capture it with a string variable. Listing 2.1 shows a simple \"repeater\" program that reads user input and then outputs what the user just entered."
+    },
+    "d277004dd2becb02aa30": {
+      "source": "清单2.1 简易的复读机程序",
+      "en": "Listing 2.1 Simple Repeater Program"
+    },
+    "74ec611f3df4d35a497f": {
+      "source": "在该示例中，我们首先调用了WriteLine函数输出了一行提示，这里我们注意一个细节，就是这个\"请输入一句话\"本身——就是一个变量，准确的来说它是一个常量，因为这个字符串永远不会变化。之后，用户从控制台输入了一句话并按下回车键，回车键的功能是插入了一个不可见字符\\n，该字符控制计算机中的换行，于是触发了换行。由于换行被触发，因此ReadLine函数随即被调用，该函数读取用户刚刚输入的一行内容并以字符串的形式返回，在代码里看的话就是被存储在了text这个变量里，最后我们调用了WriteLine函数并传入方才创建的text变量，因此这个简单的程序就可以实现“复读机”的功能。",
+      "en": "In this example, we first call the WriteLine function to output a prompt. Note a detail: the string \"Please enter a sentence\" itself is a variable—more precisely, a constant, because this string never changes. Then, the user enters a sentence from the console and presses Enter. The Enter key inserts an invisible character \\n, which controls line breaks in the computer, thus triggering a new line. Since the line break is triggered, the ReadLine function is called, which reads the line the user just entered and returns it as a string. In the code, it is stored in the variable text. Finally, we call the WriteLine function with the text variable just created, so this simple program can implement the \"repeater\" function."
+    },
+    "965c07717f7bf6785fdf": {
+      "source": "在程序中，我们提到了形如\\n的不可见字符，这些字符起到控制字符串格式的作用，也称为转义字符（Escape Character）。比如我在这里插入一个\\n",
+      "en": "In programs, we mentioned invisible characters like \\n, which control string formatting and are also called escape characters. For example, if I insert a \\n here,"
+    },
+    "673165a403ea2b77a910": {
+      "source": "那么字符串就会换行。类似地，如果我插入的是\\t    那么剩下的部分将会移动一个制表符的位置，也就是常说的一个Tab的距离。由于制表符一般是四个空格，所以字符串剩余部分向后移动了四个空格。虽然在平时你输入这些符号不会有任何效果，但是你在编程语言的字符串中输入这么两个字符，你就会发现字符串格式出现了相应的变化，这也间接导致了一个小问题，如果你的字符串中需要一个反斜杠（\\）符号，直接在字符串中包含该符号将导致错误，你需要输入两个反斜杠（\\\\）才能打出一个反斜杠符号，前面的符号的作用是给后面的符号转义，让编译器知道这就是个普通的反斜杠，同样地，如果你需要在字符串中使用双引号，那么也需要使用一个反斜杠符号转义（\\”），这样编译器才知道你要输入的是双引号，而不是标记字符串的结束。为了方便查阅，图2.2为你整理了几个常用的转义字符。",
+      "en": "then the string will wrap to a new line. Similarly, if I insert \\t, the remaining part will move by one tab position, i.e., a Tab distance. Since a tab is usually four spaces, the remaining part of the string moves four spaces to the right. Although entering these symbols normally has no effect, when you enter these two characters in a programming language string, you will find the string format changes accordingly. This also indirectly causes a small problem: if your string needs a backslash (\\), directly including it in the string will cause an error. You need to enter two backslashes (\\\\) to output one backslash; the first backslash escapes the second, telling the compiler that this is just a regular backslash. Similarly, if you need to use double quotes in a string, you also need to use a backslash to escape it (\\\"), so the compiler knows you want to input a double quote, not mark the end of the string. For easy reference, Figure 2.2 lists several commonly used escape characters."
+    },
+    "5e249a1562f050914266": {
+      "source": "图2.2 常用转义字符",
+      "en": "Figure 2.2 Commonly Used Escape Characters"
+    },
+    "616a1ace30ef74715765": {
+      "source": "这些转义字符说起来比较抽象，笔者建议你打开Visual Studio，并运行清单2.2中的代码，观察字符串有何不同，以更好的理解转义字符的作用。",
+      "en": "These escape characters are somewhat abstract to describe. The author suggests you open Visual Studio and run the code in Listing 2.2 to observe the differences in strings and better understand the role of escape characters."
+    },
+    "a901a135533ba2fe1fc6": {
+      "source": "清单2.2 转义字符示例",
+      "en": "Listing 2.2 Escape Character Example"
+    },
+    "09bfde72bba3343258b7": {
+      "source": "在这里顺便补充一个小的趣事，在Windows中，文件中的换行实际上需要用到两个转义字符：\\r\\n，因此取两个字符的名称首字母称之为CR LF，而类似于Unix/Linux系统的文件只用一个转义字符\\n，因此被称为LF。我们平时看到的描述文件时使用的CRLF和LF就是这个意思。",
+      "en": "Here, let me add a small interesting fact: In Windows, line breaks in files actually require two escape characters: \\r\\n, so taking the first letters of the two characters, it is called CR LF. In contrast, files in Unix/Linux systems use only one escape character \\n, so it is called LF. The terms CRLF and LF we often see when describing files refer to this."
+    },
+    "f8452fe1435b3e2e909c": {
+      "source": "我们刚才谈及的实际上都是变量的“量”，而未涉及到变量的“变”。既然是变量，那么我们肯定是可以对其施加一些操作，让它产生变化。首先最重要的便是赋值，就是在数据范围内将变量从原来的值改为一个新的值，语法也十分简单，只需要使用一个等于号即可，变量名 = 新值。",
+      "en": "What we have discussed so far is actually the \"value\" of variables, not the \"change.\" Since they are variables, we can certainly perform operations on them to cause changes. The most important operation is assignment, which changes the variable from its original value to a new value within the data range. The syntax is very simple: just use an equals sign: variableName = newValue."
+    },
+    "223bd84b8823851679c6": {
+      "source": "变量之间可以进行运算，就像我们小学学过的数学一样，加号用于将两个变量相加，并返回这个两个变量相加的值，减号、乘号、除号同理。不过这里有一个特殊的符号我们需要着重介绍，%表示取余，x % y就表示x mod y。例如8除以3余2，于是8%3 = 2。但是需要注意的是，这些运算符只能用于数字和数字之间，而不能用于其它的情况。我们都知道2 + 2 = 4，但是2能跟一个形如“你好”的字符串相加吗？于情于理都是不能的。不过这里有一个例外，就是加号也可以用于两个字符串之间，作用是连接两个字符串。",
+      "en": "Variables can be operated on, just like the math we learned in elementary school. The plus sign adds two variables and returns the sum; the minus, multiplication, and division signs work similarly. However, there is a special symbol we need to introduce: % represents modulo, x % y means x mod y. For example, 8 divided by 3 leaves a remainder of 2, so 8 % 3 = 2. But note that these operators can only be used between numbers, not in other cases. We all know 2 + 2 = 4, but can 2 be added to a string like \"Hello\"? Logically, it cannot. However, there is an exception: the plus sign can also be used between two strings, and its effect is to concatenate the strings."
+    },
+    "46077de47c4fc8b7be3f": {
+      "source": "既然学习了变量的运算，我们就来写一个小程序，清单2.3表示一个简单的加法计算程序，该程序从控制台读取两个数字left和right，并向控制台输出计算left + right的结果。",
+      "en": "Now that we have learned variable operations, let's write a small program. Listing 2.3 shows a simple addition calculator program that reads two numbers left and right from the console and outputs the result of left + right to the console."
+    },
+    "3514c131c235ee9dd7d7": {
+      "source": "清单2.3 简易加法计算器",
+      "en": "Listing 2.3 Simple Addition Calculator"
+    },
+    "3beff77a104bb5572c01": {
+      "source": "当开始运行这个计算器时，你会发现它好像有点异常，当一个数和第二个数都是2时，程序输出了22，而不是4。如果多测试几组数据就会发现，这个计算器根本就没有计算加法，而是把我们的两个数字拼起来了。",
+      "en": "When you start running this calculator, you will find it seems a bit off. When both numbers are 2, the program outputs 22 instead of 4. If you test more sets of data, you will find that this calculator is not performing addition at all; it is concatenating our two numbers."
+    },
+    "6eb3d481368248586410": {
+      "source": "那么，还记得我们刚才谈到过的加号的行为吗？对于数字而言，将它们相加；对于字符串而言，将它们连接，所以真相只有一个，我们相加的两个变量根本不是两个整数，而是两个字符串。看一下ReadLine函数的返回值，正是一个字符串类型类型。",
+      "en": "Now, remember the behavior of the plus sign we discussed earlier? For numbers, it adds them; for strings, it concatenates them. So the truth is that the two variables we are adding are not two integers but two strings. Look at the return value of the ReadLine function; it is indeed a string type."
+    },
+    "441d0f1befad31ee0a8b": {
+      "source": "为了让这个加法计算器正常运行，我们需要将这个字符串转换为整数类型，这是一个相当麻烦的过程。幸运的是，.NET提供了一个名为Convert的类来帮助我们执行这些这些转换。在VS中输入Convert，我们就会看到该类提供的一系列名为ToXXXX转换方法，其中XXXX是你要转换的目标类型名。在这里我们需要将字符串转换为int，而int的完整类型名为Int32，所以我们需要调用Convert类的ToInt32方法将string转换为int，这样便可以保证两个数字正常的相加，修改后的代码如清单2.3所示。你现在应该对程序结构有了一个比较深刻的了解，为了节省篇幅，我们将在接下来的几章中给出Main函数及其内部的代码，而不再给出完整的命名空间—类—函数结构。",
+      "en": "To make this addition calculator work correctly, we need to convert this string to an integer type, which is a rather cumbersome process. Fortunately, .NET provides a class called Convert to help us perform these conversions. When you type Convert in VS, you will see a series of ToXXXX conversion methods provided by this class, where XXXX is the name of the target type you want to convert to. Here we need to convert a string to int, and the full type name of int is Int32, so we need to call the ToInt32 method of the Convert class to convert the string to int. This ensures the two numbers are added correctly. The modified code is shown in Listing 2.3. You should now have a deeper understanding of the program structure. To save space, we will provide the Main function and its internal code in the following chapters, without giving the complete namespace-class-function structure."
+    },
+    "a50c2317abd3802c907c": {
+      "source": "清单2.4 第一次修改后的简易加法计算器",
+      "en": "Listing 2.4 First Modified Simple Addition Calculator"
+    },
+    "d0683469898b8314fc4b": {
+      "source": "这时候程序就没有问题了，当你尝试运行这段修改后的程序就会发现，确实能够输出正确答案了…吗？当我们输入两个数字时，我们发现程序好像还是在尝试对两个数字做拼接，行为没有发生任何改变，这说明清单2.4中的程序依然是错误的！但这是为什么呢？",
+      "en": "Now the program should be fine... right? When you try to run this modified program, you will find that it still seems to be concatenating the two numbers, with no change in behavior. This indicates that the program in Listing 2.4 is still wrong! But why?"
+    },
+    "34b830559f4cc0fe8456": {
+      "source": "还记得我们一开始就讲到的一条原则吗？变量类型始终保持不变，一个字符串不可能因为你调用了一个函数就自己变成int了，因此这个转换结果肯定是用另一种方式返回的。既然都提到“返回”了，我们不妨看看这个函数的返回值，果然是int。因此思路就很明确了，我们需要使用另一个变量来接收这个转换后的值，之后将它们相加，最终程序如清单2.5所示。",
+      "en": "Remember a principle we mentioned at the beginning? The variable type always remains the same; a string cannot turn itself into an int just because you call a function. Therefore, the conversion result must be returned in another way. Since we mentioned \"return,\" let's look at the return value of this function; it is indeed int. So the idea is clear: we need to use another variable to receive the converted value, then add them together. The final program is shown in Listing 2.5."
+    },
+    "2cef6ef9de2774a49131": {
+      "source": "清单2.5 能够正常运行的简易加法计算器",
+      "en": "Listing 2.5 Simple Addition Calculator That Works Correctly"
+    },
+    "8a39bdbafddce7532c5f": {
+      "source": "这里有几个小巧思：转换后的变量命名为leftNum和rightNum，而不是numLeft和numRight。这两种命名都是没问题的，但IDE都有智能提示功能，使用第2种命名方法的话，输入一个n，我们需要再找一下到底需要使用哪个变量，而使用第1种命名方法，只需要直接输入l或r，提示出的第一个变量就是我们需要使用的，这样就节省了寻找变量这个过程；最终运算结果的变量命名为sum而不是result，这是因为清晰的语义好过模糊的语义，命名为sum别人一看就知道你在计算和，而命名为result的话，就需要再一下代码才能知道你的目的是什么。",
+      "en": "Here are a few clever tips: The converted variables are named leftNum and rightNum, not numLeft and numRight. Both naming methods are fine, but IDEs have IntelliSense. With the second naming method, typing 'n' requires you to find which variable to use; with the first method, just type 'l' or 'r', and the first suggested variable is the one you need, saving the time of searching for the variable. The final result variable is named sum instead of result, because clear semantics are better than vague semantics. Naming it sum immediately tells others you are calculating a sum, whereas naming it result requires looking at the code to understand your purpose."
+    },
+    "117e0a21d81436a7103f": {
+      "source": "类似于现实中，运算也是有优先级的，很多教程都会花费大量的教程来讲解运算优先级顺序，但这是毫无必要的。笔者在实际编程时，从来不会考虑运算符的优先级，这是因为有一个叫做小括号的运算符，它始终拥有最高的优先级，如果有地方我们不能确认运算的优先级，拿小括号给它括起来就行，如果这个小括号是没有必要的，那么在编辑器里这个括号就会变成灰色，我们再给它删除掉即可，这样就避免了代码冗长的问题。例如我们需要计算3加2，也就是5再除以4的余数，我们可以会编写类似于清单2.6的代码。",
+      "en": "Similar to real life, operations also have precedence. Many tutorials spend a lot of time explaining the order of operator precedence, but this is completely unnecessary. In my actual programming, I never consider operator precedence because there is an operator called parentheses, which always has the highest precedence. If there is a place where we are unsure about the precedence of operations, we can just wrap it with parentheses. If the parentheses are unnecessary, they will turn gray in the editor, and we can delete them, thus avoiding code verbosity. For example, if we need to calculate 3 plus 2, that is, the remainder of 5 divided by 4, we might write code similar to Listing 2.6."
+    },
+    "437c0d84851c95cd42b7": {
+      "source": "清单2.6 计算5除以4的余数",
+      "en": "Listing 2.6 Calculating the remainder of 5 divided by 4"
+    },
+    "08068133c0752dc4119b": {
+      "source": "运行这个程序，发现输出的值为5，这与预期不符，5除以4的余数应该为1。这是因为 % 的优先级比 + 的要高，程序先计算了 2 % 4 = 2，再计算3 + 2 = 5，才闹出了这个乌龙。解决方法很简单，我们给加法套上括号即可，由于括号的优先级最高，它强制程序先计算了3 + 2 = 5，之后再计算 5 % 4 = 1，这样就可以得到正确的结果，程序语句为var result = (3 + 2) % 4。",
+      "en": "Running this program, we find that the output value is 5, which is not as expected. The remainder of 5 divided by 4 should be 1. This is because the precedence of % is higher than that of +. The program first calculates 2 % 4 = 2, then 3 + 2 = 5, causing this blunder. The solution is simple: just wrap the addition with parentheses. Since parentheses have the highest precedence, they force the program to first calculate 3 + 2 = 5, and then calculate 5 % 4 = 1, thus obtaining the correct result. The program statement is var result = (3 + 2) % 4."
+    },
+    "c108dfea7fce7b56e021": {
+      "source": "为方便查阅，在此列出C#的运算优先级表，优先级从上到下依次降低。这个表格不需要背过，看一眼有个大体印象就行。",
+      "en": "For easy reference, here is the operator precedence table for C#. Precedence decreases from top to bottom. There is no need to memorize this table; just glance at it to get a general impression."
+    },
+    "58977904a384eb0b4019": {
+      "source": "图2.3 运算符优先级顺序",
+      "en": "Figure 2.3 Operator precedence order"
+    },
+    "2c5bb317e734c5c2fbea": {
+      "source": "在数据类型表中，最难理解的可能是布尔类型。布尔类型可能在生活中从未作为一个专有名词被提起，但是它已经是我们平时使用的最多的一个类型了，因为布尔类型通常表示表示真—假，或者是—否 这样一组对立的逻辑关系。这可能听起来有些抽象，我们来举个例子看，比如你的朋友问你今天下雨了没（isRainy），如果下雨了，那么你就跟他说是的（true），否则就是今天没下雨（false）。看到了吗？布尔类型实质上就是用于描述一件事是否成立的，放在程序中也是如此。",
+      "en": "In the data type table, the most difficult to understand might be the Boolean type. The Boolean type may never have been mentioned as a technical term in daily life, but it is actually one of the most commonly used types because it usually represents a pair of opposing logical relationships such as true-false or yes-no. This may sound a bit abstract. Let's take an example: suppose your friend asks you if it rained today (isRainy). If it rained, you say yes (true); otherwise, it didn't rain today (false). See? The Boolean type is essentially used to describe whether something is true, and the same applies in programs."
+    },
+    "2a1d8536e82649fca230": {
+      "source": "关系运算符的结果是该运算符是否成立，很容易理解它返回的值是布尔类型，如果成立，则返回true，否则返回false。清单2.7中的代码给出了几个简单的示例，用于验证关系运算符的结果是一个布尔型变量。< （小于）、> （大于）、<= （小于等于）、>= （大于等于）、== （等于）、!= （不等于）都是常用的关系运算符。需要强调的是，判断相等性使用的是双等号，这是为了跟赋值语句区分开。清单2.7给出了几个结论显而易见的关系运算示例。",
+      "en": "The result of a relational operator is whether the operator holds. It is easy to understand that the returned value is of Boolean type: if it holds, it returns true; otherwise, it returns false. The code in Listing 2.7 gives a few simple examples to verify that the result of a relational operator is a Boolean variable. < (less than), > (greater than), <= (less than or equal to), >= (greater than or equal to), == (equal to), != (not equal to) are commonly used relational operators. It is important to emphasize that equality is checked using double equals, to distinguish it from assignment statements. Listing 2.7 gives several examples of relational operations with obvious conclusions."
+    },
+    "a5bdf00bfe1b2539b052": {
+      "source": "清单2.7 关系运算示例",
+      "en": "Listing 2.7 Examples of relational operations"
+    },
+    "0a71d349db9f2f443cf5": {
+      "source": "控制台的结果是两行False和一行True，这印证了我们对于关系运算符的相关结论。不过到了这里你可能会存在一些疑问：不是说WriteLine函数的参数是一个字符串吗，为什么这里我们可以传入一个布尔类型？这是因为这个函数本身比较聪明，那么这个函数为什么可以比较聪明？我们考虑这个函数的行为，它只需要把给定的参数输出的控制台上，因此它可以通过一些手段来处理这些不是字符串类型的参数，并转换为字符串输出到控制台上。但是对于一个功能是加法的函数，就不可能变得这么“聪明”。我们将会在日后的函数章节中进一步讨论这部分话题。",
+      "en": "The console output is two lines of False and one line of True, which confirms our conclusions about relational operators. However, you might have some questions: didn't we say that the parameter of the WriteLine function is a string? Why can we pass a Boolean type here? This is because the function itself is quite smart. So why can this function be smart? Consider the behavior of this function: it only needs to output the given parameter to the console. Therefore, it can handle parameters that are not string types through some means and convert them to strings for output to the console. However, for a function whose purpose is addition, it cannot be so \"smart.\" We will discuss this topic further in the chapter on functions later."
+    },
+    "cbf2b6b907f89b6a4cc2": {
+      "source": "我们刚才在表达式中使用的都是常量，而关系运算符最重要的一点在于可以对变量进行比较，在清单2.7中，我们可以将运算符的任何一侧替换为变量，在接下来的情境中你将会体验到这一点。",
+      "en": "We have been using constants in expressions so far, but the most important point about relational operators is that they can compare variables. In Listing 2.7, we can replace either side of the operator with a variable, and you will experience this in the following scenarios."
+    },
+    "e2913bd270c9f111d58f": {
+      "source": "在实际情境中，我们往往会面临更加复杂的情况。例如某景点要求年龄在18周岁以上，60周岁以下的游客购买门票，这时的情况就不是一个表达式就能搞定的了。幸运的是，逻辑运算符可以帮我们解决这个问题。&&（与）、||（或）、!（非）是就目前而言使用的最为广泛的逻辑运算符，它们用于连接多个表达式，并给出最终结果。var needTicket = age >= 18 && age <= 60; 该语句连接了两个表达式，它们分别判断用户的年龄是否大于18、用户的年龄是否小于60，并使用与运算符连接。当且仅当两个表达式同时成立，与运算符才会返回True，否则返回False。类似地，或运算符会在两个表达式中至少任意一个成立时返回True，当且仅当两个表达式均不成立时才返回False。非运算符比较特殊，它用于翻转布尔变量，如果我们希望判断一个用户是否不需要买票而不是是否需要买票时，不需要重写表达式只需要在需要买票的字段前面加一个非运算符，变成!needTicket，就可以实现预期效果。",
+      "en": "In real-world scenarios, we often face more complex situations. For example, a scenic spot requires visitors aged 18 or older but under 60 to purchase tickets. In this case, a single expression cannot handle it. Fortunately, logical operators can help us solve this problem. && (AND), || (OR), and ! (NOT) are the most widely used logical operators so far. They are used to connect multiple expressions and give the final result. var needTicket = age >= 18 && age <= 60; This statement connects two expressions, which respectively check whether the user's age is greater than or equal to 18 and whether the user's age is less than or equal to 60, and connects them with the AND operator. The AND operator returns true if and only if both expressions are true; otherwise, it returns false. Similarly, the OR operator returns true if at least one of the two expressions is true, and returns false only when both expressions are false. The NOT operator is special; it is used to flip a Boolean variable. If we want to determine whether a user does not need to buy a ticket instead of whether they need to buy one, we don't need to rewrite the expression; we just add a NOT operator in front of the needTicket field, turning it into !needTicket, to achieve the desired effect."
+    },
+    "1f7d4b6b194f217902af": {
+      "source": "图2.4所示表格详细列出了逻辑运算符的具体行为。这种列出了所有可能的输入组合及其对应的输出值的表格被称为真值表（Truth Table）。",
+      "en": "The table in Figure 2.4 lists the specific behavior of logical operators in detail. Such a table that lists all possible input combinations and their corresponding output values is called a truth table."
+    },
+    "bc786b87250014802a97": {
+      "source": "图2.4 常见逻辑运算符的真值表",
+      "en": "Figure 2.4 Truth table of common logical operators"
+    },
+    "c14b7b4fe185a6ffaba1": {
+      "source": "那么既然事已至此，我们就一鼓作气把前面提到的门票购买系统做完吧。用户从控制台输入自己的年龄，随后程序向控制台输出是（True）否（False）需要购买门票。这个场景将涉及到我们之前所学习过的所有知识，请务必在自己尝试后再查看清单2.8中的代码示例和讲解。",
+      "en": "Now that we've come this far, let's finish the ticket purchase system mentioned earlier. The user enters their age from the console, and then the program outputs whether (True) or not (False) they need to purchase a ticket. This scenario will involve all the knowledge we have learned so far. Please be sure to try it yourself before looking at the code example and explanation in Listing 2.8."
+    },
+    "f7210cc822bad859b1ad": {
+      "source": "清单2.8",
+      "en": "Listing 2.8"
+    },
+    "2fd914f5a85cfaf02734": {
+      "source": "在这段代码里，我们可以注意到几个有趣的点。首先，我们在第7行调用了Write方法而不是WriteLine，这是为了改善界面显示而为之。在以前的项目中，我们使用WriteLine方法提示用户输入，但是输入的光标移动到了下一行，这多少让人感觉有些割裂。为了解决这个问题，我们首先调用Write方法向控制台输出“请输入您的年龄：”，待用户输入后按下回车，自然就会产生换行。这样的换行更加符合用户预期，流程如图2.5所示。",
+      "en": "In this code, we can notice a few interesting points. First, we called the Write method instead of WriteLine on line 7 to improve the interface display. In previous projects, we used the WriteLine method to prompt the user for input, but the input cursor moved to the next line, which felt somewhat disjointed. To solve this problem, we first call the Write method to output \"Please enter your age: \" to the console. After the user enters their age and presses Enter, a line break naturally occurs. This line break is more in line with user expectations, as shown in Figure 2.5."
+    },
+    "db60f148ad8bca30d4ab": {
+      "source": "图2.5 换行流程图解",
+      "en": "Figure 2.5 Diagram of line break flow"
+    },
+    "76910a6cb5db7b457b1b": {
+      "source": "另外在第15行中，我们的表达式都使用小括号包裹了起来，这其实与运算符优先级无关，IDE甚至有可能提示你移除冗余的括号。但是移除括号之后这个表达式会变得长长一串而没有任何的层次感。这里的小括号起的作用就是在不影响代码运行顺序的前提下，给表达式营造出层次感，就像这里的代码我们一眼就能看出是两个表达式使用与运算符连接了起来。",
+      "en": "Additionally, on line 15, our expressions are wrapped in parentheses. This is actually unrelated to operator precedence; the IDE might even prompt you to remove redundant parentheses. However, removing the parentheses would make the expression a long string without any sense of hierarchy. The role of parentheses here is to create a sense of hierarchy in the expression without affecting the order of execution, just like in this code, where we can see at a glance that two expressions are connected with the AND operator."
+    },
+    "68842b9a1cb7814c0d5d": {
+      "source": "最后，就是我们貌似在第14行中将一个字符串值跟一个布尔值相加了，这本应是绝对不允许的，但是编译器比较聪明，它知道你只是想把这个布尔值拼接上去罢了，因此自动调用了一个转换方法帮你转换为了字符串，这时候的字符串是一个临时的新变量，然后与前面的字符串拼接。",
+      "en": "Finally, it seems that on line 14, we are adding a string value to a Boolean value. This should normally be absolutely forbidden, but the compiler is smart enough to know that you just want to concatenate that Boolean value. Therefore, it automatically calls a conversion method to convert it to a string. At this point, the string is a temporary new variable, which is then concatenated with the preceding string."
+    },
+    "6172a47b878d14836d13": {
+      "source": "还有另一种可能会引发此种状况——隐式转换（Implicit Conversion）。隐式转换就是在没有手动调用转换方法的前提下，帮你转换为需要的类型。国内教材提及隐式转换时通常会给出一个晦涩难懂的判别条件，这是没有必要的。只要我们认为一个类型可以安全、完美的转换的另一个类，那么这两个类的单向隐式转换成立。举个例子来说，对于一个整数来说，它可以不丢失任何精度的情况下转换为小数，因此编译器可以对其进行隐式转换；而相反的，对于一个小数而言，如果要转换为整数就会丢失小数点后的所有内容，因此这个转换是危险的、不可接受的，编译器就不会对其进行隐式转换。在本章的习题2中给出了具体的示例，你将运用刚刚学到的隐式转换知识进行解释。",
+      "en": "There is another situation that can cause this—implicit conversion. Implicit conversion means that the compiler automatically converts to the required type without manually calling a conversion method. Domestic textbooks often give obscure criteria for determining implicit conversion, which is unnecessary. As long as we believe that one type can be safely and perfectly converted to another, then a one-way implicit conversion between these two types holds. For example, an integer can be converted to a decimal without losing any precision, so the compiler can perform implicit conversion. Conversely, if a decimal is converted to an integer, all content after the decimal point is lost, so this conversion is dangerous and unacceptable, and the compiler will not perform implicit conversion. A specific example is given in Exercise 2 of this chapter, where you will use the knowledge of implicit conversion you just learned to explain."
+    },
+    "14634494db1dab140d5c": {
+      "source": "至此，我们已经完全学习了变量及其转换方法，但是能完成的功能依旧有限，回到我们刚才的购票项目，现在我们能够实现的仅仅只是输出简单的布尔值，而不能实现输出“您需要买票”/“您不需要买票”这种功能。在接下来的一章中，我们将学习流程控制，流程控制语句将带来前所未有的极大自由度，从而实现很多复杂且有趣的效果。",
+      "en": "So far, we have fully learned about variables and their conversion methods, but the functionality we can achieve is still limited. Returning to our ticket purchase project, what we can currently achieve is only outputting simple Boolean values, not outputting functions like \"You need to buy a ticket\" / \"You do not need to buy a ticket.\" In the next chapter, we will learn about flow control. Flow control statements will bring unprecedented freedom, enabling us to achieve many complex and interesting effects."
+    },
+    "7b0cf4640c11641756b8": {
+      "source": "重力系统是游戏中最重要的部分之一，如右图所示，一小球由高度为H0的空中垂直释放。已知下降高度H与时间t之间的关系式为，取。",
+      "en": "The gravity system is one of the most important parts of a game. As shown in the figure on the right, a small ball is released vertically from a height H0 in the air. It is known that the relationship between the falling height H and time t is given by , taking ."
+    },
+    "77a500ffbbb9af243256": {
+      "source": "（1）提示用户从键盘输入t，求小球的释放高度H0；",
+      "en": "(1) Prompt the user to input t from the keyboard, and find the release height H0 of the ball;"
+    },
+    "4820abdc624db118d32b": {
+      "source": "（2）提示用户从键盘输入小球的释放高度H0，求t。提示：们在正文中只提及了常用的运算，对于复杂的运算，例如开平方根，我们需要使用Math类提供的一系列函数完成。在这个问题中，你可能需要使用Math.Sqrt函数，该函数传入一个double类型，返回一个double类型，表示开平方后的结果。（参考答案位置：...\\ Chapter2\\Problem01）",
+      "en": "(2) Prompt the user to input the release height H0 of the ball from the keyboard, and find t. Hint: In the main text, we only mentioned common operations. For complex operations, such as square root, we need to use a series of functions provided by the Math class. In this problem, you may need to use the Math.Sqrt function, which takes a double type and returns a double type, representing the result after taking the square root. (Reference answer location: ...\\ Chapter2\\Problem01)"
+    },
+    "3191b01d57db42db2528": {
+      "source": "请在项目中完成操作：",
+      "en": "Please complete the operations in the project:"
+    },
+    "94284c569bb7fede2a1e": {
+      "source": "（1）在刚才完成的习题1中，我们知道Math.Sqrt函数需要传入一个double类型，但是传入一个int类型是否可以？",
+      "en": "(1) In Exercise 1 just completed, we know that the Math.Sqrt function requires a double type. But can we pass an int type?"
+    },
+    "9dbc33964519c4230c1b": {
+      "source": "（2）现在我们尝试调用一个新的取绝对值的函数int.Abs，该函数要求传入一个int值，但是传入一个double类型是否可以？",
+      "en": "(2) Now we try to call a new absolute value function int.Abs, which requires an int value. But can we pass a double type?"
+    },
+    "d8f343a246a3fbc73f10": {
+      "source": "（3）我们已经反复提到变量类型不可变，那么为什么可以执行这样改变变量类型的转换呢？",
+      "en": "(3) We have repeatedly mentioned that variable types are immutable. So why can we perform such conversions that change the variable type?"
+    },
+    "10701af89f3154d5bc1f": {
+      "source": "参考答案：（1）可以。int 可以隐式转换为 double，因为这种转换是安全且无损的（整数范围完全包含在 double 的精确表示范围内，且不会丢失整数部分）。编译器会自动将 int 提升为 double，然后调用 Math.Sqrt(double)。（2）不可以。double 不能隐式转换为 int，因为这种转换是不安全的——double 的小数部分会被截断，且 double 的值范围远大于 int，可能溢出。编译器不会自动执行这种可能丢失数据的转换。（3）类型转换并非修改原变量，而是读取原变量的值、生成一个转换后的新值、再将这个新值传递给函数或存入新变量。原变量从头到尾类型和值都未发生任何变化，因此与“变量类型不可变”的原则完全不矛盾。",
+      "en": "Reference answers: (1) Yes. int can be implicitly converted to double because this conversion is safe and lossless (the integer range is completely within the exact representable range of double, and the integer part is not lost). The compiler automatically promotes int to double and then calls Math.Sqrt(double). (2) No. double cannot be implicitly converted to int because this conversion is unsafe—the fractional part of double is truncated, and the value range of double is much larger than int, which may cause overflow. The compiler will not automatically perform such a conversion that may lose data. (3) Type conversion does not modify the original variable; instead, it reads the value of the original variable, generates a new converted value, and then passes this new value to the function or stores it in a new variable. The original variable's type and value remain unchanged throughout, so it does not contradict the principle that \"variable types are immutable.\""
+    },
+    "3034aed7bcdb835f27a7": {
+      "source": "在前面的学习中，我们知道：一个程序想要运行起来，需要满足两个条件：（1）程序没有错误；（2）按下了编译并执行按键。设这两个条件分别为变量a和b，定义布尔型变量cannotRun表示程序未能运行，试写出定义该变量的表达式。",
+      "en": "From previous learning, we know that for a program to run, two conditions must be met: (1) the program has no errors; (2) the compile and run button has been pressed. Let these two conditions be variables a and b respectively. Define a Boolean variable cannotRun to indicate that the program failed to run. Try to write the expression that defines this variable."
+    },
+    "78b64330907e5eaaa02f": {
+      "source": "（1）你发现了什么？逻辑运算符是否也存在一个优先级顺序？",
+      "en": "(1) What did you discover? Do logical operators also have a precedence order?"
+    },
+    "2be6d64f8f9f7c472b97": {
+      "source": "参考答案：变量定义表达式：var cannotRun = !(a && b); 发现了 !（逻辑非）的优先级高于 &&。如果 ! 和 &&、|| 优先级相同（从左到右计算），那么 !a && b 会被理解为 (!a) && b 还是 !(a && b)？答案很明确：!a && b 实际等于 (!a) && b，而不是 !(a && b)。这说明：! 会优先绑定到紧跟着它的那个变量上，而不是等到整个 && 运算结束再取反。这证明了 ! 的优先级高于 &&。",
+      "en": "Reference answer: Variable definition expression: var cannotRun = !(a && b); It was discovered that ! (logical NOT) has higher precedence than &&. If ! and &&, || had the same precedence (left-to-right evaluation), would !a && b be interpreted as (!a) && b or !(a && b)? The answer is clear: !a && b actually equals (!a) && b, not !(a && b). This shows that ! binds preferentially to the variable immediately following it, rather than waiting until the entire && operation is completed before negating. This proves that ! has higher precedence than &&."
+    },
+    "48ec588ba7f16ea559ed": {
+      "source": "（2）德·摩根定律指出：。事实上，||（逻辑或）与逻辑与一样，也低于 ! 的优先级，请使用逻辑或、逻辑非改写上述表达式。",
+      "en": "(2) De Morgan's laws state that: . In fact, || (logical OR) also has lower precedence than !, just like logical AND. Please rewrite the above expression using logical OR and logical NOT."
+    },
+    "c59b4c142584ab5758e5": {
+      "source": "第三章",
+      "en": "Chapter 3"
+    },
+    "2ed5a72181198c043f51": {
+      "source": "流程控制是程序设计的心脏",
+      "en": "Flow control is the heart of programming."
+    },
+    "2443dc9bf5b68743a485": {
+      "source": "虽然看似我们只学到了这本书的第三章，但事实上学完这一章之后，你的编程就已经完全达到入门水平了。利用流程控制语句，你可以实现许多复杂的功能，甚至是制作一个完整的文字游戏，控制台版飞行棋游戏，等等。",
+      "en": "Although it may seem that we have only reached the third chapter of this book, after completing this chapter, your programming skills will have fully reached the beginner level. Using flow control statements, you can implement many complex functions, even creating a complete text-based game, a console version of a board game, and so on."
+    },
+    "5d568ba059ae7b8ad5b5": {
+      "source": "我们在上一章就提到了布尔型变量，但是截止到目前而言，这个类型的变量作用有限，充其量就是往控制台上输出一个true或者false，甚至无法依照条件输出真和假这两个汉字。",
+      "en": "We mentioned Boolean variables in the previous chapter, but so far, the role of this type of variable has been limited. At best, it can output 'true' or 'false' to the console, and it cannot even output the Chinese characters '真' and '假' conditionally."
+    },
+    "e198d392b12ce09a3987": {
+      "source": "或许你在完成上一章的项目时就已经感受到了，既然布尔类型变量能够表示一个条件是真还是假，那么我们迫切的需要一种方案，在这个布尔值是真时才执行一些操作，而当它为假时就不执行这些操作。为此if语句应运而生，该语句的语法如清单3.1所示。",
+      "en": "Perhaps you already felt when completing the project in the previous chapter that since a Boolean variable can represent whether a condition is true or false, we urgently need a way to execute some operations only when the Boolean value is true, and not execute them when it is false. For this purpose, the if statement was created. The syntax of this statement is shown in Listing 3.1."
+    },
+    "4290461227d691bf09f3": {
+      "source": "清单3.1 if语句语法",
+      "en": "Listing 3.1 if statement syntax"
+    },
+    "e5842b403271dff4d45a": {
+      "source": "显见该语句使用了一对花括号包裹一系列语句，这就是一个代码块。在第一章我们就提到过，代码块使用一对大括号标定自己的作用域，因此if语句管的代码就仅限于这一对大括号里面的，大括号外面的不管。而小括号中expr是一个布尔值，一般地，没有人会写if(true)和if(false)这样的东西，因为这表示if代码块的代码会被永远执行或者永远不执行。对于前者，写个if没有必要；对于后者，你还写这段代码干嘛？不难想到，这个布尔值通常会由表达式动态产生，因此当你按下Tab键进行if语句自动补全时，小括号中默认出现的占位符是expr（表达式），而不是布尔值。",
+      "en": "It is evident that this statement uses a pair of curly braces to enclose a series of statements, forming a code block. As mentioned in Chapter 1, a code block uses a pair of braces to define its scope. Therefore, the if statement only governs the code within these braces, not the code outside. The expr in the parentheses is a Boolean value. Generally, no one writes if(true) or if(false), because this would mean the code block of the if statement is executed forever or never. For the former, writing an if is unnecessary; for the latter, why write that code at all? It is not hard to imagine that this Boolean value is usually generated dynamically by an expression. Therefore, when you press the Tab key for if statement auto-completion, the default placeholder in the parentheses is expr (expression), not a Boolean value."
+    },
+    "1d141151e83211b64c7d": {
+      "source": "现在，我们现在可以使用if语句改写上节2.8中的例子，如果需要购票，才输出您需要购票，否则程序结束，无需输出任何内容，这样的效果远远比输出一个True或者False更容易让用户接受。",
+      "en": "Now, we can use the if statement to rewrite the example from Section 2.8. If a ticket is needed, output 'You need to buy a ticket'; otherwise, the program ends without outputting anything. This effect is far more acceptable to users than outputting 'True' or 'False'."
+    },
+    "d125d6e2aa3d72ba7f20": {
+      "source": "清单3.2 使用if语句优化的购票项目代码",
+      "en": "Listing 3.2 Ticket purchase project code optimized with if statement"
+    },
+    "daeaaf97efb367d4a572": {
+      "source": "当然代码中也可以不使用needTicket变量，而是把表达式整个整合到if语句，写成if ((age >= 18) && (age <= 60))的形式。但是笔者仍然强烈建议，当表达式较长时一定要写一个中间变量存储，一来便于识别，二来便于修改。从这段代码中我们同样可以认识到if语句所处的位置，它位于函数中，且仅作用于一对花括号包裹的代码块中。",
+      "en": "Of course, you could also omit the needTicket variable and integrate the entire expression into the if statement, writing it as if ((age >= 18) && (age <= 60)). However, the author strongly recommends that when the expression is long, you should store it in an intermediate variable for easier identification and modification. From this code, we can also see the position of the if statement: it is inside a function and only affects the code block enclosed by a pair of braces."
+    },
+    "b0e6e323fb0e0f5eefaa": {
+      "source": "当然，仅仅有一个if是不够的，在更多的时候，我们往往希望当变量为真或假时，执行不同的动作。例如对于清单3.2而言，我们希望如果不需要购票时，也输出您不需要购票。请试着自主修改清单3.2中代码的第9行之后的部分，实现这个功能，之后再继续阅读接下来的内容。",
+      "en": "Of course, having only an if is not enough. More often, we want to perform different actions depending on whether the variable is true or false. For example, in Listing 3.2, we might want to output 'You do not need to buy a ticket' when no ticket is needed. Try to modify the code after line 9 in Listing 3.2 yourself to implement this functionality, and then continue reading the following content."
+    },
+    "6ad29e743d6aa7a1dc2c": {
+      "source": "这个实现的思路还是很简单的，我们知道!运算符可以用来取反，因此我们再写一个if语句，如果needTicket的对立事件生成，也就是不需要购票，那么向控制台打印您不需要购票即可。限于篇幅原因，清单3.3中给出了清单3.2中代码第9行之后的部分。",
+      "en": "The implementation idea is quite simple. We know that the ! operator can be used to negate. So we write another if statement: if the opposite event of needTicket occurs, i.e., no ticket is needed, then print 'You do not need to buy a ticket' to the console. Due to space limitations, Listing 3.3 shows the part after line 9 of the code in Listing 3.2."
+    },
+    "595cdff25226919cbef7": {
+      "source": "清单3.3 两个if语句实现的购票系统",
+      "en": "Listing 3.3 Ticket purchase system implemented with two if statements"
+    },
+    "d9e73d05e4b1bf7b5f45": {
+      "source": "上述代码通过一对if语句处理了对立事件，但看起来有些呆呆的。这时该轮到if-else语句大显神通了。else语句接在一个if语句上形成if-else语句，如果if语句的条件成立，则执行if语句的代码块之中的内容，反之执行else语句的代码块之中的内容，这样我们便得到了一种更优雅的方式处理if语句的内容，使用if-else语句最终改写的购票系统如清单3.4所示。",
+      "en": "The above code handles opposite events with a pair of if statements, but it looks a bit clumsy. This is where the if-else statement comes into play. An else statement attached to an if statement forms an if-else statement. If the condition of the if statement is true, the code block of the if statement is executed; otherwise, the code block of the else statement is executed. This gives us a more elegant way to handle the content of the if statement. The final ticket purchase system rewritten using the if-else statement is shown in Listing 3.4."
+    },
+    "654af22a423d16be6b51": {
+      "source": "清单3.4 最终修改的购票系统",
+      "en": "Listing 3.4 Final modified ticket purchase system"
+    },
+    "efab72c5d70c42fe3156": {
+      "source": "至此，我们便通过不断学习新的知识，把这个购票系统一步步做到了从可用到好用的水平。在我们日后对语言的进一步探讨中也会发现，前沿技术手段日新月异，只有不断的学习才能保证你拥有把项目做好的能力。",
+      "en": "Thus, by continuously learning new knowledge, we have gradually improved this ticket purchase system from usable to user-friendly. As we further explore the language in the future, we will also find that cutting-edge technologies are changing rapidly. Only continuous learning can ensure that you have the ability to do projects well."
+    },
+    "c2869034fac29a344192": {
+      "source": "但是你很快就会发现，日常生活中的分支逻辑要比我们现在学到的if语句复杂的多，例如我们知道计算机二级考试设四个成绩等级：分数大于90为优秀；分数在80~89分之间为良好；分数在60~79分之间为合格；分数小于60为不合格。现在我们需要实现一个功能，用户从键盘输入分数，程序需要将分数转换为等级并输出在控制台上。这时候语句就会显得有些复杂了，我们分析一下：首先判断分数是否大于等于90，如果大于，则输出优秀；之后在else语句内再嵌套一个if语句，判断分数是否大于等于80，如果大于，则输出良好；之后在else语句内再嵌套一个if语句，判断分数是否大于等于60，如果大于，则输出合格，最后在else语句内输出不合格。这样说起来可能一时有些难以理解，因为这是一个三级嵌套的if语句，清单3.5展示了对应的程序结构。",
+      "en": "But you will soon discover that the branching logic in daily life is much more complex than the if statement we have learned. For example, the National Computer Rank Examination (NCRE) has four grade levels: a score greater than 90 is 'Excellent'; a score between 80 and 89 is 'Good'; a score between 60 and 79 is 'Pass'; a score less than 60 is 'Fail'. Now we need to implement a function where the user inputs a score from the keyboard, and the program converts the score into a grade and outputs it to the console. At this point, the statement becomes somewhat complex. Let's analyze: first, check if the score is greater than or equal to 90; if so, output 'Excellent'; then, within the else statement, nest another if statement to check if the score is greater than or equal to 80; if so, output 'Good'; then, within the else statement, nest another if statement to check if the score is greater than or equal to 60; if so, output 'Pass'; finally, in the else statement, output 'Fail'. This may be a bit difficult to understand at first because it is a three-level nested if statement. Listing 3.5 shows the corresponding program structure."
+    },
+    "ef8f9059dcb548a946f3": {
+      "source": "清单3.5 计算机二级考试等级转换系统",
+      "en": "Listing 3.5 NCRE grade conversion system"
+    },
+    "6cc348c3a9130a55d825": {
+      "source": "当条件可能变多时，程序的复杂度会肉眼可见的迅速增长，并且这种层层嵌套的代码及其容易让人红温加破防。但这时你应该已经有了一个明显的直觉：用箭头标记的几个if语句实际上是并列的，如果考了68分，那么只需要执行分数大于60分的语句，而不需要执行分数大于80分的语句。因此，我们可以把并列的if语句提到else上，形成if-else if-else语句，修改后的程序如清单3.5所示。",
+      "en": "When the number of conditions increases, the complexity of the program grows visibly and rapidly, and this kind of deeply nested code can easily frustrate and break you. But by now, you should have an obvious intuition: the if statements marked with arrows are actually parallel. If a score is 68, only the statement for scores greater than 60 needs to be executed, not the statement for scores greater than 80. Therefore, we can move the parallel if statements up to the else, forming an if-else if-else statement. The modified program is shown in Listing 3.5."
+    },
+    "48ca24023858dcc9516a": {
+      "source": "清单3.6 修改后的等级转换系统",
+      "en": "Listing 3.6 Modified grade conversion system"
+    },
+    "d6980ab7f447961e709e": {
+      "source": "在这段代码中，if语句没有使用一对花括号来声明程序块，这是因为在没有程序块的作用下，if语句的作用范围仅限于其下的一行代码，这种设计目的正是为了简化这种只需要执行一行语句的情况，让代码更加干净整洁。",
+      "en": "In this code, the if statement does not use a pair of braces to declare a block. This is because without a block, the scope of the if statement is limited to the next line of code. This design is intended to simplify cases where only one line of code needs to be executed, making the code cleaner and more concise."
+    },
+    "b59dedd439119b8b0afa": {
+      "source": "随着情况的进一步增多，虽然if语句仍然可以通过多分支来处理，但不可避免的会显得臃肿，这时我们就要引入一种专门为了处理多分支而特化的if语句了。switch-case语句作为一种特化的if语句应运而生，其形式如清单3.6所示。",
+      "en": "As the number of cases increases further, although the if statement can still handle multiple branches, it inevitably becomes bloated. At this point, we need to introduce a specialized if statement for handling multiple branches. The switch-case statement was created as a specialized if statement, and its form is shown in Listing 3.6."
+    },
+    "6b000500e6e5e0c82dcd": {
+      "source": "清单3.7  switch-case语句",
+      "en": "Listing 3.7 switch-case statement"
+    },
+    "d05c0f575cbf6a1e3ba0": {
+      "source": "其中的expression可以是任意类型的表达式，其结果也可以为任意类型，而并非仅限于bool。而const1等等表示常量，一旦表达式的值等于常量，就执行相应的语句，直到对应的break。该语句事实上包含了一系列case标签，每一个标签都类似于一个if语句，当表达式的值等于标签指定的常量时，则执行下面的内容，由于没有花括号标记作用域，因此语句执行到break位置，如果不加break则会提示无法跳出标签。常量能够匹配的范围是有限的，如果表达式不等于任何一个case标签的常量，则会匹配default标签并执行其中的语句。例如我们可以使用该语句将等级转换为对应的分数，如清单3.7所示。",
+      "en": "The expression can be of any type, and its result can also be of any type, not limited to bool. const1 and so on represent constants. Once the value of the expression equals a constant, the corresponding statement is executed until the corresponding break. This statement actually contains a series of case labels, each similar to an if statement. When the value of the expression equals the constant specified by the label, the content below is executed. Since there are no braces to mark the scope, execution continues until the break. If break is omitted, it will prompt that the label cannot be exited. The range of constants that can be matched is limited. If the expression does not equal any constant of a case label, the default label is matched and its statements are executed. For example, we can use this statement to convert a grade to a corresponding score range, as shown in Listing 3.7."
+    },
+    "a47029b88abd61bd9cf2": {
+      "source": "清单3.8 将等级转换为分数",
+      "en": "Listing 3.8 Converting grades to score ranges"
+    },
+    "192228d33f26235085cb": {
+      "source": "其中grade是一个变量，当然也可以看作是一个表达式，结果为一个字符串值，之后，使用case语句进行常量匹配，如果grade等于对应的字符串，那么就输出分数区间。",
+      "en": "Here, grade is a variable, which can also be considered an expression with a string result. Then, the case statement is used for constant matching. If grade equals the corresponding string, the score range is output."
+    },
+    "de282ccb0917f325fec9": {
+      "source": "很多教程往往对switch语句点到为止，就像薄雾间的山水、面纱下的女子，留下了恰到好处的朦胧，给人以无尽的遐想。遗憾的是，笔者在一线软件工程中几乎从来没有使用过该语句，稍加思考就会发现，该语句的适用范围较窄，仅仅可以匹配固定的值，甚至无法匹配一个范围或者一个组合条件；并且这个语句使用case标签和break标定作用范围，也远不如花括号来的直观。在底层开发等特化场景中它较为常用，但是在日常开发中几乎找不到什么应用场景。直到C# 7.0一剑开天门，引入了模式匹配（Pattern Matching）语法，通过将模式匹配与C# 8.0引入的switch表达式（Switch Expressions）相结合，我们能够以极度紧凑、声明式且类型安全的代码来处理极端复杂的业务逻辑。这彻底重塑了switch语法，让switch成为了一个前所未有的强大语句。",
+      "en": "Many tutorials often only briefly touch on the switch statement, like a landscape in mist or a woman behind a veil, leaving just the right amount of ambiguity and endless imagination. Unfortunately, the author has almost never used this statement in frontline software engineering. With a little thought, you will find that this statement has a narrow scope of application: it can only match fixed values, not a range or a combination of conditions. Moreover, this statement uses case labels and break to define the scope, which is far less intuitive than curly braces. It is more commonly used in specialized scenarios such as low-level development, but it is rarely applicable in everyday development. It wasn't until C# 7.0 opened a new door by introducing pattern matching syntax, and combining it with the switch expression introduced in C# 8.0, that we could handle extremely complex business logic with highly compact, declarative, and type-safe code. This completely reshaped the switch syntax, making switch an unprecedentedly powerful statement."
+    },
+    "ba58ecb99344fb510ba1": {
+      "source": "首先我们来探讨switch表达式，我们已经学习了if和switch语句，任何一个语句都是重量级选手，尤其是switch的语法比较复杂，case和break领域展开会让人感觉写的很烦，而switch表达式正式为了解决这个问题而生，它不但将switch表达式简化后直接倒挂在表达式后面，而且省去了繁杂的标签声明。该表达式的形式如清单3.8所示。",
+      "en": "First, let's discuss the switch expression. We have already learned the if and switch statements. Each statement is a heavyweight, especially the switch statement with its complex syntax. The case and break domain expansion can be annoying to write. The switch expression was created to solve this problem: it not only simplifies the switch expression and attaches it directly after the expression, but also eliminates the tedious label declarations. The form of this expression is shown in Listing 3.8."
+    },
+    "47445d0b078de2cd06c3": {
+      "source": "清单3.9  switch表达式",
+      "en": "Listing 3.9 switch expression"
+    },
+    "3c3d4dedc996333873ae": {
+      "source": "该语句由箭头符号（=>）表示返回的值，对于每一个不同的常量constx，返回值valx，而常量弃元（_）代表default语句。能够返回一个值也是这个语句被称为表达式的原因，接下来我们使用switch表达式来重写将等级转换为分数的小程序，将switch直接挂在grade变量后面，然后原方式匹配即可。",
+      "en": "This statement uses the arrow symbol (=>) to indicate the returned value. For each different constant constx, the return value is valx, and the constant discard (_) represents the default statement. The ability to return a value is why this statement is called an expression. Next, we use the switch expression to rewrite the small program that converts grades to score ranges. We attach switch directly after the grade variable and match in the original way."
+    },
+    "da82142c89627ea79ed9": {
+      "source": "清单3.10 使用switch表达式改写的等级转换器",
+      "en": "Listing 3.10 Grade converter rewritten using switch expression"
+    },
+    "35a3881db30321a8fce7": {
+      "source": "虽然switch表达式明显的改善了switch语句的语法，但是由于它只能匹配常量值，所以依然不能像if一样当C#中的一等公民。还记得吗？我们在上文还提到过switch表达式的另一块碎片，那就是模式匹配。模式匹配中的关系模式允许我们使用比较运算符表示一个取值范围，而非一个单纯的常量，这样我们便可以轻松的使用switch表达式重写清单3.6中将分数转换为等级的程序。",
+      "en": "Although the switch expression significantly improves the syntax of the switch statement, it can only match constant values, so it still cannot be a first-class citizen in C# like if. Remember? We also mentioned another piece of the switch expression earlier: pattern matching. Relational patterns in pattern matching allow us to use comparison operators to represent a range of values, rather than just a single constant. This way, we can easily use the switch expression to rewrite the program in Listing 3.6 that converts scores to grades."
+    },
+    "264ff0ef008d789bc2d7": {
+      "source": "清单3.11 使用switch表达式改写的分数转换器",
+      "en": "Listing 3.11 Score converter rewritten using switch expression"
+    },
+    "8e4dd8e58c09ab61f599": {
+      "source": "在这段程序中，我们终于可以对常量应用比较运算符，以确定一个范围了。可惜的是关系模式只能应用一个简单的比较运算符，而不能使用逻辑运算符创建条件组合。于是，C# 9.0便引入了逻辑模式来处理多个条件。逻辑模式允许你使用not、and和or三个逻辑连结符，将多个子模式组合成一个复杂的复合条件判断，与普通的表达式相对应，and对应   【1】   运算符，or对应   【2】   运算符，而not对应   【3】   运算符。",
+      "en": "In this program, we can finally apply comparison operators to constants to determine a range. Unfortunately, relational patterns can only use simple comparison operators, not logical operators to create condition combinations. Therefore, C# 9.0 introduced logical patterns to handle multiple conditions. Logical patterns allow you to use the three logical connectives not, and, and or to combine multiple subpatterns into a complex compound condition judgment. Corresponding to ordinary expressions, and corresponds to the 【1】 operator, or corresponds to the 【2】 operator, and not corresponds to the 【3】 operator."
+    },
+    "f9e5562dc84ffbae1bee": {
+      "source": "下面我们将使用逻辑模式来重写一下购票系统中的needTicket变量表达式，出于活动目的，该景区又另外制定了一条规则，岁数恰好等于40岁或50岁的游客也不需要购票。",
+      "en": "Next, we will use logical patterns to rewrite the needTicket variable expression in the ticket purchase system. For promotional purposes, the scenic spot has added another rule: visitors whose age is exactly 40 or 50 also do not need to buy a ticket."
+    },
+    "86dfc04889a13f19335d": {
+      "source": "清单3.12 使用switch表达式改写的分数转换器",
+      "en": "Listing 3.12 Score converter rewritten using switch expression"
+    },
+    "6f8a5235090768cdddbb": {
+      "source": "当然，模式匹配还有更多的形式，我们会在以后的学习中见到它们，我们现在只需要学习当前在我们认知范围内的两种模式匹配就行了。至此，我们已经认识了所有的分支语句，其中   【1】   语句用于应对较为复杂的情况，而对于逻辑较简单的情况，使用   【2】   表达式会更加方便。",
+      "en": "Of course, pattern matching has more forms, which we will encounter in future learning. For now, we only need to learn the two types of pattern matching within our current understanding. At this point, we have learned all the branching statements. Among them, the 【1】 statement is used for more complex situations, while for simpler logic, using the 【2】 expression is more convenient."
+    },
+    "e138b631cba22e96c4fd": {
+      "source": "作为一个售票系统而言，仅仅判断一个人是否需要买票是远远不够的，最重要的是需要提供实际的售票功能。景区的门票为一张50元，现在我们实现一个售票功能，用户输入买票张数，程序输出总价，用户输入确认购买后开始出票。方便起见，这里我们每出一张票，就向控制台输出一行“已出票1张”。作为一个已经学过了分支结构的程序员而言，这应该不存在什么大问题。",
+      "en": "As a ticketing system, merely determining whether a person needs to buy a ticket is far from enough. The most important thing is to provide actual ticketing functionality. The ticket price for the scenic spot is 50 yuan each. Now we implement a ticketing function: the user inputs the number of tickets to buy, the program outputs the total price, and after the user confirms the purchase, tickets are issued. For convenience, each time a ticket is issued, we output a line '1 ticket issued' to the console. As a programmer who has learned branching structures, this should not be a big problem."
+    },
+    "4e85cde08da4ff4ac6c8": {
+      "source": "清单3.13 购票系统",
+      "en": "Listing 3.13 Ticket purchase system"
+    },
+    "06624facd3b16e442626": {
+      "source": "好吧，看来问题还是出现了。由于用户买票的数量是不确定的，所以我们需要手动匹配每一种情况，并重复录入n条输出语句，这程序不得写到猴年马月去…那么是否存在一种方式，可以类似if语句那样，但是按照某种条件循环执行其中的语句块指定次数呢？你别说，还真有。while语句接受一个值为布尔的表达式，如果为true，则执行代码块中的所有语句，执行完一次之后再次判断这个表达式是否为true…直到表达式不成立为止，语句形式如清单3.14所示。",
+      "en": "Well, it seems the problem has indeed arisen. Since the number of tickets a user buys is uncertain, we need to manually match each situation and repeatedly enter n output statements. This program would take forever to write... So is there a way, similar to an if statement, that can execute a block of statements a specified number of times based on a certain condition? As it turns out, there is. The while statement accepts an expression that evaluates to a Boolean value. If it is true, it executes all statements in the code block, then checks the expression again after execution... until the expression becomes false. The syntax is shown in Listing 3.14."
+    },
+    "ab26f8f79448192b6607": {
+      "source": "清单3.14 while语句语法",
+      "en": "Listing 3.14 while statement syntax"
+    },
+    "de52045b0a5c9d01738a": {
+      "source": "我们刚刚谈到，while语句只有在表达式expression成立时才会执行，它与if语句的唯一区别就是：if语句会在表达式成立时执行，否则就直接跳过，而while语句的表达式成立时，语句会被执行，随后表达式会再次被检查，如果成立那么将继续这样的操作，直到表达式不成立才会跳出。这就说明了一个道理：除了少数特殊情况之外，while语句中的表达式结果一定会在某个时刻随着语句的执行而变为false，由此得以退出语句。",
+      "en": "We just discussed that the while statement executes only when the expression is true. The only difference from the if statement is that the if statement executes when the expression is true, otherwise it skips directly, while the while statement executes the statement when the expression is true, then checks the expression again. If it is still true, it continues this operation until the expression becomes false and then exits. This illustrates a principle: except for a few special cases, the result of the expression in a while statement must at some point become false as the statement executes, thereby allowing exit from the statement."
+    },
+    "2158ab28fed1e10d7cdd": {
+      "source": "表达式结果从true向false改变的唯一诱因就是表达式中的变量发生了改变，既然是在循环过程中表达式会从true转变为false，那么也就是说，变量一定是在循环体中发生了改变。至此，我们就非形式化地分析了while语句工作的一般方式：通过在循环体中修改表达式中的变量控制循环次数。这段分析初看可能稍显复杂，但是逻辑还是比较简单的，因此还是强烈建议读者读懂这一段是什么意思。程序分析是作为一名程序员而言最基本的能力之一，尤其是在当下AI辅助编程的大环境下显得更为重要。现在网上流行一张关于Vibe Coding时代几种程序员流派的梗图，如下所示。",
+      "en": "The only cause for the expression result to change from true to false is a change in the variables within the expression. Since the expression changes from true to false during the loop, it means that the variables must change within the loop body. Thus, we have informally analyzed the general way the while statement works: controlling the number of loop iterations by modifying the variables in the expression within the loop body. This analysis may seem a bit complicated at first glance, but the logic is relatively simple, so it is strongly recommended that readers understand what this means. Program analysis is one of the most basic skills for a programmer, especially in the current era of AI-assisted programming. There is a popular meme online about the types of programmers in the Vibe Coding era, as shown below."
+    },
+    "5c18cbe4ed1868108cd8": {
+      "source": "图3.1 Vibe Coding时代几种程序员流派",
+      "en": "Figure 3.1 Types of programmers in the Vibe Coding era"
+    },
+    "efed73139e06cbae21f2": {
+      "source": "从业者常常半开玩笑的将程序员分为守旧派、轻度维新派、半维新派、维新派和幻想不用学习也能靠AI做开发的傻逼。这是因为在大多数时候，AI生成的代码或多或少会存在一些问题，只有能够分析其生成代码中存在的问题并予以修正，代码才能完成期望的功能。",
+      "en": "Practitioners often jokingly divide programmers into conservatives, mild reformers, semi-reformers, reformers, and fools who fantasize about developing with AI without learning. This is because, most of the time, code generated by AI has more or less some problems. Only by analyzing the problems in the generated code and fixing them can the code achieve the desired functionality."
+    },
+    "be92422c71b2140eaa9f": {
+      "source": "现在我们可以尝试使用while语句完成出票的任务了，出票的张数是一定的，我们需要构建一个表达式，使其在while语句中执行指定次数后由真变成假。最简单思路便是使用减法，不妨设while语句需要执行n次，定义int count = n，只要count大于0，那么就继续执行循环，并将count的值减去1，代码如清单3.15所示（仅展示出票部分代码）。",
+      "en": "Now we can try to use the while statement to complete the ticket issuing task. The number of tickets to issue is fixed. We need to construct an expression that changes from true to false after executing a specified number of times in the while statement. The simplest idea is to use subtraction. Suppose the while statement needs to execute n times. Define int count = n. As long as count is greater than 0, continue executing the loop and subtract 1 from count. The code is shown in Listing 3.15 (only the ticket issuing part is shown)."
+    },
+    "f7299596a2971764da44": {
+      "source": "清单3.15使用了循环结构的出票功能",
+      "en": "Listing 3.15 Ticket issuing function using loop structure"
+    },
+    "015440cf6a595232e512": {
+      "source": "上面我们通过一个简单的表达式实现了循环的功能，既然我们已经学过了自增运算符和自减运算符，我们就会自然的想到：是否可以将减法与表达式合并在一起来使代码更精简呢？当然是可以的，while在每一次循环时检查表达式是否成立，本质上就是执行了一次表达式，我们直接把自减运算符结合到表达式上就可以了。",
+      "en": "Above, we implemented the loop function with a simple expression. Since we have learned about increment and decrement operators, we naturally think: can we combine subtraction with the expression to make the code more concise? Of course we can. The while statement checks whether the expression is true at each loop iteration, essentially executing the expression. We can directly combine the decrement operator with the expression."
+    },
+    "c2d8ceef3883038614d0": {
+      "source": "清单3.16 简化的出票功能",
+      "en": "Listing 3.16 Simplified ticket issuing function"
+    },
+    "78e904e67137ff167920": {
+      "source": "加法是减法的逆运算，上面我们使用减法实现了出票功能，下面我们通过对变量proc进行加法实现同样的功能，请读者自行完成清单3.17中的填空。",
+      "en": "Addition is the inverse operation of subtraction. Above, we used subtraction to implement the ticket issuing function. Below, we will implement the same function by adding to the variable proc. Please complete the blanks in Listing 3.17 by yourself."
+    },
+    "9972b0c47e4c4d2753c9": {
+      "source": "清单3.17 使用加法实现的出票功能",
+      "en": "Listing 3.17 Ticket issuing function using addition"
+    },
+    "2bd2e0541c5b2aad8c9e": {
+      "source": "前面我们所提到的场景有一个共同特性，就是循环次数在循环开始前能够被确定。以购票场景为例，虽然我们在程序开始前不知道每位用户要买多少票，但是在出票之前用户总是会输入购票数。这一类问题的表达式构建模式都是相似的，即声明一个变量对其进行加减运算，因此，C#提供了for语句用于简化这一操作，for语句由三个条件表达式构成，分别为：初始化表达式expr_init，循环控制表达式expr_ctrl，循环执行表达式expr_exec。看起来好像挺复杂，但事实上它只是帮我们把表达式和加减控制整合在一起了，语法为：",
+      "en": "All the scenarios mentioned above share a common feature: the number of loop iterations can be determined before the loop starts. Taking the ticket purchasing scenario as an example, although we do not know how many tickets each user will buy before the program starts, the user always inputs the number of tickets before issuing. The expression construction pattern for such problems is similar: declare a variable and perform addition or subtraction on it. Therefore, C# provides the for statement to simplify this operation. The for statement consists of three conditional expressions: the initialization expression expr_init, the loop control expression expr_ctrl, and the loop execution expression expr_exec. It may seem complicated, but it actually just integrates the expression and the addition/subtraction control together. The syntax is:"
+    },
+    "09e18f4454b5f1a16c50": {
+      "source": "清单3.14 for语句语法",
+      "en": "Listing 3.14 for statement syntax"
+    },
+    "81208ece0b7a92c0e29c": {
+      "source": "在for语句执行时，就会立即运行表达式expr_init，因此我们可以在其中定义变量，该变量可以直接在循环体内使用；之后每一次循环前，for语句均会检查控制表达式expr_ctrl，如果该表达式成立，则执行循环，否则结束循环；最后如果循环继续执行，那么在执行前运行expr_exec表达式。这个套路我们已经很熟络了，跟前面while表达式的三步走一模一样。那么接下来我们便可以使用for语句改写售票系统，",
+      "en": "When the for statement executes, it immediately runs the expression expr_init, so we can define variables in it that can be used directly in the loop body. Then, before each loop iteration, the for statement checks the control expression expr_ctrl. If the expression is true, it executes the loop; otherwise, it ends the loop. Finally, if the loop continues, it runs the expr_exec expression before execution. This pattern is already familiar to us, exactly the same three-step process as the while expression. Next, we can use the for statement to rewrite the ticket selling system."
+    },
+    "46610077d4b2879a14c0": {
+      "source": "清单3.17 改写后的出票功能",
+      "en": "Listing 3.17 Rewritten ticket issuing function"
+    },
+    "15095553ec6d1bd5254d": {
+      "source": "可以尝试发现，如果在初始化表达式中使用var表达式，程序功能不会发生变化，但是这里的proc可以是购票场景中的int，当然也可能是double，这个变量在声明时前后没有明确的语义让我们一眼看出来它是什么类型的，在这种情况下，我们通常建议读者使用显式的声明，即通过指定变量类型名的方式声明。",
+      "en": "You may notice that if you use the var expression in the initialization expression, the program functionality does not change. However, here proc could be an int in the ticket purchasing scenario, or it could be a double. This variable, when declared, does not have clear semantics that allow us to see its type at a glance. In such cases, we usually recommend that readers use explicit declaration, i.e., declaring by specifying the variable type name."
+    },
+    "e93f7042cf65162d98d7": {
+      "source": "但是，for循环的三个表达式均是可选的。例如我们只需要使用一个在循环外声明的变量，而无需使用",
+      "en": "However, all three expressions of the for loop are optional. For example, we only need to use a variable declared outside the loop, without needing"
+    },
+    "6376ec50f2e9763e3e35": {
+      "source": "那么while表达式由于有了上位替代就一无是处了吗？并不，还记得吗？我们刚才提到的所有场景都有一个前提条件，就是“循环次数能在循环前确定”。很多时候循环此处在循环前是不能确定的，例如我们考虑一个函数IsSuccess，我们希望该函数返回false时，不间断地向控制台输出失败警告，这时循环次数完全由函数内部逻辑决定，我们不能提前确定循环次数。这时候使用while语句就会更加方便，我们只需将函数填入while语句的表达式中（由于这个函数直接返回布尔值，因此我们可以将其调用返回本身看做是一个逻辑表达式），如果不成立，就一直执行循环输出警告。其代码如清单3.18所示。",
+      "en": "So, is the while expression useless because of its superior replacement? Not at all. Remember? All the scenarios we mentioned have a prerequisite: 'the number of loop iterations can be determined before the loop.' Many times, the number of loop iterations cannot be determined before the loop. For example, consider a function IsSuccess. We want to continuously output failure warnings to the console when this function returns false. In this case, the number of loop iterations is entirely determined by the internal logic of the function, and we cannot predetermine it. Using a while statement is more convenient. We simply fill the function into the expression of the while statement (since this function directly returns a Boolean value, we can treat its call return itself as a logical expression). If it is not true, keep executing the loop to output warnings. The code is shown in Listing 3.18."
+    },
+    "eef91870b06b37e88d28": {
+      "source": "清单3.18 轮询",
+      "en": "Listing 3.18 Polling"
+    },
+    "30b4d6b0c4dd8eb74d4f": {
+      "source": "这种不断通过while语句检查表达式的方式称为轮询（Pooling），容易发现这种方法还是比较耗费资源的，我们以后也会通过更有趣的方式进行一定的优化。",
+      "en": "This method of continuously checking the expression through a while statement is called polling. It is easy to see that this method is quite resource-intensive, and we will later optimize it in more interesting ways."
+    },
+    "4ded2ff1dadefed79d0e": {
+      "source": "孤鸿落单难越冬，双翼齐飞始开天。跟if/switch语句一样，两种循环语句也没有谁好谁坏之分，当处于      【1】      场景时，应该优先考虑使用while语句；而处于      【2】      场景时，for语句的更加适合。",
+      "en": "A lone goose finds it hard to survive winter; only with wings together can the sky be opened. Like if/switch statements, there is no absolute superiority between the two loop statements. When in a 【1】 scenario, priority should be given to using the while statement; while in a 【2】 scenario, the for statement is more suitable."
+    },
+    "335105bc3eedd0d31bb4": {
+      "source": "恭喜你坚持下来了！那么到目前为止，我们已经学完了全部的C#基础知识，现在我们已经完全有能力做出一个小项目了。接下来的一章是案例分析，我们将综合运用所学知识，完成一个文字冒险游戏。",
+      "en": "Congratulations on persevering! So far, we have learned all the basic knowledge of C#. Now we are fully capable of making a small project. The next chapter is a case study where we will comprehensively apply what we have learned to complete a text adventure game."
+    },
+    "48d851cb117c97e3d497": {
+      "source": "在支付宝蚂蚁庄园的运动会中，有一个星星球游戏，玩家接住小鸡抛来的小球即可获得一定的分数，获得的分数与可领取宝箱的品质如下图所示。",
+      "en": "In the sports meet of Alipay Ant Manor, there is a star ball game. Players catch the ball thrown by the chick to earn points. The points earned and the quality of the treasure chest that can be claimed are shown in the figure below."
+    },
+    "0fbcb9181c1f329619b9": {
+      "source": "用户从键盘输入获得的分数，输出用户可以获得宝箱的品质，如果无法获得任何宝箱，则输出“很遗憾，下次继续努力”。",
+      "en": "The user inputs the points obtained from the keyboard, and outputs the quality of the treasure chest the user can obtain. If no treasure chest can be obtained, output 'Sorry, keep trying next time.'"
+    },
+    "e986c4cfe4b734fd9284": {
+      "source": "在Minecraft中，玩家提升一级等级所需要的经验值如下表所示：",
+      "en": "In Minecraft, the experience points required for a player to level up are shown in the table below:"
+    },
+    "5204d9960ff6017a2b3b": {
+      "source": "用户从键盘输入他目前的等级L0，输出：",
+      "en": "The user inputs their current level L0 from the keyboard, and outputs:"
+    },
+    "a0dc09aa1d341fd38fd1": {
+      "source": "（1）升级到下一级所需要的经验；",
+      "en": "(1) The experience required to level up to the next level;"
+    },
+    "06163b51ee99dcd29ba9": {
+      "source": "（2）从0级升到L0级所需的经验之和。",
+      "en": "(2) The total experience required to go from level 0 to level L0."
+    },
+    "cff77ce38af8cd5ecae0": {
+      "source": "接下来我们将尝试编程完成一个经典的任务：打印九九乘法表。",
+      "en": "Next, we will try to program a classic task: printing the multiplication table."
+    },
+    "c8612585b66b57b0f990": {
+      "source": "在编程实现之前，请确定while和for语句哪个会让代码更加干净、清爽__________，并说明理由。",
+      "en": "Before programming, determine which of while and for statements will make the code cleaner and more concise __________, and explain the reason."
+    },
+    "40b5b624bf48278ee24d": {
+      "source": "首先我们打印一行数据，分别是1~9的数字乘1的值，如下表。",
+      "en": "First, we print a row of data, which are the values of 1 to 9 multiplied by 1, as shown in the table below."
+    },
+    "e0d1516399d15d43e27b": {
+      "source": "循环语句当然是可以嵌套使用的，请将上面我们打印出的表扩充为一个9×9的二维方阵。注意在打印完每一行之后需要进行换行，这个换行语句应该写在循环的哪个位置？",
+      "en": "Loop statements can of course be nested. Please expand the table we printed above into a 9×9 two-dimensional square matrix. Note that after printing each row, a line break is needed. Where should this line break statement be written in the loop?"
+    },
+    "faeb9cb7c0b05c045e2f": {
+      "source": "最后我们需要将方阵转化为一个三角阵，请思考：方阵转化为三角阵去除了哪些元素？是否可以在内层的循环语句中加以控制？",
+      "en": "Finally, we need to convert the square matrix into a triangular matrix. Think about: which elements are removed when converting the square matrix to a triangular matrix? Can we control this in the inner loop statement?"
+    },
+    "230746ba149e7df33436": {
+      "source": "现在请尝试使用另一种循环语句来完成这个乘法表。",
+      "en": "Now try to use another loop statement to complete this multiplication table."
+    },
+    "774b91834c0cf53a1664": {
+      "source": "请完成我们在本章的制作的售票系统，实现如下功能：（1）用户登录：用户名为user，密码为pwd，成功登录即拥有1000元资金。（2）购票：票价为50元每张，用户输入购票张数，如果用户已登录且剩余资金足够则输出 正在打印第一张票，正在打印第二张票… 否则提示用户不允许购票。（3）退出系统：直接退出软件，无需保存用户剩余资金信息。下面的部分代码模板给出了该系统可以一直运行的方法，请编写该系统。",
+      "en": "Please complete the ticket selling system we made in this chapter, implementing the following functions: (1) User login: username is user, password is pwd. After successful login, the user has 1000 yuan in funds. (2) Ticket purchase: ticket price is 50 yuan each. The user inputs the number of tickets to buy. If the user is logged in and has sufficient funds, output 'Printing ticket 1, Printing ticket 2...' Otherwise, prompt that the user is not allowed to purchase. (3) Exit system: exit the software directly without saving the user's remaining funds. The partial code template below provides a method for the system to run continuously. Please write the system."
+    },
+    "775a3b4694e72c88cb7d": {
+      "source": "（*）有些问题似乎很复杂，但是实际上你只需要做一个简单的循环就能解决它。已知函数h(x) 如下所示，且用户从键盘分别输入A、ω、φ、k。",
+      "en": "(*) Some problems seem very complex, but in fact you only need to make a simple loop to solve them. Given the function h(x) as shown below, and the user inputs A, ω, φ, k from the keyboard."
+    },
+    "6f394918fb7a295686f7": {
+      "source": "以步长为0.001搜索h(x) 在 [-k, k] 内的极值点个数。两个典型的函数示例如下图所示，箭头标注的是极值点。（提示：如果你发现一个点的两侧函数值均小于或大于这个点的函数值，就可以认为这是一个极值点，无需考虑特殊情况）",
+      "en": "Search for the number of extreme points of h(x) in [-k, k] with a step size of 0.001. Two typical function examples are shown in the figure below, with arrows indicating extreme points. (Hint: If you find that the function values on both sides of a point are both less than or greater than the function value at that point, you can consider it an extreme point. No need to consider special cases.)"
+    },
+    "293d91e8768ff3f61c88": {
+      "source": "项目实战一",
+      "en": "Project Practice I"
+    },
+    "404301e62883aca08f58": {
+      "source": "已交付Zopiclone编写，待合并",
+      "en": "Written by Zopiclone, pending merge"
+    },
+    "9a902404b6b4254540c8": {
+      "source": "接下来我们",
+      "en": "Next, we"
+    },
+    "e25e77f230b596553d78": {
+      "source": "第四章",
+      "en": "Chapter 4"
+    },
+    "61e913abec06cd78371a": {
+      "source": "线性表和搜索算法：从一到无穷大",
+      "en": "Linear Lists and Search Algorithms: From One to Infinity"
+    },
+    "c4782c538e4fde71a967": {
+      "source": "虽然我们已经学习了循环语句，但是我们似乎仍然只是能解决一些规模很小的问题。例如我们考虑这样一个简单的问题：在游戏《杀戮尖塔》中，玩家通常会遭遇来自一系列怪物的伤害，如下图所示。",
+      "en": "Although we have learned loop statements, it seems we can only solve some very small-scale problems. For example, consider a simple problem: In the game 'Slay the Spire', players usually encounter damage from a series of monsters, as shown in the figure below."
+    },
+    "a07521d95147a7765129": {
+      "source": "图4.1 杀戮尖塔游戏过程",
+      "en": "Figure 4.1 Slay the Spire gameplay"
+    },
+    "4223a2d7f4db03d114fa": {
+      "source": "用户由键盘输入三行数据，第一行是怪物个数，第二行是每个怪物的攻击次数，第三行是每个怪物的攻击力，要求计算出玩家将受到的伤害。",
+      "en": "The user inputs three lines of data from the keyboard: the first line is the number of monsters, the second line is the attack count of each monster, and the third line is the attack power of each monster. Calculate the damage the player will receive."
+    },
+    "dc4016b16f04035b36f6": {
+      "source": "很明显，我们只需要计算每个怪物攻击力与攻击次数的乘积之和，但是这样要求我们在得到一个怪物的攻击次数数据后，下一个读取的数据必须是当前怪物的攻击力，这样才能在单个变量上进行累加。但是我们读取到的数据格式显然不是这样的，而是首先读取到所有怪物的攻击次数，之后才能读取到每个怪物依次的攻击力，这就需要我们存储每个怪物的攻击次数。但是，怪物的数量是未知的，并且我们也不可能创建几百上千的变量的应对大量怪物的情况，那该怎么办呢？",
+      "en": "Obviously, we only need to calculate the sum of the product of each monster's attack power and attack count. However, this requires that after obtaining the attack count data of a monster, the next data read must be the attack power of the current monster, so that we can accumulate on a single variable. But the data format we read is clearly not like this. Instead, we first read all monsters' attack counts, and then read each monster's attack power in sequence. This requires us to store each monster's attack count. However, the number of monsters is unknown, and we cannot create hundreds or thousands of variables to handle a large number of monsters. What should we do?"
+    },
+    "eeab9a085aa914553b25": {
+      "source": "很容易想到，我们需要一种数据结构，它可以存储多个数据，并支持方便地访问和修改，这便是顺序表。如下图所示，顺序表可以包括多个同一类型的数据，并支持通过下标进行访问和修改。",
+      "en": "It is easy to think that we need a data structure that can store multiple data and support easy access and modification. This is the sequential list. As shown in the figure below, a sequential list can contain multiple data of the same type and supports access and modification via indices."
+    },
+    "52c78de419931e17e29a": {
+      "source": "图4.2 顺序表结构",
+      "en": "Figure 4.2 Sequential list structure"
+    },
+    "7d5f3aa78e5869a128a7": {
+      "source": "在C#中，数组（Array）是一种定长的线性表，也就是说，我们在声明数组时，就需要传入数组的长度（也就是数组中可以存储元素的个数），之后无论在什么时候，数组的长度都是不可以改变的。",
+      "en": "In C#, an array is a fixed-length linear list. That is, when we declare an array, we need to pass in the length of the array (i.e., the number of elements the array can store). After that, the length of the array cannot be changed at any time."
+    },
+    "22d9604d24b6f19b0023": {
+      "source": "当然，在编程语言中，我们不可能给变量打下标来访问数据，我们通常使用索引（Index）访问数组中的每一个元素。首先我们创建一个长度为n的数组，存储每个怪物的攻击次数。",
+      "en": "Of course, in programming languages, we cannot subscript variables to access data. We usually use indices to access each element in an array. First, we create an array of length n to store the attack count of each monster."
+    },
+    "6f3f1165a07dd7ce20c2": {
+      "source": "清单4.1 数组的声明",
+      "en": "Listing 4.1 Array declaration"
+    },
+    "1ac7222c802531b74925": {
+      "source": "代码中，counts变量是一个数组，在原有数据类型后加一对方括号即指代数组类型，counts变量类型即为int[]。为验证这个猜想，你可以将代码中counts前的var修改为int[]，会发现并不会出现报错。在这里我们发现出现了一个变量声明语法，即使用了关键字new，之后跟上变量的类型名。这是因为数组本质上属于一个引用类型（Reference Type）变量，引用型变量的一个特点就是大小是不确定的，我们在后面面向对象章节会进一步探讨。",
+      "en": "In the code, the variable `counts` is an array. Adding a pair of square brackets after the original data type indicates an array type, so the type of the `counts` variable is `int[]`. To verify this conjecture, you can change `var` before `counts` to `int[]` in the code, and you will find that no error occurs. Here we discover a variable declaration syntax that uses the keyword `new` followed by the variable type name. This is because arrays are essentially reference type variables, and one characteristic of reference type variables is that their size is uncertain. We will discuss this further in the object-oriented chapter."
+    },
+    "cbe0f60bfbaa676f4406": {
+      "source": "创建好counts之后，我们便可以使用索引来访问数组元素了。需要注意的是，数组的下标从0开始，使用中括号将下标括起来即可设置或访问数组的每一项元素。说起来可能有些抽象，我们直接来看例子。这里我们使用数组读取所有怪物的攻击次数，但是由于我们目前还无法从空格分隔的格式中提取出数字，因此我们现在先使用ConsoleHelper类来实现这个功能。当然，这个ConsoleHelper类提供的内容我们一会也会手动实现，ConsoleHelper.GetNextInt函数用于从字符串中提取出下一个数字，字符串值由调用的ConsoleHelper.SetString函数设置，代码如清单4.2所示。",
+      "en": "After creating `counts`, we can use indices to access array elements. Note that array indices start at 0, and you can use square brackets to enclose the index to set or access each element of the array. This might sound abstract, so let's look at an example directly. Here we use an array to read the attack counts of all monsters. However, since we cannot yet extract numbers from space-separated formats, we will use the `ConsoleHelper` class to implement this functionality for now. Of course, we will manually implement the content provided by this `ConsoleHelper` class later. The `ConsoleHelper.GetNextInt` function is used to extract the next number from a string, and the string value is set by the called `ConsoleHelper.SetString` function. The code is shown in Listing 4.2."
+    },
+    "730a5d98e75ad7b4a64f": {
+      "source": "清单4.2 怪物攻击次数的数据存储",
+      "en": "Listing 4.2 Data storage of monster attack counts"
+    },
+    "84a79bb46f7a283de307": {
+      "source": "这段程序还解答了我们之前的一个疑问，为什么for循环的变量都是从0开始，而不是从1开始？原因就是数组下标从0开始，for恰好能够跟数组配合使用。下面我们来输出这个数组的所有元素，数组的长度由其Length属性给出。",
+      "en": "This program also answers a previous question: why do `for` loop variables always start at 0 instead of 1? The reason is that array indices start at 0, and `for` loops work perfectly with arrays. Next, let's output all elements of this array. The length of the array is given by its `Length` property."
+    },
+    "33d57d905000487dcae1": {
+      "source": "清单4.3 怪物攻击次数的数据存储",
+      "en": "Listing 4.3 Data storage of monster attack counts"
+    },
+    "83bc6b3a57d5d92222a7": {
+      "source": "你有没有发现，这个循环似乎也有一个固定的模式，我们编写这个循环的目的就是遍历整个数组，那么，既然for循环是while循环的一个既定简化形式，那么有没有一个简化的for循环模式来完成这一过程呢？",
+      "en": "Have you noticed that this loop also seems to have a fixed pattern? The purpose of writing this loop is to traverse the entire array. Since the `for` loop is a simplified form of the `while` loop, is there a simplified `for` loop pattern to accomplish this process?"
+    },
+    "cf21057a55fcbe569eb7": {
+      "source": "图4.3  foreach循环与你.ppt",
+      "en": "Figure 4.3 foreach loop and you.ppt"
+    },
+    "16fb717139af9efd8262": {
+      "source": "刚刚我们看到的便是foreach循环的使用方法以及局限性，简单来说，如果在没有修改数组元素的前提下，你需要顺序的访问数组的每一个元素，那么就可以使用foreach语句。我们再来复习一下foreach语句的语法。",
+      "en": "What we just saw is the usage and limitations of the `foreach` loop. Simply put, if you need to sequentially access every element of an array without modifying them, you can use the `foreach` statement. Let's review the syntax of the `foreach` statement."
+    },
+    "6a65c36a52741518183a": {
+      "source": "清单4.4  foreach循环语法",
+      "en": "Listing 4.4 foreach loop syntax"
+    },
+    "b6cf76509debad9cbfe5": {
+      "source": "这个循环的语义还是比较强的，in关键字表示从counts中提取出每一个在其中的元素，并命名为count。在这里我们还是对var做一个简单的说明，一般来说，如果循环变量很容易被看出来是什么类型，例如这里的count很明显表示的是一个整数型变量，这在代码中是一个约定俗成的习惯，因此可以用var来隐式的声明这个变量。",
+      "en": "The semantics of this loop are quite strong. The `in` keyword indicates extracting each element from `counts` and naming it `count`. Here we also give a brief explanation of `var`. Generally, if the loop variable type is easily identifiable, such as `count` clearly being an integer variable (a convention in code), you can use `var` to implicitly declare the variable."
+    },
+    "dcba956ccec7933ddd33": {
+      "source": "数组最大的缺点就是长度是固定的，优有时候我们并不能提前知道数组的大小，只能开一个很大的数组来控制，这势必会造成一些浪费。列表（List）解决了这个问题，列表采用倍增（Doubling）法来动态控制大小，列表初始大小为1，每当添加元素列表的大小就不够时，就扩容至原来的两倍。",
+      "en": "The biggest drawback of arrays is their fixed length. Sometimes we cannot know the array size in advance and have to allocate a large array to control it, which inevitably causes some waste. The List solves this problem by using the doubling method to dynamically control size. The initial size of a List is 1, and whenever an element is added and the size is insufficient, it expands to twice its original size."
+    },
+    "e5f030abf3b06e03b5a8": {
+      "source": "图4.4 列表扩容过程",
+      "en": "Figure 4.4 List expansion process"
+    },
+    "b86a89fa5dea27937223": {
+      "source": "上述的列表中，扩容前容量为4的列表已经经过了   【1】   次扩容。显然，列表扩容无法原地完成，而是需要分配一个大小为新容量的全新数组，之后将旧数组中的所有元素   【2】   到新数组中，这个过程是有一定的开销的。一般来说，受益于编译器的优化，在日常使用中这个开销可以忽略不计，并且列表用起来比数组要爽，所以如无特殊情况我们一般会直接使用列表，而不使用数组，至于什么是特殊情况以后总会见到的（笑）。笔者在写到这里时，甚至连数组的声明都有些忘却了，还是问了问哈基米才想起来的。",
+      "en": "In the above List, the List with capacity 4 before expansion has undergone 【1】 expansions. Obviously, List expansion cannot be done in place; it requires allocating a brand new array of the new capacity and then 【2】 all elements from the old array to the new array. This process has some overhead. Generally, thanks to compiler optimizations, this overhead is negligible in daily use, and Lists are more convenient than arrays. Therefore, unless there are special circumstances, we usually use Lists instead of arrays. As for what special circumstances are, you will see them later (laughs). When the author wrote this, he even forgot how to declare arrays and had to ask Hachimi to remember."
+    },
+    "61b8fd502b2cdd57869c": {
+      "source": "列表的创建与数组很相似，也是使用new关键字来创建，因为列表的大小自然也是不确定的，只不过需要把中括号换成小括号，当然，列表可以自动扩增，括号里面也可以不填大小。",
+      "en": "Creating a List is very similar to creating an array, also using the `new` keyword, because the size of a List is naturally uncertain. However, you need to replace square brackets with parentheses. Of course, Lists can automatically expand, so you can omit the size inside the parentheses."
+    },
+    "010db4a4d48fea23c04c": {
+      "source": "清单4.4  列表的声明",
+      "en": "Listing 4.4 Declaration of a List"
+    },
+    "2842b7031eb2603620ed": {
+      "source": "这里我们第一次见到的尖括号，它的作用是给列表声明要存储的类型。刚才我们的数组是int[]，所以列表中存储的也是int。至于这个尖括号到底是怎么一回事，我们后面也会聊到，现在我们只需要将它看做类型名的一部分，List<int>就是放int的列表，List<string>就是放字符串的列表。",
+      "en": "Here we see angle brackets for the first time. Their purpose is to declare the type to be stored in the List. Our array was `int[]`, so the List also stores `int`. As for what these angle brackets really mean, we will discuss later. For now, we just treat them as part of the type name: `List<int>` is a List for `int`, and `List<string>` is a List for strings."
+    },
+    "3bdbac4312d9c7599614": {
+      "source": "列表的Add方法用于向列表的末尾追加元素，如果长度不够，就会自动扩增。不过这里需要特别提醒的，仅能通过下表访问列表中已经被赋值的元素。比如在图4.4中，虽然列表已经扩容到了8项，但是已经被赋值的元素只有其中的前五项，如果试图通过下标访问或者对第6项赋值，则会引发越界访问操作。可以尝试运行清单4.5中的程序，并向程序输入两行数据：",
+      "en": "The `Add` method of a List appends an element to the end. If the length is insufficient, it automatically expands. However, a special reminder: you can only access elements that have been assigned via index. For example, in Figure 4.4, although the List has expanded to 8 items, only the first five items have been assigned. If you try to access or assign to the 6th item via index, it will cause an out-of-bounds access. You can try running the program in Listing 4.5 and input two lines of data:"
+    },
+    "78745c157c1be838017f": {
+      "source": "这样，程序在读取完这5项之后，会通过下标直接对第6项赋值一个4，接下来你将会看到编译器抛出了异常：System.ArgumentOutOfRangeException: 'Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')'，也就是说，下表必须是非负的、并且在列表的范围之内。",
+      "en": "Thus, after reading these 5 items, the program will assign a value of 4 to the 6th item via index. Then you will see the compiler throw an exception: `System.ArgumentOutOfRangeException: 'Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')'`, meaning the index must be non-negative and within the range of the List."
+    },
+    "f2147d4aa2f00f41435f": {
+      "source": "清单4.5  列表元素的添加和访问",
+      "en": "Listing 4.5 Adding and accessing List elements"
+    },
+    "dba3113dcba9876a511a": {
+      "source": "列表的索引可以是一个整数，也可以是一个范围，当列表的索引是一个范围时，将返回包含当前列表指定范围的子列表，这个过程称作切片（Slice）。切片语法为列表名[起始索引, 终止索引]，将返回原列表中从起始索引到终止索引（不含）的部分，如果是从头开始或者是到最后一个元素结束，可以省略相应的起始索引和终止索引。",
+      "en": "The index of a List can be an integer or a range. When the index is a range, it returns a sublist containing the specified range of the current List. This process is called slicing. The slicing syntax is `listName[startIndex, endIndex]`, which returns the portion of the original List from `startIndex` to `endIndex` (exclusive). If starting from the beginning or ending at the last element, the corresponding start or end index can be omitted."
+    },
+    "8ef8dd8e61ce7992053c": {
+      "source": "图4.5 列表的切片",
+      "en": "Figure 4.5 List slicing"
+    },
+    "941f3743b3012d0c546d": {
+      "source": "你可以编写一段简单的程序来感受一下列表的切片，由于这段程序应该没有什么思维上的困难，因此我们就不再占用篇幅展开代码了。",
+      "en": "You can write a simple program to experience List slicing. Since this program should not pose any intellectual difficulty, we will not waste space on the code."
+    },
+    "acd0b5aec6e36fee9591": {
+      "source": "那么，在我们的程序中，还有没有长得很像列表但是我们还不知道怎么处理的数据类型呢？对了，就是字符串。字符串之所以叫“字符串”，正是因为它是由字符（Char）组成的串，但是字符串是不可变的，你不能修改字符串的其中一个字符。例如你不能把“我想吃苹果”修改成“我想吃芒果”。清单4.6给出了上述示例对应的代码。",
+      "en": "So, in our program, is there any data type that looks like a List but we don't know how to handle? That's right, strings. Strings are called \"strings\" because they are composed of characters (Char). However, strings are immutable; you cannot modify a single character of a string. For example, you cannot change \"I want to eat an apple\" to \"I want to eat a mango.\" Listing 4.6 shows the corresponding code for the above example."
+    },
+    "13e5cd9ca0db1d0904ac": {
+      "source": "清单4.6  列表的声明",
+      "en": "Listing 4.6 Declaration of a List"
+    },
+    "c876e52deb22b89c120a": {
+      "source": "这段代码是无法通过编译的，IDE会提示：Property or indexer 'string.this[int]' cannot be assigned to -- it is read only，也就是说字符串是只读的，无法修改，这进一步印证了我们之前的结论。",
+      "en": "This code will not compile. The IDE will prompt: `Property or indexer 'string.this[int]' cannot be assigned to -- it is read only`, meaning strings are read-only and cannot be modified, further confirming our previous conclusion."
+    },
+    "7122a636cf84499a6b91": {
+      "source": "设想一下字符串作用是什么？想想我们前面用字符串做的事，第一，我们用字符串把变量输出给用户，将变量与文字结合来告诉用户这个变量是啥意思；第二，用户由字符串输入数据，我们提取数据并进行下一步操作。诶，所以来说字符串的作用就是输入和输出。因此，我们对字符串由两个非常常用的操作：对于输出字符串，我们通过格式化（Format）把变量嵌入到字符串中，从而实现输出；对于输入字符串，我们通过分割（Split）切割得到字符串中需要的信息。下面我们来完成一个实例：用户输入两行信息，第一行是“我要输入n个数字”，n为具体的个数，下面一行为用空格分隔的n个数字。我们需要计算这n个数字的和，并向用户输出一行“你输入的n个数字之和是s”。其中n为数字个数，s为用户输入的所有数字之和。",
+      "en": "Consider the purpose of strings. Think about what we have done with strings so far. First, we use strings to output variables to users, combining variables with text to tell users what the variable means. Second, users input data as strings, and we extract the data for further operations. So, the role of strings is input and output. Therefore, we have two very common operations on strings: for output, we embed variables into strings through formatting to achieve output; for input, we split the string using the `Split` method to obtain the needed information. Now let's complete an example: the user inputs two lines of information. The first line is \"I want to input n numbers,\" where n is a specific number. The second line contains n numbers separated by spaces. We need to calculate the sum of these n numbers and output a line: \"The sum of the n numbers you input is s,\" where n is the number of numbers and s is the sum of all input numbers."
+    },
+    "4b23a25727e60ecb7972": {
+      "source": "很容易的可以将问题分解为三个步骤：（1）读取用户输入；（2）对输入进行求和；（3）向用户打印结果。",
+      "en": "The problem can be easily broken down into three steps: (1) read user input; (2) sum the input; (3) print the result to the user."
+    },
+    "858faabb9fd94aaa7d42": {
+      "source": "首先我们来完成第一个步骤：读取用户输入。第一行的数据非常简单，就是一个整数，我们直接将其转为int即可。而对于第二行的数据，我们需要提取加载在空格之间的数据。Split方法用于按照指定字符切割字符串，对于第二行数据而言，由于数据之间是由空格所分割的，所以我们可以以空格为风格符，将字符串分割为多个子串。图4.6展示了这一过程。",
+      "en": "First, let's complete the first step: reading user input. The first line is very simple; it is an integer, so we directly convert it to `int`. For the second line, we need to extract the data between spaces. The `Split` method is used to split a string by specified characters. For the second line, since the data is separated by spaces, we can use space as the delimiter to split the string into multiple substrings. Figure 4.6 illustrates this process."
+    },
+    "3b59377ee957456a9373": {
+      "source": "图4.6字符串的分割",
+      "en": "Figure 4.6 String splitting"
+    },
+    "6caa743141d3a23a8661": {
+      "source": "我们看到，通过对字符串调用Split方法，我们得到了一个列表v，那么接下来请读者猜测一下，v的第0项是什么。下面给出几个备选答案。",
+      "en": "We see that by calling the `Split` method on the string, we obtain a list `v`. Now, let the reader guess what the 0th item of `v` is. Several options are given below."
+    },
+    "75e195ba5d4b82903155": {
+      "source": "首先，我们提到过，字符串分割的结果是一个子串，也就是一个字符串，而并不是一个字符。这是因为我们无法保证字符串的分割结果是单个字符，例如我们添加一个新的元素“666”，这就是由三个字符组成的；其次，字符串分割的结果是一个子串，不能想当然的认为就已经是整数了，我们也无法保证这个字符串里面是否存在非数字的内容，例如“我问你个事”这样的字符串；最后，分割后的子串是不带原有的分隔符的（你也将会从以后的开发中发现这真是一个聪明的设计）因此最终的正确结果是B选项，不带有分隔符的子串。",
+      "en": "First, as mentioned, the result of string splitting is a substring, i.e., a string, not a character. This is because we cannot guarantee that the split result is a single character; for example, if we add a new element \"666\", it consists of three characters. Second, the result of string splitting is a substring; we cannot assume it is already an integer, as we cannot guarantee that the string contains only numeric content, e.g., a string like \"Let me ask you something.\" Finally, the split substrings do not include the original delimiters (you will find this a clever design in future development). Therefore, the correct answer is option B: substrings without delimiters."
+    },
+    "f75ade7e9bf82e1e468e": {
+      "source": "使用Split方法分割后，我们可以再创建一个装有int类型的数组或列表，之后将原数组的每一项转换为int，之后就是对列表进行求和了。到这里我们就完成了输入和处理阶段，代码如清单4.7所示，读者可自行完成其中的填空练习以检测学习效果。",
+      "en": "After splitting with the `Split` method, we can create an array or List of type `int`, then convert each item of the original array to `int`, and then sum the List. This completes the input and processing phase. The code is shown in Listing 4.7. Readers can complete the fill-in-the-blank exercises to test their learning."
+    },
+    "2972090b98881448bf7e": {
+      "source": "清单4.7  数据的输入和处理",
+      "en": "Listing 4.7 Data input and processing"
+    },
+    "9700019f6b79f2d8b602": {
+      "source": "那么既然完成了输入和处理，下一步就应该是输出了，按照实例要求，我们应该将结果嵌入到一个带有提示的字符串中展示给用户。我们前面已经学到了+运算符的一个特殊用法：连接字符串。因此我们便可以使用该运算符拼接并输出，如清单4.8所示。",
+      "en": "Now that input and processing are done, the next step is output. According to the example requirements, we should embed the result into a string with a prompt to display to the user. We have previously learned a special use of the `+` operator: string concatenation. Therefore, we can use this operator to concatenate and output, as shown in Listing 4.8."
+    },
+    "8e19bd672d9c89eb61e7": {
+      "source": "清单4.8 格式化输出",
+      "en": "Listing 4.8 Formatted output"
+    },
+    "e7d62d1279007c5c0c24": {
+      "source": "虽然这可以实现我们预期的功能，但是当变量多起来时，使用加号拼接就会变得非常冗杂。例如作者早年编写的一个路径生成函数：",
+      "en": "Although this achieves the desired functionality, when there are many variables, using the plus sign for concatenation becomes very verbose. For example, a path generation function written by the author in his early years:"
+    },
+    "6648361be0655e484be0": {
+      "source": "清单4.9 格式化输出",
+      "en": "Listing 4.9 Formatted output"
+    },
+    "a4f9d2a9d86ae68df3b7": {
+      "source": "这个函数首先利用一个特定类生成一个随机名称，之后将其拼接到路径的图像文件名中，路径即为path路径下的assets文件下的指定名称图片文件。例如当path为D:\\Apps时，拼接的过程如下图所示。",
+      "en": "This function first generates a random name using a specific class, then concatenates it into the image file name in the path. The path is the specified name image file under the `assets` folder under the `path` directory. For example, when `path` is `D:\\Apps`, the concatenation process is shown in the figure below."
+    },
+    "7041a0d108e33fba1e46": {
+      "source": "图4.6字符串的拼接",
+      "en": "Figure 4.6 String concatenation"
+    },
+    "69973e43ff3319d6c11e": {
+      "source": "这时候使用加号拼接字符串就显得有些捉襟见肘，我们需要的是构建一个固定模式的复杂字符串，之后把变量拼接进去。字符串格式化可以很好的解决此类问题，目前我们使用最广泛的的格式化称为字符串内插（Interpolated），顾名思义，就是可以把变量插入到字符串的任意一个位置。要实现字符串内插，只需要在需要内插的位置使用一对花括号，在内部可以填写任何表达式，这个表达式的结果将会被自动插入到字符串的指定位置中。例如我们现在使用字符串内插语法来重写这个路径生成功能。",
+      "en": "At this point, using the plus sign for string concatenation becomes inadequate. We need to construct a complex string with a fixed pattern and then insert variables into it. String formatting can solve this problem well. Currently, the most widely used formatting is called string interpolation. As the name suggests, it allows inserting variables at any position in a string. To use string interpolation, simply use a pair of curly braces at the position where interpolation is needed, and inside the braces, you can write any expression. The result of this expression will be automatically inserted into the specified position in the string. For example, let's rewrite the path generation function using string interpolation syntax."
+    },
+    "c36689b842469e58b363": {
+      "source": "清单4.10 改进的格式化输出",
+      "en": "Listing 4.10 Improved formatted output"
+    },
+    "5b6634a9fc26e79625ba": {
+      "source": "在这个字符串前面，我们添加了两个符号，分别是@和$。@符号的意思是忽略字符串中的所有转义，将反斜杠符号以原样输出，这样我们就不需要写两个反斜杠了。而$符号，就是说明这个字符串中将会出现内插语法，要求编译器进行解析，如果不加这个符号，内插就不会被解析，字符串的内插会被原样输出。然后便可以在字符串中使用大括号符号来在字符串内插入表达式了。在这里我们的表达式就是相应的变量，在前面我们已经提到过，变量本身就是一个表达式，其值为变量的值。",
+      "en": "In front of this string, we added two symbols, @ and $. The @ symbol means to ignore all escape sequences in the string and output the backslash as-is, so we don't need to write two backslashes. The $ symbol indicates that this string will contain interpolation syntax, requiring the compiler to parse it. Without this symbol, interpolation will not be parsed, and the string interpolation will be output as-is. Then we can use curly braces in the string to insert expressions. Here our expressions are the corresponding variables. As mentioned earlier, a variable itself is an expression whose value is the value of the variable."
+    },
+    "f130ba76d50b82f83017": {
+      "source": "那么既然这个括号里插入的是一个表达式，那么我们就可以节省很多的代码了，还记得我们在第三章写过的计算机二级成绩判定程序吗？现在我们可以把这个switch表达式直接拼接到字符串里了。",
+      "en": "Since what is inserted in the parentheses is an expression, we can save a lot of code. Remember the program for determining the grade of the Computer Level 2 exam we wrote in Chapter 3? Now we can directly splice this switch expression into the string."
+    },
+    "366bc6dc40b2266ba96d": {
+      "source": "清单4.11 使用内插重写的计算机二级等级计算程序",
+      "en": "Listing 4.11 Rewritten Computer Level 2 Grade Calculation Program Using Interpolation"
+    },
+    "31ea8a8960baecf02105": {
+      "source": "字符串的内插还有一些特殊用法，这些用法我们日后会见到。那么到现在为止，我们就讲完了顺序表的相关内容，请尝试解决一下本章开头的那个问题吧。",
+      "en": "String interpolation also has some special uses, which we will encounter later. So far, we have covered the content related to sequential lists. Please try to solve the problem at the beginning of this chapter."
+    },
+    "2f6ea0c8ce52c9808302": {
+      "source": "清单4.12 本章开头问题的答案",
+      "en": "Listing 4.12 Answer to the Problem at the Beginning of This Chapter"
+    },
+    "73239d74961e56e86c2e": {
+      "source": "上面我们所认识的结构都有一个特点，就是里面的元素一个挨着一个，是顺序的。但是作为一个线性表而言，他是否可以不是顺序的呢？我们来看这样一个问题。",
+      "en": "All the structures we have seen above have a characteristic: the elements are arranged one after another in order. But as a linear list, can it be non-sequential? Let's consider this problem."
+    },
+    "60c4b096057140a496c6": {
+      "source": "复兴号CR400AF是我国研制的新一代高速动车组，由中车青岛四方研发，最高运行时速可达350公里。",
+      "en": "The Fuxing CR400AF is a new generation high-speed EMU developed by China, designed by CRRC Qingdao Sifang, with a maximum operating speed of 350 km/h."
+    },
+    "4935a1def2a63633f294": {
+      "source": "某机务段的调度系统需要维护一列正在编组的CR400AF动车组列车，开始时，列车中只有编号为 1的车厢。接下来，调度系统会收到m条操作：输入为1 x y：将新车厢y接到车厢x的正后方；输入为2 x y：将新车厢y接到车厢x的正前方；输入为3 x：将车厢 x从列车中摘除。所有操作完成后，请输出从车头到车尾的车厢编号。输入第一行一个整数m，表示操作数量。接下来m行，每行表示一条操作，格式如题目描述所示。",
+      "en": "The dispatching system of a locomotive depot needs to maintain a CR400AF EMU train being marshaled. Initially, the train only has carriage number 1. Next, the dispatching system receives m operations: Input 1 x y: attach new carriage y directly behind carriage x; Input 2 x y: attach new carriage y directly in front of carriage x; Input 3 x: remove carriage x from the train. After all operations are completed, output the carriage numbers from the head to the tail of the train. The first line of input is an integer m, representing the number of operations. The next m lines each represent an operation, formatted as described."
+    },
+    "64b8ce68d23a0c65f863": {
+      "source": "我们尝试使用顺序表来使用这个问题，来看操作1：将新车厢 y 接到车厢x的正前方，这个操作看似容易，实则在数据量变大时将变成一场灾难。如下图所示，我们在车厢C5之前插入一节新车厢C7，那么需移动的元素是________个。",
+      "en": "We try to use a sequential list to solve this problem. Consider operation 1: attach new carriage y directly in front of carriage x. This operation seems easy, but when the data volume increases, it becomes a disaster. As shown in the figure below, if we insert a new carriage C7 in front of carriage C5, the number of elements that need to be moved is ________."
+    },
+    "ee4adcd11b965ab8269d": {
+      "source": "图4.7 车厢插入",
+      "en": "Figure 4.7 Carriage Insertion"
+    },
+    "96acebe037ecb13af9f6": {
+      "source": "答案是显而易见的，需要移动的车厢数量是1个，也就是说需要移动的是车厢C7，将其插入列车即可。如果你这么想，可就掉进陷阱了，我们刚才提到了一个“插入”操作，而这个操作其实是我们臆想出来的。每当我们想当然的找出一个“基础”操作时，都可以试图对其进行分解，来确认一下它是不是可以被直接完成。例如对于列表追加元素，直接把元素放到列表的最后面，整个列表结构不变，这是显而易见的。而刚才我们要做的是在中间插入元素，而列表的每一个位置都已经有元素了，所以必须先把车厢C5和C6各自向后挪一个位置，才能腾出一个空位来给C7车厢插入。",
+      "en": "The answer is obvious: the number of carriages that need to be moved is 1, meaning we only need to move carriage C7 and insert it into the train. If you think so, you've fallen into a trap. We just mentioned an \"insertion\" operation, but this operation is actually something we imagined. Whenever we take for granted a \"basic\" operation, we can try to decompose it to confirm whether it can be done directly. For example, appending an element to a list simply puts the element at the end, and the entire list structure remains unchanged, which is obvious. But what we just did was insert an element in the middle, and every position in the list already has an element, so we must first move carriages C5 and C6 back one position each to make room for carriage C7."
+    },
+    "984023b8afb1efd503f5": {
+      "source": "图4.7 将车厢插入的具体过程",
+      "en": "Figure 4.7 The Specific Process of Inserting a Carriage"
+    },
+    "850510d93bd81e53af05": {
+      "source": "那么，为什么会出现这个问题呢？这个问题正是由于顺序表中的元素是一个紧挨着另一个的强关联特性所引起的，我们需要一个每个元素只与前后两个元素的位置相关，而没有“一个紧挨着另一个”特性的结构。这样说起来很拗口并且很难理解，我们用图表示一下这个结构。",
+      "en": "So why does this problem occur? This problem is caused by the strong correlation characteristic of sequential lists where elements are tightly packed one after another. We need a structure where each element is only related to the positions of the two elements before and after it, without the \"tightly packed\" characteristic. This sounds awkward and hard to understand, so let's illustrate this structure with a diagram."
+    },
+    "94599719610b0d4b2df4": {
+      "source": "图4.8 解关联后的结构",
+      "en": "Figure 4.8 Decoupled Structure"
+    },
+    "4e6461fc2d5905cc6178": {
+      "source": "就像九转大肠一样，这个结构保留了一些顺序表的原味，也就是每个元素与其前面和后面的元素连接在一起，但是也有了一些新东西，也就是这个连接不再是固定的，而是变成了可以活动的。这种结构被称为链表（LinkedList），相信你第一次看到这种东西，现在脸上的表情也会跟品鉴九转大肠的评委一样。不过这没关系，我们会从只有操作1的情境下开始，逐步的使用链表来解决这个问题。",
+      "en": "Like the \"nine-turn large intestine\" (a Chinese dish), this structure retains some of the original flavor of the sequential list, i.e., each element is connected to the element before and after it, but also has something new: the connection is no longer fixed but becomes movable. This structure is called a linked list. I believe that when you first see this, your expression will be like that of a judge tasting the nine-turn large intestine. But that's okay; we will start from the scenario with only operation 1 and gradually use a linked list to solve this problem."
+    },
+    "8a89a6fdcc85f82c11f8": {
+      "source": "首先来看操作1，输入为1 x y：将新车厢y接到车厢x的正后方。我们来看一下链表是如何完成这个插入过程的，模拟使用链表把一节新车厢C7插入到原有车厢C4之后的过程。",
+      "en": "First, consider operation 1: input 1 x y: attach new carriage y directly behind carriage x. Let's see how a linked list completes this insertion process, simulating the process of inserting a new carriage C7 after the existing carriage C4 using a linked list."
+    },
+    "efac9a6692d9b40f711c": {
+      "source": "图4.9 用链表将车厢插入的具体过程",
+      "en": "Figure 4.9 The Specific Process of Inserting a Carriage Using a Linked List"
+    },
+    "72f4029ea2d83d346ede": {
+      "source": "看到上面我们在干什么了吗？没错，我们直接将C4车厢原本指向C5车厢的箭头指向了新车厢C7，之后再将C7指向原有的C5车厢，这要只需要两次操作就完成了插入。同时这个过程已经明确的告诉了我们，在这个结构中，维护某个元素的后继元素是非常重要的。既然车厢有n节，那么我们需要一个长度为n的顺序表next来维护所有元素的后继车厢。",
+      "en": "See what we did above? That's right, we directly pointed the arrow from carriage C4, which originally pointed to carriage C5, to the new carriage C7, and then pointed C7 to the original carriage C5. This completes the insertion with only two operations. At the same time, this process clearly tells us that in this structure, maintaining the successor element of an element is very important. Since there are n carriages, we need a sequential list next of length n to maintain the successor carriage of all elements."
+    },
+    "4ff1f7bf0fe4551b6008": {
+      "source": "那么既然要创建一个顺序表，我们就要对它进行初始化。刚开始的状态是什么？只有一节车厢，且后继没有车厢，所以next数组只有一项，且值为0代表后续没有车厢。",
+      "en": "Since we need to create a sequential list, we must initialize it. What is the initial state? There is only one carriage, and it has no successor, so the next array has only one item, and its value is 0, indicating no successor."
+    },
+    "025051abf22956687249": {
+      "source": "接下来我们来思考插入操作，就跟我们看到的一样，插入操作共有两个步骤。第一步：将新元素接到预期元素的后面去。例如当我们拿到操作中给定的x y时，就需要把y接到x的后面去，也就是令next[x] = y即可。",
+      "en": "Next, let's think about the insertion operation. As we saw, the insertion operation has two steps. Step 1: Attach the new element behind the intended element. For example, when we get x y from the operation, we need to attach y behind x, i.e., set next[x] = y."
+    },
+    "73195084c1f8112063c9": {
+      "source": "但是这样真的可以吗？诚然，这符合我们的逻辑顺序，但是我们还需要进行第二步，在继续之前，请读图并思考，我们应该会把什么放到新元素的后面去？这对我们下一步的理解非常重要。",
+      "en": "But is this really correct? Admittedly, it fits our logical order, but we still need to perform step 2. Before continuing, please look at the figure and think: what should we put behind the new element? This is very important for our next understanding."
+    },
+    "fb370d8efbc05192f805": {
+      "source": "刚开始学到这里的朋友们很容易我们应该把x接到y后面，事实上，我们应该把原来元素x的后继元素next[x]拿到新元素y的后面去。如果进行刚刚的那一步操作，next[x]就会被覆盖，那么第二步操作就无法进行了。我们当然可以通过一个临时变量暂存一下next[x]，但是这里有一个更加简单的办法，就是把第一步跟第二步倒过来。我们先把原来元素的后继元素拿到新元素的后面去，也就是执行语句   【1】   ，之后再把y接到x的后面去即可，也就是执行语句   【2】   。",
+      "en": "Beginners learning this often think we should attach x behind y. In fact, we should put the original successor element next[x] of element x behind the new element y. If we perform the previous step, next[x] will be overwritten, and step 2 cannot be performed. We could temporarily store next[x] with a temporary variable, but there is a simpler way: reverse the order of steps 1 and 2. First, put the original successor element behind the new element, i.e., execute statement 【1】, and then attach y behind x, i.e., execute statement 【2】."
+    },
+    "347f5c572b0e86850f6c": {
+      "source": "考虑到大家可能还对这个过程有所疑惑，我们取一个局部视角，配合着next数组再次观察一下C4车厢附近到底发生了什么。",
+      "en": "Considering that you may still have doubts about this process, let's take a local perspective and observe what happens near carriage C4 with the next array."
+    },
+    "a4ca97a73960f60770b0": {
+      "source": "图4.10 插入过程与数组的相应关系",
+      "en": "Figure 4.10 Correspondence Between Insertion Process and Array"
+    },
+    "67760449eaadc585a19a": {
+      "source": "看到上面我们在干什么了吗？",
+      "en": "See what we did above?"
+    },
+    "d44e9b3d3b31d37b4f0c": {
+      "source": "名称",
+      "en": "Name"
+    },
+    "949484f07d4e304499dc": {
+      "source": "类型名",
+      "en": "Type Name"
+    },
+    "4262c45dc797bb0cd500": {
+      "source": "说明",
+      "en": "Description"
+    },
+    "67e2bb6ef67be9105160": {
+      "source": "整数",
+      "en": "Integer"
+    },
+    "2aedf8960fb21f18c912": {
+      "source": "表示一个整数，比如114",
+      "en": "Represents an integer, e.g., 114"
+    },
+    "75a7f49573c83da144a9": {
+      "source": "小数",
+      "en": "Floating-point"
+    },
+    "fbda473a460b872b2ef7": {
+      "source": "表示一个小数，比如3.14",
+      "en": "Represents a decimal number, e.g., 3.14"
+    },
+    "25dcebd656bbe8f5646f": {
+      "source": "字符",
+      "en": "Character"
+    },
+    "6759428b3e18b7bed670": {
+      "source": "表示一个字符，比如a，单引号包裹",
+      "en": "Represents a character, e.g., 'a', enclosed in single quotes"
+    },
+    "6aaf0b1804f99cc58921": {
+      "source": "字符串",
+      "en": "String"
+    },
+    "7bffd2d99bf0af905ff9": {
+      "source": "表示一段文本，比如Hello, World!，双引号包裹",
+      "en": "Represents a piece of text, e.g., \"Hello, World!\", enclosed in double quotes"
+    },
+    "8e607148f445b2554279": {
+      "source": "布尔",
+      "en": "Boolean"
+    },
+    "301bd33c07e26d199de1": {
+      "source": "仅有两个取值：真（true）、假（false）",
+      "en": "Has only two values: true and false"
+    },
+    "b1c5e73e1471e806c625": {
+      "source": "字节",
+      "en": "Byte"
+    },
+    "94db7a20c6b53b33c051": {
+      "source": "表示一个字节（0~255的整数）",
+      "en": "Represents a byte (integer from 0 to 255)"
+    },
+    "8e5c1c8ce04b746f2750": {
+      "source": "含义",
+      "en": "Meaning"
+    },
+    "474eecff1a38e1ee7d5c": {
+      "source": "将光标移至下一行的起始位置。",
+      "en": "Moves the cursor to the beginning of the next line."
+    },
+    "e3bd06e832824ade8faf": {
+      "source": "将光标移至当前行的最左端。",
+      "en": "Moves the cursor to the leftmost position of the current line."
+    },
+    "39febecdc606544a0382": {
+      "source": "水平制表符，通常代表一个“Tab”键的间距。",
+      "en": "Horizontal tab, typically representing the spacing of a \"Tab\" key."
+    },
+    "17214d970777c7200dd2": {
+      "source": "将光标向左移动一个字符位，常用于删除操作。",
+      "en": "Moves the cursor left by one character position, often used for deletion."
+    },
+    "06728d0b203a4f117135": {
+      "source": "触发系统蜂鸣音或终端闪烁报警。",
+      "en": "Triggers the system beep or terminal flashing alert."
+    },
+    "0d12cbd6562bfbff0a01": {
+      "source": "类别",
+      "en": "Category"
+    },
+    "6a4b1a3683a34bf93f4f": {
+      "source": "运算符",
+      "en": "Operator"
+    },
+    "1121471a0ff440f84911": {
+      "source": "方向",
+      "en": "Direction"
+    },
+    "25c2fd632ab205de5cd6": {
+      "source": "基本",
+      "en": "Primary"
+    },
+    "c95f304dfa9757ebdf4f": {
+      "source": "x.y （成员访问）、f(x) （函数调用）、a[i] （索引器）、x++ / x-- （后置自增/减）、new、typeof、default、checked / unchecked、delegate、nameof、x?.y / x?[y] （空条件访问）",
+      "en": "x.y (member access), f(x) (function call), a[i] (indexer), x++ / x-- (postfix increment/decrement), new, typeof, default, checked / unchecked, delegate, nameof, x?.y / x?[y] (null-conditional access)"
+    },
+    "9d622324f2456534639c": {
+      "source": "左到右",
+      "en": "Left to right"
+    },
+    "8f055438d4f031d35be6": {
+      "source": "结合性",
+      "en": "Associativity"
+    },
+    "d5a7c87a6a21c37c0bc0": {
+      "source": "一元",
+      "en": "Unary"
+    },
+    "75cab32ab839438b7118": {
+      "source": "+x / -x （正负号）、!x （逻辑非）、~x （按位求反）、++x / --x （前置自增/减）、(T)x （强制转换）、await",
+      "en": "+x / -x (positive/negative sign), !x (logical NOT), ~x (bitwise complement), ++x / --x (prefix increment/decrement), (T)x (cast), await"
+    },
+    "da9af2c1edfee8afd820": {
+      "source": "右到左",
+      "en": "Right to left"
+    },
+    "ae72b532f4b8f09e179c": {
+      "source": "范围",
+      "en": "Range"
+    },
+    "4f1e9ecc47d97d7edcfe": {
+      "source": "..（范围运算符）",
+      "en": ".. (range operator)"
+    },
+    "1bd4d8eed3854b195d94": {
+      "source": "乘除法",
+      "en": "Multiplicative"
+    },
+    "705fa6a6a5a0d88fa5ff": {
+      "source": "* （乘）、/ （除）、% （取余）",
+      "en": "* (multiplication), / (division), % (remainder)"
+    },
+    "7639e7fb5f558639055c": {
+      "source": "加减法",
+      "en": "Additive"
+    },
+    "f27989098ed006bb7a46": {
+      "source": "+（加）、- （减）",
+      "en": "+ (addition), - (subtraction)"
+    },
+    "3ed6f39c7cb472bf769d": {
+      "source": "移位",
+      "en": "Shift"
+    },
+    "20c97871bc27a06999da": {
+      "source": "<< （左移）、>> （右移）、>>> （无符号右移）",
+      "en": "<< (left shift), >> (right shift), >>> (unsigned right shift)"
+    },
+    "253aaff19a3946210734": {
+      "source": "关系",
+      "en": "Relational"
+    },
+    "b6c2ed95d6dcf5fac002": {
+      "source": "< （小于）、> （大于）、<= （小于等于）、>= （大于等于）、is （类型兼容性）、as （类型转换）",
+      "en": "< (less than), > (greater than), <= (less than or equal), >= (greater than or equal), is (type compatibility), as (type conversion)"
+    },
+    "736aa745a0a0086ddee1": {
+      "source": "相等",
+      "en": "Equality"
+    },
+    "ebad9d099ac0374da58c": {
+      "source": "== （等于）、!= （不等于）",
+      "en": "== (equal), != (not equal)"
+    },
+    "c735ed09012baa585b19": {
+      "source": "逻辑",
+      "en": "Logical"
+    },
+    "c44952303664e3ed0dbf": {
+      "source": "&&（与）、||（或）、!（非）",
+      "en": "&& (AND), || (OR), ! (NOT)"
+    },
+    "016207f60d75fe87ea7f": {
+      "source": "赋值",
+      "en": "Assignment"
+    },
+    "468eee0a26f4b41b6c34": {
+      "source": "表达式1结果",
+      "en": "Expression 1 Result"
+    },
+    "e2ce690d0f5b066e3140": {
+      "source": "表达式2结果",
+      "en": "Expression 2 Result"
+    },
+    "4d055fbfb3ee067f3b75": {
+      "source": "最终结果",
+      "en": "Final Result"
+    },
+    "20acc17d1e71cb815283": {
+      "source": "与运算符（cond1 && cond2）",
+      "en": "AND operator (cond1 && cond2)"
+    },
+    "333c902b97fd6e36e479": {
+      "source": "或运算符（cond1 || cond2）",
+      "en": "OR operator (cond1 || cond2)"
+    },
+    "6d85fba6f82b79d6b334": {
+      "source": "非运算符（! cond1）",
+      "en": "NOT operator (! cond1)"
+    },
+    "ca1bbd92f6d7cec893a7": {
+      "source": "【1】循环次数未知",
+      "en": "【1】Unknown number of iterations"
+    },
+    "b30b8c5e7de1002280c6": {
+      "source": "【2】循环次数已知",
+      "en": "【2】Known number of iterations"
+    },
+    "abbaebfe738d72954ca1": {
+      "source": "当前等级L",
+      "en": "Current Level L"
+    },
+    "e6a6bc352759a01952af": {
+      "source": "升级所需经验E",
+      "en": "Experience Required for Level Up E"
+    },
+    "d0daebba5a7d22540685": {
+      "source": "【2】复制",
+      "en": "【2】Copy"
+    }
+  }
+}
