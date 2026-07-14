@@ -612,7 +612,7 @@ def render_index() -> str:
   <h1>写给文科生的<br>编程指南</h1>
   <p class="cover-en">A Programming Guide for Humanities Students</p>
   <p class="cover-deck"><span class="lang-zh">从输入与输出开始，认真地把程序设计学明白。</span><span class="lang-en">Begin with input and output, then learn to understand how programs really work.</span></p>
-  <div class="cover-author"><span>Arabidopsis Zopiclone</span><small>著 / Author</small></div>
+  <div class="cover-author"><span>Arabidopsis</span><small>著 / Author</small></div>
   <a class="start-reading" href="preface.html"><span data-i18n="start">开始阅读</span><span aria-hidden="true">→</span></a>
 </section>
 <section class="contents-section">
@@ -973,14 +973,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: .
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 '''
 
 
