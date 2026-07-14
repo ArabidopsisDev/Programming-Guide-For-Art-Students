@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="为“编程”祛魅：安装开发环境，认识 C# 项目结构、代码块、命名空间、类、函数与 .NET。">
+  <meta name="theme-color" content="#f3efe6">
+  <title>编程其实就是输入和输出｜写给文科生的编程指南</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="chapter-1">
+  <a class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <header class="mobile-bar">
+    <a class="mobile-title" href="index.html">写给文科生的编程指南</a>
+    <button class="menu-button" type="button" aria-label="打开目录" aria-expanded="false">目录</button>
+  </header>
+  <aside class="sidebar" aria-label="全书目录">
+    <div class="sidebar-head">
+      <a href="index.html" class="book-mark"><span>写给文科生的</span><strong>编程指南</strong></a>
+      <p>Programming for Humanities Students</p>
+    </div>
+    <nav class="toc"><a class="toc-link" href="index.html" data-page="index"><span class="toc-zh">目录</span><span class="toc-en">Contents</span></a><a class="toc-link" href="preface.html" data-page="preface"><span class="toc-zh">前言</span><span class="toc-en">Preface</span></a><a class="toc-link" href="part-1.html" data-page="part-1"><span class="toc-zh">第一部分</span><span class="toc-en">Part I</span></a><a class="toc-link active" href="chapter-1.html" data-page="chapter-1"><span class="toc-zh">第一章</span><span class="toc-en">Chapter 1</span></a><a class="toc-link" href="chapter-2.html" data-page="chapter-2"><span class="toc-zh">第二章</span><span class="toc-en">Chapter 2</span></a><a class="toc-link" href="chapter-3.html" data-page="chapter-3"><span class="toc-zh">第三章</span><span class="toc-en">Chapter 3</span></a><a class="toc-link" href="project-1.html" data-page="project-1"><span class="toc-zh">项目实战一</span><span class="toc-en">Project I</span><span class="nav-draft">编写中</span></a><a class="toc-link" href="chapter-4.html" data-page="chapter-4"><span class="toc-zh">第四章</span><span class="toc-en">Chapter 4</span><span class="nav-draft">编写中</span></a></nav>
+    <div class="sidebar-controls">
+      <div class="language-switch" role="group" aria-label="语言">
+        <button type="button" data-lang-choice="zh" class="selected">中文</button>
+        <button type="button" data-lang-choice="en">EN</button>
+      </div>
+      <button class="theme-button" type="button"><span data-i18n="theme">夜间阅读</span></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim" hidden></div>
+  <main id="main" class="page-main">
+<article class="chapter">
+  <header class="chapter-header">
+    <p class="chapter-kicker">第一章 <span>/ Chapter 1</span></p>
+    <h1>编程其实就是输入和输出</h1>
+    <p class="chapter-title-en">Programming Is Input and Output</p>
+    <div class="chapter-summary"><span class="lang-zh">为“编程”祛魅：安装开发环境，认识 C# 项目结构、代码块、命名空间、类、函数与 .NET。</span><span class="lang-en">Demystify programming by setting up the tools and meeting the basic structure of a C# program: blocks, namespaces, classes, functions, and .NET.</span></div>
+    <dl class="chapter-meta">
+      <div><dt data-i18n="difficulty">难度</dt><dd><span class="lang-zh">初识</span><span class="lang-en">Getting started</span></dd></div>
+      <div><dt data-i18n="readingTime">阅读时间</dt><dd><span class="lang-zh">约 22 分钟</span><span class="lang-en">About 22 min</span></dd></div>
+      <div><dt data-i18n="exerciseTime">习题时间</dt><dd><span class="lang-zh">约 10 分钟</span><span class="lang-en">About 10 min</span></dd></div>
+      <div><dt data-i18n="illustrations">插图</dt><dd>7</dd></div>
+    </dl>
+    
+    <p class="original-note">English navigation and chapter overview are enabled. The complete body text is preserved in its original Chinese.</p>
+  </header>
+  <div class="chapter-body"><p class="">小白要学习编程，第一步就是要对“编程”一词祛魅。很多人总是以为编程就是使用计算机进行复杂的数学运算，需要有极强的数学功底，程序设计语言就是一种复杂的数学语言，但事实并不是这样的。无论是无数顶尖工科选手趋之若鹜的ACM-ICPC大学生程序设计竞赛，还是我们平时使用的看起来非常复杂的软件，都只是在做一件简单的事：接收用户输入，然后输出我们想要的结果。比如在使用Word时，软件接收一系列来自你的操作，比如输入文字，调整格式，然后输出你想要的格式文档，如此而已。</p>
+<p class="">我们将使用C#来编写程序，不同于Python，C#是一门简洁且优雅的强类型语言，能够全面的覆盖脚本、桌面应用、网页、物联网应用等这些常见的开发场景。我们不使用Python教学的目的就是为了强有力的约束我们初学时可能出现的诸多不规范行为，同时选择C#是看重了它的简洁性。如果你能够系统的学完这本指南，应该也能能很轻松的读懂Python代码，毕竟现在大部分的语言的语法都是高度重合的。</p>
+<p class="">选择C#还有一个好处就是几乎不需要配置环境，微软会帮助我们完成这些繁杂的步骤，我们只需安装开发套件即可。使用浏览器访问以下地址：<a href="https://visualstudio.microsoft.com/zh-hans/" rel="noreferrer">https://visualstudio.microsoft.com/zh-hans/</a>，并点击“免费下载”按钮下载安装器。下载完成后，打开安装器，并选择安装Visual Studio 2026 Community，随后在弹出的工作载荷页面选中“.NET桌面开发”，最后点击“安装”即可，如图1.1所示。</p>
+<p class="">需要注意的是，Visual Studio（下称VS）是一款非常沉重的开发套件，随着后期其它功能的安装，软件的体积将会膨胀到20GB以上，这对我们的C盘是一个非常沉重的打击，因此我们需要修改软件的安装位置到D盘或者其它空闲较大的盘符，这也包含在我们的安装教程中。</p>
+<p class="">在等待安装的过程中，我想跟你聊聊如何才能学好编程。随着AI技术的快速发展，编程已然在全社会蔚然成风，社交媒体上当然也充满了跟编程有关的帖子，其中就不乏许多把书画的五颜六色，笔记做了一本又一本的学习者。或许你也认为这是一种不错的学习方法，先把代码记下来背过，才能写出实际的代码。</p>
+<figure class="book-figure"><img src="assets/images/figure-e2974b1883eb.png" alt="图1.1 安装Visual Studio与相关工作载荷" loading="lazy"><figcaption>图1.1 安装Visual Studio与相关工作载荷</figcaption></figure>
+<figure class="book-figure"><img src="assets/images/figure-d40e55bedead.png" alt="图1.1 安装Visual Studio与相关工作载荷" loading="lazy"><figcaption>图1.1 安装Visual Studio与相关工作载荷</figcaption></figure>
+<figure class="book-figure"><img src="assets/images/figure-64960fd72028.png" alt="图1.1 安装Visual Studio与相关工作载荷" loading="lazy"><figcaption>图1.1 安装Visual Studio与相关工作载荷</figcaption></figure>
+<p class="caption">图1.1 安装Visual Studio与相关工作载荷</p>
+<p class="">然而，软件工程是一门以实践为前提的学科，在我看来，无论是人文社科，还是理工农医，一切强调要记笔记和背诵代码的人都是王八蛋。学习编程的最好办法就是找个喜欢的东西做一下，然后你就会发现在不知不觉间你把什么都学会了。考虑到初学者可能难以决定自己要做什么样的项目，这本指南为每一章都提供了丰富的练习，同时在每一个部分都专门使用一章的篇幅进行项目练习。大家在学完每一个章节后也要及时完成相关的练习，当然如果你本身就有一个项目作为驱动，那这些练习题可以挑几道简单的做，或者干脆不做也罢。练习题的意义就是在尝试创建实际的工程环境，其效果是不如真正的项目的。</p>
+<p class="">虽说编程用途千千万，但是归根结底，主要方向有两个：科研方向，算法设计与研发；工程方向，特定领域软件工程。笔者上大学前也是一直未能理解科研和工程之间有何区别，并且认为学者和工程师是同一类人。之后才明白，对于学者而言，编程语言偏向于一个工具，他们的任务是探索未知，上推人类的知识上界；而对于工程师而言，编程语言偏向于一位伙伴，他们的任务是让更好的东西服务更多的人，下放人类的知识下界。我们作为非科班选手而言，多多少少在数理思维上有些缺陷，很难成为实际意义上的计算机科学家。但是编写一些有趣的软件，处理一系列真实生活中亟待解决的问题，在稍加学习后还是可以是手拿把掐的。</p>
+<p class="">不同于Python的随地大小文件，C#要求你将代码按照项目来组织。我们现在经常使用敏捷开发方法编写软件，这类方法通常无法提前准确预估项目的大小，在极端情况下就会如同笔者一样，从一个简单的想法开始不断扩大，最后从几十行代码变成几万行代码，颇有些浩浩乎如冯虚御风，而不知其所止的感觉。做过视频剪辑的都知道，视频项目对文件的限制并不严格，这就会导致部分剪辑师懒得将文件整合为一个项目，而是东一个西一个的随意放置以节省工作量，虽然对于小项目而言没什么问题，但是项目规模扩大后，一旦某个视频丢失或者需求发生更改，都会带来一场灾难，所以大部分编程语言框架都对项目组织方式有着严格的规定。想编写代码，首先需要创建一个项目。图1.2展示了使用Visual Studio创建一个控制台应用的过程，创建完成之后，按下F5键，VS便会自动帮我们编译并运行当前项目，预期效果是出现一个显示Hello，World的黑框，这个黑框的名字叫控制台，我们第一部分编写的程序将全部在控制台中运行。</p>
+<figure class="book-figure"><img src="assets/images/figure-2792df7d59a6.png" alt="图1.2 创建新项目流程" loading="lazy"><figcaption>图1.2 创建新项目流程</figcaption></figure>
+<figure class="book-figure"><img src="assets/images/figure-f04cc13bcdab.png" alt="图1.2 创建新项目流程" loading="lazy"><figcaption>图1.2 创建新项目流程</figcaption></figure>
+<p class="">可能在创建项目的过程中，你对为什么要取消勾选“使用顶级语句”产生了疑惑，并且如果你询问了AI，通常会得到一个“顶级语句的程序更加简洁清晰”之类的答案，因此你可能主观上还是想使用顶级语句的。但遗憾的是，顶级语句是C#的一个失败之举，C#是一门注重体系化、结构化的语言，顶级语句会破坏代码原有的清晰的语义和结构，除非你确定你的项目只是一个简单的脚本，否则在任何情况下都不应该使用顶级语句。清晰的语言与结构，也是我选择C#这样一门语言展开的原因，它可以让你知道你的代码为什么能运行起来，而不是像Python一样，它只给了你一块白板让你往里面写东西，你虽然知道写的东西可以运行，但不知道为什么可以运行，这种知其然而不知其所以然的状态是非常危险的。笔者接触的第一门编程语言是易语言，之后就转去学习了Python，学习之后就处于一种懵懵懂懂的状态，再然后被面向对象狠狠的上了一课，闹出了很多笑话，差点直接丧失学习的动力。因此笔者还是认为先学习一门体系化的语言为好，搞懂基本原理，会给之后的学习减少许多阻碍。</p>
+<figure class="book-figure"><img src="assets/images/figure-1af1f4115dde.png" alt="图1.2 创建新项目流程" loading="lazy"><figcaption>图1.2 创建新项目流程</figcaption></figure>
+<figure class="book-figure"><img src="assets/images/figure-6655cb7a0256.png" alt="图1.2 创建新项目流程" loading="lazy"><figcaption>图1.2 创建新项目流程</figcaption></figure>
+<p class="caption">图1.2 创建新项目流程</p>
+<p class="">稍等片刻，项目即可创建完成，你现在应该能看到VS默认为新项目创建的11行代码：</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">namespace</span> CSharpStudy
+{
+    <span class="tok-keyword">internal</span> <span class="tok-keyword">class</span> Program
+    {
+        <span class="tok-keyword">static</span> <span class="tok-type">void</span> <span class="tok-function">Main</span>(<span class="tok-type">string</span>[] args)
+        {
+            Console.<span class="tok-function">WriteLine</span>(<span class="tok-string">&quot;Hello, World!&quot;</span>);
+        }
+    }
+}</code></pre></div>
+<p class="caption">清单1.1 创建项目自带的示例代码</p>
+<p class="">老实说，这看起来确实挺可怕的，尤其是对于一个初学者而言。笔者在第一次尝试学习C#时，就是直接被这个基本代码模板吓退了，但是在学习之后，你就会发现C#实际上是一门相对而言非常简单、简洁的语言。</p>
+<p class="">这些看似复杂的代码实际上分为三个层级，每一层使用两个大括号包裹住代码，这种首尾由大括号包裹的一行或多行代码称为代码块（Code Block）。就像狮子等动物会用尿液标记自己的领地一样，代码块使用一对大括号标定自己的作用域，在块内声明的变量等，在块外就无法使用了，当然，我们以后还会进一步介绍相关的生命周期等一系列问题。清单1.2展示了示例代码中的块。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">namespace</span> CSharpStudy
+{
+    <span class="tok-keyword">internal</span> <span class="tok-keyword">class</span> Program
+    {
+        <span class="tok-keyword">static</span> <span class="tok-type">void</span> <span class="tok-function">Main</span>(<span class="tok-type">string</span>[] args)
+        {
+            Console.<span class="tok-function">WriteLine</span>(<span class="tok-string">&quot;Hello, World!&quot;</span>);
+        }
+    }
+}</code></pre></div>
+<p class="caption">清单1.2 整合和标定代码块的示例代码</p>
+<p class="">在我们的代码中，第一层代码块上面是命名空间（Namespace），它用于区分自己的项目与别人的项目，一般地，一个完整的项目均会处于同一个命名空间下。命名空间下面的代码块提示所有在该块中的代码均属于指定命名空间。例如在我们的项目中，笔者在创建项目时，给项目起名为CSharpStudy，因此所有代码都在CSharpStudy这个命名空间下，如果你通过VS新建一个.cs文件，生成的代码模板也会默认带有命名空间代码块。</p>
+<p class="">在命名空间中包含诸多的类（Class），一个项目通常包含许多个功能，现在可以将类简要的理解为功能，一个类就是项目中的一组功能。应当注意的是，一般一个类也代表一个文件，当然你也可以一个文件里面写好几个类，但是这样不太合乎周礼。当然类也有自己的名字，例如这里示例代码中的类名就为Program。当然类前面还有一个internal，这个修饰符（Modifier）的作用就是将这个类调整为整个项目中都可见的，我们大可先不必去管他。</p>
+<p class="">最后一层代码块就是函数（Function），函数就是类里的具体功能，一个函数完成一个指定的功能，我们现在这个函数的功能就是向着控制台输出一个Hello, World!。很多人一听到“函数”这个词就会感到比较恐惧，仿佛中学学习数学时的噩梦又缠了上来。但是编程中函数的概念和数学中的函数还是有很多不同的，如果你的英语学的还可以，你应该知道Function这个词本身就有一个释义叫做功能，在编程中，函数更倾向于“功能”而非“数学表达式”。如果你以前刷到过相关的帖子，那么你或许知晓其实这个函数还有另一种称呼叫做方法（Method），虽然这两个词看起来大相径庭，但是表达的含义都是编程中的那个函数。但是由于现在语言律师（不探究设计、不探究框架、不探究算法，只是一味研究语言特性和钻牛角尖，还引以为傲的一类杠精）遍地走，为了避免被这类人抨击，笔者还是觉得有必要对函数和方法做一个简单的区分的。一般只有在面向对象编程中，实例对象的函数称之为方法，不过你如果没碰上魔怔人，管函数叫方法或者把方法叫函数都可以，没人在乎这些。</p>
+<p class="">对于函数，我们发现也有两个修饰符，static和void。其中static表示该函数是静态的，一切应用程序总会从Program类的静态Main函数开始执行。如果没有这个函数（一个典型的情况就是不小心把Main写成了Mian），那么应用程序将无法启动运行。在学习面向对象技术之前，我们编写的所有函数都将是静态的。void则表示该函数不需要返回任何东西。</p>
+<p class="">在函数的代码块中就要编写具体功能了，不难注意到，示例项目中的函数只有一行代码，这行代码的功能就是向控制台输出信息。我们调用了一个函数，之后传入&quot;Hello, World!&quot;这个参数，就可以把Hello, World!输出到控制台上。将这句话打上一个引号是为了将其转换为一段文本，在任何的编程语言中，文本都需要以双引号包裹，否则编译器将无法区分这一段东西到底是不需要解析的普通文本，还是需要解析的代码。之后，我们将这个文本传入到向控制台输出的WriteLine函数，程序的功能就完成了。</p>
+<p class="">那么，我们既然调用的是WriteLine函数，为什么实际代码中使用的函数前面加了一个Console呢？还记得我们刚刚聊过的代码三级结构吗？分别是命名空间——类——函数，所以Console是类，我们调用了Console类下面的一个称之为WriteLine的函数，不同层级之间使用点符号（.）连接。而Console是控制台的意思，所以说我们就是调用了控制台类的输出一行的函数，那当然可以完成我们预期的功能。</p>
+<p class="">这时候，你可以又会有新的疑惑，那么命名空间呢，我们需要调用的难道不是一个命名空间.类名.函数名的函数吗？这个想法一点也没错，反而印证出你有清晰的逻辑。这个办法存在一个小问题，就是会让调用变得比较冗长，如果加上命名空间名的话，这个函数就会变成System.Console.WriteLine。当代码结构变得比较复杂，那么这种冗长的调用就会让人感到红温，因此编程需要都有一个机制，就是通过引入命名空间来省略对于命名空间名称的显式限定。你在代码中没有看到任何用于引入命名空间的部分的原因是，这些杂活.NET已经帮你做好了。在我们创建的项目的obj\Debug\net10.0目录下，你会发现有一个我们没创建过的[项目名].GlobalUsings.g.cs文件，这个自动生成的文件里面已经为我们声明好了全局自动引入的命名空间，典型的该文件内容如清单1.3所示。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-comment">// &lt;auto-generated/&gt;</span>
+global <span class="tok-keyword">using</span> System;
+global <span class="tok-keyword">using</span> System.Collections.Generic;
+global <span class="tok-keyword">using</span> System.IO;
+global <span class="tok-keyword">using</span> System.Linq;
+global <span class="tok-keyword">using</span> System.Net.Http;
+global <span class="tok-keyword">using</span> System.Threading;
+global <span class="tok-keyword">using</span> System.Threading.Tasks;</code></pre></div>
+<p class="caption">清单1.3 自动生成的全局引用代码</p>
+<p class="">其中的第二行就是引入了System命名空间，由于该命名空间已被全局引入，因此我们无需再手动指定命名空间，指定通过类名.函数名调用即可。需要注意的是有一种例外，就是你引入的别的命名空间中也有重名的函数，这时候就发生了二义性（Ambiguity）问题，编译器也不知道你到底需要调用哪个函数，所以你需要使用完整名来限定这个方法。</p>
+<p class="">在很多情况下，你需要手动引用一些命名空间，这时候你就需要用到using语句。该语句需要放置在文件的最前面，命名空间的上方，所有代码块之外。比如你想调用Marshal.AddRef函数，如果直接调用则会出现错误，提示当前上下文中不存在，这时候你需要手动引入该函数所在的命名空间，其中using语句加在最前面，如清单1.4所示。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">using</span> System.Runtime.InteropServices;
+
+<span class="tok-keyword">namespace</span> CSharpStudy
+{
+    <span class="tok-keyword">internal</span> <span class="tok-keyword">class</span> Program
+    {
+        <span class="tok-keyword">static</span> <span class="tok-type">void</span> <span class="tok-function">Main</span>(<span class="tok-type">string</span>[] args)
+        {
+            Marshal.<span class="tok-function">AddRef</span>(<span class="tok-number">1</span>);
+        }
+    }
+}</code></pre></div>
+<p class="caption">清单1.4手动引入命名空间</p>
+<p class="">最后，我们来聊聊刚才提到的.Net到底是什么。水无本则竭，木无本而折，.Net就是C#的本，C#失去了.Net就如同鱼失去了水。</p>
+<p class="spoken-quote">所以咱们.Net程序员，这个东西，你一定要明白，不然的话，学到最后，你连人家祖宗是谁都不知道，那你学了就白学了。</p>
+<p class="quote-attribution">——赵剑宇</p>
+<p class="">虽然你编写了代码，你在代码里写了函数、创建了对象，但电脑硬件其实根本看不懂这些高级玩意儿。当你按下运行键时，.NET的运行时就开始工作了：它负责把你的代码翻译成CPU能听懂的机器码，帮你管理内存（类似C++的语言需要手动管理内存，门槛相对更高，而C#前期就不需要你操心这个），还要确保你的程序运行得既安全又稳定。同时，.Net给你提供了一系列的工具，记得我们刚才调用的Console.WriteLine吗？你之所以能一句话就把文字打印到屏幕上，是因为.NET已经在它的基础类库里帮你写好了最底层的逻辑。无论是处理文件（System.IO）、发送网络请求（System.Net.Http），还是处理复杂的数学运算，.NET都给你准备好了现成的工具箱。你不需要从零开始造轮子，只需要像拼积木一样把这些功能组合起来。总而言之，.Net是C#运行的平台，只要有了.Net，你就只管编写功能就行了，而.Net需要考虑的就很多了。脱离了.Net的C#就仿佛是被展平的大脑皮层，有气而无力了。</p>
+<p class="">讲到这里你现在可能觉得自己还没完全搞懂namespace、class、static这些词，这完全正常。你不需要在第一章就完全的搞懂它们。你只需要理解程序结构，知道按照这个模板写，程序就能跑。剩下的，后面的章节会一点点填满。你今天的任务只有一个——让那个黑框弹出来，你做到了。关掉VS，去休息吧，明天我们将继续学习。</p>
+<p class="">本来我想在这里开始讲输入的，但是缺少了变量的概念，你可能会对有返回值的函数感到疑惑，所以我决定把输出的具体实现方法拿到下一节来讲。好了，那就欲知后事如何，且听下回分解吧。</p>
+<section class="exercise-set"><div class="exercise-title"><span>练习题</span><small>Exercises</small></div>
+<ol class="book-list">
+<li value="1">请试着删除Main函数的static修饰符，程序还能运行吗，是否出现了一些错误而无法编译？</li>
+</ol>
+</section></div>
+  <button class="completion-button" type="button" data-complete="chapter-1"><span data-i18n="markComplete">标记本章已读</span></button>
+</article><nav class="page-pager" aria-label="章节翻页"><a class="pager-link prev" href="part-1.html"><span data-i18n="previous">上一篇</span></a><a class="pager-link next" href="chapter-2.html"><span data-i18n="next">下一篇</span></a></nav>
+    <footer class="site-footer"><span>Arabidopsis Zopiclone / 著</span><a href="LICENSE">AGPL-3.0</a></footer>
+  </main>
+</body>
+</html>

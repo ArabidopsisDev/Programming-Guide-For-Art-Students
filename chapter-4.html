@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从数组、列表、字符串处理走向链表与搜索思维。源稿在链表插入过程处暂止。">
+  <meta name="theme-color" content="#f3efe6">
+  <title>线性表和搜索算法：从一到无穷大｜写给文科生的编程指南</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body data-page="chapter-4">
+  <a class="skip-link" href="#main" data-i18n="skip">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <header class="mobile-bar">
+    <a class="mobile-title" href="index.html">写给文科生的编程指南</a>
+    <button class="menu-button" type="button" aria-label="打开目录" aria-expanded="false">目录</button>
+  </header>
+  <aside class="sidebar" aria-label="全书目录">
+    <div class="sidebar-head">
+      <a href="index.html" class="book-mark"><span>写给文科生的</span><strong>编程指南</strong></a>
+      <p>Programming for Humanities Students</p>
+    </div>
+    <nav class="toc"><a class="toc-link" href="index.html" data-page="index"><span class="toc-zh">目录</span><span class="toc-en">Contents</span></a><a class="toc-link" href="preface.html" data-page="preface"><span class="toc-zh">前言</span><span class="toc-en">Preface</span></a><a class="toc-link" href="part-1.html" data-page="part-1"><span class="toc-zh">第一部分</span><span class="toc-en">Part I</span></a><a class="toc-link" href="chapter-1.html" data-page="chapter-1"><span class="toc-zh">第一章</span><span class="toc-en">Chapter 1</span></a><a class="toc-link" href="chapter-2.html" data-page="chapter-2"><span class="toc-zh">第二章</span><span class="toc-en">Chapter 2</span></a><a class="toc-link" href="chapter-3.html" data-page="chapter-3"><span class="toc-zh">第三章</span><span class="toc-en">Chapter 3</span></a><a class="toc-link" href="project-1.html" data-page="project-1"><span class="toc-zh">项目实战一</span><span class="toc-en">Project I</span><span class="nav-draft">编写中</span></a><a class="toc-link active" href="chapter-4.html" data-page="chapter-4"><span class="toc-zh">第四章</span><span class="toc-en">Chapter 4</span><span class="nav-draft">编写中</span></a></nav>
+    <div class="sidebar-controls">
+      <div class="language-switch" role="group" aria-label="语言">
+        <button type="button" data-lang-choice="zh" class="selected">中文</button>
+        <button type="button" data-lang-choice="en">EN</button>
+      </div>
+      <button class="theme-button" type="button"><span data-i18n="theme">夜间阅读</span></button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim" hidden></div>
+  <main id="main" class="page-main">
+<article class="chapter">
+  <header class="chapter-header">
+    <p class="chapter-kicker">第四章 <span>/ Chapter 4</span></p>
+    <h1>线性表和搜索算法：从一到无穷大</h1>
+    <p class="chapter-title-en">Linear Lists and Search Algorithms: From One to Infinity</p>
+    <div class="chapter-summary"><span class="lang-zh">从数组、列表、字符串处理走向链表与搜索思维。源稿在链表插入过程处暂止。</span><span class="lang-en">Move from arrays, lists, and string processing toward linked lists and search-oriented thinking. The source currently stops during linked-list insertion.</span></div>
+    <dl class="chapter-meta">
+      <div><dt data-i18n="difficulty">难度</dt><dd><span class="lang-zh">基础</span><span class="lang-en">Foundational</span></dd></div>
+      <div><dt data-i18n="readingTime">阅读时间</dt><dd><span class="lang-zh">约 42 分钟</span><span class="lang-en">About 42 min</span></dd></div>
+      <div><dt data-i18n="exerciseTime">习题时间</dt><dd><span class="lang-zh">源稿尚未含章末习题</span><span class="lang-en">No end-of-chapter exercises yet</span></dd></div>
+      <div><dt data-i18n="illustrations">插图</dt><dd>18</dd></div>
+    </dl>
+    <span class="status-badge"><span class="lang-zh">编写中</span><span class="lang-en">Work in progress</span></span>
+    <p class="original-note">English navigation and chapter overview are enabled. The complete body text is preserved in its original Chinese.</p>
+  </header>
+  <div class="chapter-body"><figure class="book-figure"><img src="assets/images/figure-a541440df802.png" alt="图4.1 杀戮尖塔游戏过程" loading="lazy"><figcaption>图4.1 杀戮尖塔游戏过程</figcaption></figure>
+<p class="">虽然我们已经学习了循环语句，但是我们似乎仍然只是能解决一些规模很小的问题。例如我们考虑这样一个简单的问题：在游戏《杀戮尖塔》中，玩家通常会遭遇来自一系列怪物的伤害，如下图所示。</p>
+<p class="caption">图4.1 杀戮尖塔游戏过程</p>
+<p class="">用户由键盘输入三行数据，第一行是怪物个数，第二行是每个怪物的攻击次数，第三行是每个怪物的攻击力，要求计算出玩家将受到的伤害。</p>
+<p class="">很明显，我们只需要计算每个怪物攻击力与攻击次数的乘积之和，但是这样要求我们在得到一个怪物的攻击次数数据后，下一个读取的数据必须是当前怪物的攻击力，这样才能在单个变量上进行累加。但是我们读取到的数据格式显然不是这样的，而是首先读取到所有怪物的攻击次数，之后才能读取到每个怪物依次的攻击力，这就需要我们存储每个怪物的攻击次数。但是，怪物的数量是未知的，并且我们也不可能创建几百上千的变量的应对大量怪物的情况，那该怎么办呢？</p>
+<p class="">很容易想到，我们需要一种数据结构，它可以存储多个数据，并支持方便地访问和修改，这便是顺序表。如下图所示，顺序表可以包括多个同一类型的数据，并支持通过下标进行访问和修改。</p>
+<div class="table-wrap"><table><tbody><tr><td>b0</td><td>b1</td><td>b2</td><td>b3</td><td>b4</td><td>b5</td><td>b6</td><td>b7</td><td>b8</td><td>b9</td><td>…</td><td>…</td><td>…</td><td>bn</td></tr></tbody></table></div>
+<p class="caption">图4.2 顺序表结构</p>
+<p class="">在C#中，数组（Array）是一种定长的线性表，也就是说，我们在声明数组时，就需要传入数组的长度（也就是数组中可以存储元素的个数），之后无论在什么时候，数组的长度都是不可以改变的。</p>
+<p class="">当然，在编程语言中，我们不可能给变量打下标来访问数据，我们通常使用索引（Index）访问数组中的每一个元素。首先我们创建一个长度为n的数组，存储每个怪物的攻击次数。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">static</span> <span class="tok-type">void</span> <span class="tok-function">Main</span>(<span class="tok-type">string</span>[] args)
+{
+    <span class="tok-type">var</span> n = Convert.<span class="tok-function">ToInt32</span>(Console.<span class="tok-function">ReadLine</span>());
+    <span class="tok-type">var</span> counts = <span class="tok-keyword">new</span> <span class="tok-type">int</span>[n];
+}</code></pre></div>
+<p class="caption">清单4.1 数组的声明</p>
+<p class="">代码中，counts变量是一个数组，在原有数据类型后加一对方括号即指代数组类型，counts变量类型即为int[]。为验证这个猜想，你可以将代码中counts前的var修改为int[]，会发现并不会出现报错。在这里我们发现出现了一个变量声明语法，即使用了关键字new，之后跟上变量的类型名。这是因为数组本质上属于一个引用类型（Reference Type）变量，引用型变量的一个特点就是大小是不确定的，我们在后面面向对象章节会进一步探讨。</p>
+<p class="">创建好counts之后，我们便可以使用索引来访问数组元素了。需要注意的是，数组的下标从0开始，使用中括号将下标括起来即可设置或访问数组的每一项元素。说起来可能有些抽象，我们直接来看例子。这里我们使用数组读取所有怪物的攻击次数，但是由于我们目前还无法从空格分隔的格式中提取出数字，因此我们现在先使用ConsoleHelper类来实现这个功能。当然，这个ConsoleHelper类提供的内容我们一会也会手动实现，ConsoleHelper.GetNextInt函数用于从字符串中提取出下一个数字，字符串值由调用的ConsoleHelper.SetString函数设置，代码如清单4.2所示。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-type">var</span> line = Console.<span class="tok-function">ReadLine</span>();
+ConsoleHelper.<span class="tok-function">SetString</span>(line);
+<span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = <span class="tok-number">0</span>; i &lt; n; i++)
+    counts[i] = ConsoleHelper.<span class="tok-function">GetNextInt</span>();</code></pre></div>
+<p class="caption">清单4.2 怪物攻击次数的数据存储</p>
+<p class="">这段程序还解答了我们之前的一个疑问，为什么for循环的变量都是从0开始，而不是从1开始？原因就是数组下标从0开始，for恰好能够跟数组配合使用。下面我们来输出这个数组的所有元素，数组的长度由其Length属性给出。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = <span class="tok-number">0</span>; i &lt; counts.Length; i++)
+    Console.<span class="tok-function">WriteLine</span>(counts[i] + “ ”);</code></pre></div>
+<p class="caption">清单4.3 怪物攻击次数的数据存储</p>
+<figure class="book-figure"><img src="assets/images/figure-2f4e0597cf02.png" alt="图4.3  foreach循环与你.ppt" loading="lazy"><figcaption>图4.3  foreach循环与你.ppt</figcaption></figure>
+<figure class="book-figure"><img src="assets/images/figure-6b777aae40ae.png" alt="图4.3  foreach循环与你.ppt" loading="lazy"><figcaption>图4.3  foreach循环与你.ppt</figcaption></figure>
+<figure class="book-figure"><img src="assets/images/figure-862af3766234.png" alt="图4.3  foreach循环与你.ppt" loading="lazy"><figcaption>图4.3  foreach循环与你.ppt</figcaption></figure>
+<p class="">你有没有发现，这个循环似乎也有一个固定的模式，我们编写这个循环的目的就是遍历整个数组，那么，既然for循环是while循环的一个既定简化形式，那么有没有一个简化的for循环模式来完成这一过程呢？</p>
+<figure class="book-figure"><img src="assets/images/figure-58c9ee21140b.png" alt="图4.3  foreach循环与你.ppt" loading="lazy"><figcaption>图4.3  foreach循环与你.ppt</figcaption></figure>
+<figure class="book-figure"><img src="assets/images/figure-e9eeccdd672b.png" alt="图4.3  foreach循环与你.ppt" loading="lazy"><figcaption>图4.3  foreach循环与你.ppt</figcaption></figure>
+<figure class="book-figure"><img src="assets/images/figure-afe56bbffacf.png" alt="图4.3  foreach循环与你.ppt" loading="lazy"><figcaption>图4.3  foreach循环与你.ppt</figcaption></figure>
+<p class="caption">图4.3  foreach循环与你.ppt</p>
+<p class="">刚刚我们看到的便是foreach循环的使用方法以及局限性，简单来说，如果在没有修改数组元素的前提下，你需要顺序的访问数组的每一个元素，那么就可以使用foreach语句。我们再来复习一下foreach语句的语法。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">foreach</span> (<span class="tok-type">var</span> count <span class="tok-keyword">in</span> counts)
+    Console.<span class="tok-function">WriteLine</span>(count);</code></pre></div>
+<p class="caption">清单4.4  foreach循环语法</p>
+<p class="">这个循环的语义还是比较强的，in关键字表示从counts中提取出每一个在其中的元素，并命名为count。在这里我们还是对var做一个简单的说明，一般来说，如果循环变量很容易被看出来是什么类型，例如这里的count很明显表示的是一个整数型变量，这在代码中是一个约定俗成的习惯，因此可以用var来隐式的声明这个变量。</p>
+<figure class="book-figure"><img src="assets/images/figure-d7e97264790b.png" alt="图4.4 列表扩容过程" loading="lazy"><figcaption>图4.4 列表扩容过程</figcaption></figure>
+<p class="">数组最大的缺点就是长度是固定的，优有时候我们并不能提前知道数组的大小，只能开一个很大的数组来控制，这势必会造成一些浪费。列表（List）解决了这个问题，列表采用倍增（Doubling）法来动态控制大小，列表初始大小为1，每当添加元素列表的大小就不够时，就扩容至原来的两倍。</p>
+<p class="caption">图4.4 列表扩容过程</p>
+<p class="">上述的列表中，扩容前容量为4的列表已经经过了   【1】   次扩容。显然，列表扩容无法原地完成，而是需要分配一个大小为新容量的全新数组，之后将旧数组中的所有元素   【2】   到新数组中，这个过程是有一定的开销的。一般来说，受益于编译器的优化，在日常使用中这个开销可以忽略不计，并且列表用起来比数组要爽，所以如无特殊情况我们一般会直接使用列表，而不使用数组，至于什么是特殊情况以后总会见到的（笑）。笔者在写到这里时，甚至连数组的声明都有些忘却了，还是问了问哈基米才想起来的。</p>
+<div class="answer-strip" aria-label="填空参考答案"><span class="answer-chip">【1】2</span><span class="answer-chip">【2】复制</span></div>
+<p class="">列表的创建与数组很相似，也是使用new关键字来创建，因为列表的大小自然也是不确定的，只不过需要把中括号换成小括号，当然，列表可以自动扩增，括号里面也可以不填大小。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-type">var</span> counts = <span class="tok-keyword">new</span> List&lt;<span class="tok-type">int</span>&gt;();</code></pre></div>
+<p class="caption">清单4.4  列表的声明</p>
+<p class="">这里我们第一次见到的尖括号，它的作用是给列表声明要存储的类型。刚才我们的数组是int[]，所以列表中存储的也是int。至于这个尖括号到底是怎么一回事，我们后面也会聊到，现在我们只需要将它看做类型名的一部分，List&lt;int&gt;就是放int的列表，List&lt;string&gt;就是放字符串的列表。</p>
+<p class="">列表的Add方法用于向列表的末尾追加元素，如果长度不够，就会自动扩增。不过这里需要特别提醒的，仅能通过下表访问列表中已经被赋值的元素。比如在图4.4中，虽然列表已经扩容到了8项，但是已经被赋值的元素只有其中的前五项，如果试图通过下标访问或者对第6项赋值，则会引发越界访问操作。可以尝试运行清单4.5中的程序，并向程序输入两行数据：</p>
+<div class="table-wrap"><table><tbody><tr><td>1<br>2</td><td>5<br>1 1 4 5 1</td></tr></tbody></table></div>
+<p class="">这样，程序在读取完这5项之后，会通过下标直接对第6项赋值一个4，接下来你将会看到编译器抛出了异常：System.ArgumentOutOfRangeException: &#x27;Index was out of range. Must be non-negative and less than the size of the collection. (Parameter &#x27;index&#x27;)&#x27;，也就是说，下表必须是非负的、并且在列表的范围之内。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">static</span> <span class="tok-type">void</span> <span class="tok-function">Main</span>(<span class="tok-type">string</span>[] args)
+{
+    <span class="tok-type">var</span> n = Convert.<span class="tok-function">ToInt32</span>(Console.<span class="tok-function">ReadLine</span>());
+    <span class="tok-type">var</span> counts = <span class="tok-keyword">new</span> List&lt;<span class="tok-type">int</span>&gt;();
+
+    <span class="tok-type">var</span> line = Console.<span class="tok-function">ReadLine</span>();
+    ConsoleHelper.<span class="tok-function">SetString</span>(line);
+
+    <span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = <span class="tok-number">0</span>; i &lt; n; i++)
+        counts.<span class="tok-function">Add</span>(ConsoleHelper.<span class="tok-function">GetNextInt</span>());
+
+    counts[<span class="tok-number">5</span>] = <span class="tok-number">1</span>;
+    <span class="tok-keyword">foreach</span> (<span class="tok-type">var</span> count <span class="tok-keyword">in</span> counts)
+        Console.<span class="tok-function">WriteLine</span>(count);
+}</code></pre></div>
+<p class="caption">清单4.5  列表元素的添加和访问</p>
+<figure class="book-figure"><img src="assets/images/figure-b573db08b8ec.png" alt="图4.5 列表的切片" loading="lazy"><figcaption>图4.5 列表的切片</figcaption></figure>
+<p class="">列表的索引可以是一个整数，也可以是一个范围，当列表的索引是一个范围时，将返回包含当前列表指定范围的子列表，这个过程称作切片（Slice）。切片语法为列表名[起始索引, 终止索引]，将返回原列表中从起始索引到终止索引（不含）的部分，如果是从头开始或者是到最后一个元素结束，可以省略相应的起始索引和终止索引。</p>
+<p class="caption">图4.5 列表的切片</p>
+<p class="">你可以编写一段简单的程序来感受一下列表的切片，由于这段程序应该没有什么思维上的困难，因此我们就不再占用篇幅展开代码了。</p>
+<p class="">那么，在我们的程序中，还有没有长得很像列表但是我们还不知道怎么处理的数据类型呢？对了，就是字符串。字符串之所以叫“字符串”，正是因为它是由字符（Char）组成的串，但是字符串是不可变的，你不能修改字符串的其中一个字符。例如你不能把“我想吃苹果”修改成“我想吃芒果”。清单4.6给出了上述示例对应的代码。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">static</span> <span class="tok-type">void</span> <span class="tok-function">Main</span>(<span class="tok-type">string</span>[] args)
+{
+    <span class="tok-type">var</span> str = <span class="tok-string">&quot;我想吃苹果&quot;</span>;
+    str[<span class="tok-number">3</span>] = <span class="tok-string">&#x27;芒&#x27;</span>;
+}</code></pre></div>
+<p class="caption">清单4.6  列表的声明</p>
+<p class="">这段代码是无法通过编译的，IDE会提示：Property or indexer &#x27;string.this[int]&#x27; cannot be assigned to -- it is read only，也就是说字符串是只读的，无法修改，这进一步印证了我们之前的结论。</p>
+<p class="">设想一下字符串作用是什么？想想我们前面用字符串做的事，第一，我们用字符串把变量输出给用户，将变量与文字结合来告诉用户这个变量是啥意思；第二，用户由字符串输入数据，我们提取数据并进行下一步操作。诶，所以来说字符串的作用就是输入和输出。因此，我们对字符串由两个非常常用的操作：对于输出字符串，我们通过格式化（Format）把变量嵌入到字符串中，从而实现输出；对于输入字符串，我们通过分割（Split）切割得到字符串中需要的信息。下面我们来完成一个实例：用户输入两行信息，第一行是“我要输入n个数字”，n为具体的个数，下面一行为用空格分隔的n个数字。我们需要计算这n个数字的和，并向用户输出一行“你输入的n个数字之和是s”。其中n为数字个数，s为用户输入的所有数字之和。</p>
+<p class="">很容易的可以将问题分解为三个步骤：（1）读取用户输入；（2）对输入进行求和；（3）向用户打印结果。</p>
+<p class="">首先我们来完成第一个步骤：读取用户输入。第一行的数据非常简单，就是一个整数，我们直接将其转为int即可。而对于第二行的数据，我们需要提取加载在空格之间的数据。Split方法用于按照指定字符切割字符串，对于第二行数据而言，由于数据之间是由空格所分割的，所以我们可以以空格为风格符，将字符串分割为多个子串。图4.6展示了这一过程。</p>
+<p class="caption">图4.6字符串的分割</p>
+<p class="">我们看到，通过对字符串调用Split方法，我们得到了一个列表v，那么接下来请读者猜测一下，v的第0项是什么。下面给出几个备选答案。</p>
+<p class="">A）‘1’   B）“1”   C）“ 1”    D）1</p>
+<p class="">首先，我们提到过，字符串分割的结果是一个子串，也就是一个字符串，而并不是一个字符。这是因为我们无法保证字符串的分割结果是单个字符，例如我们添加一个新的元素“666”，这就是由三个字符组成的；其次，字符串分割的结果是一个子串，不能想当然的认为就已经是整数了，我们也无法保证这个字符串里面是否存在非数字的内容，例如“我问你个事”这样的字符串；最后，分割后的子串是不带原有的分隔符的（你也将会从以后的开发中发现这真是一个聪明的设计）因此最终的正确结果是B选项，不带有分隔符的子串。</p>
+<p class="">使用Split方法分割后，我们可以再创建一个装有int类型的数组或列表，之后将原数组的每一项转换为int，之后就是对列表进行求和了。到这里我们就完成了输入和处理阶段，代码如清单4.7所示，读者可自行完成其中的填空练习以检测学习效果。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-type">var</span> n = Convert.<span class="tok-function">ToInt32</span>(Console.<span class="tok-function">ReadLine</span>());
+<span class="tok-type">var</span> ns = Console.<span class="tok-function">ReadLine</span>().<span class="tok-function">Split</span>(<span class="tok-string">&#x27; &#x27;</span>);
+
+<span class="tok-type">var</span> nums = <span class="tok-keyword">new</span> List&lt;   [<span class="tok-number">1</span>]   &gt;();
+<span class="tok-keyword">foreach</span> (<span class="tok-type">var</span> num <span class="tok-keyword">in</span> ns)
+    nums.<span class="tok-function">Add</span>(Convert.<span class="tok-function">ToInt32</span>(   [<span class="tok-number">2</span>]   ));
+
+<span class="tok-type">var</span> sum = <span class="tok-number">0</span>;
+<span class="tok-keyword">foreach</span> (<span class="tok-type">var</span> num <span class="tok-keyword">in</span> nums)
+    sum    [<span class="tok-number">3</span>]   ;</code></pre></div>
+<p class="caption">清单4.7  数据的输入和处理</p>
+<div class="answer-strip" aria-label="填空参考答案"><span class="answer-chip">【1】int</span><span class="answer-chip">【2】num</span><span class="answer-chip">【3】+= num</span></div>
+<p class="">那么既然完成了输入和处理，下一步就应该是输出了，按照实例要求，我们应该将结果嵌入到一个带有提示的字符串中展示给用户。我们前面已经学到了+运算符的一个特殊用法：连接字符串。因此我们便可以使用该运算符拼接并输出，如清单4.8所示。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code>Console.<span class="tok-function">WriteLine</span>(“求和结果是:” + sum);</code></pre></div>
+<p class="caption">清单4.8 格式化输出</p>
+<p class="">虽然这可以实现我们预期的功能，但是当变量多起来时，使用加号拼接就会变得非常冗杂。例如作者早年编写的一个路径生成函数：</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">public</span> <span class="tok-type">string</span> <span class="tok-function">GetPath</span>(<span class="tok-type">string</span> path, <span class="tok-type">int</span> ran)
+{
+    <span class="tok-type">var</span> name = <span class="tok-keyword">new</span> <span class="tok-function">RanName</span>();
+    <span class="tok-comment">// 完整路径</span>
+    <span class="tok-type">string</span> fill = path + <span class="tok-string">&quot;\\&quot;</span> + <span class="tok-string">&quot;assets\\&quot;</span> + name.<span class="tok-function">ToString</span>() +  <span class="tok-string">&quot;.JPG&quot;</span>;
+    <span class="tok-comment">// 返回绝对路径</span>
+    <span class="tok-keyword">return</span> fill;
+}</code></pre></div>
+<p class="caption">清单4.9 格式化输出</p>
+<p class="">这个函数首先利用一个特定类生成一个随机名称，之后将其拼接到路径的图像文件名中，路径即为path路径下的assets文件下的指定名称图片文件。例如当path为D:\Apps时，拼接的过程如下图所示。</p>
+<p class="">D:\Apps\assets\hello.JPG</p>
+<p class="caption">图4.6字符串的拼接</p>
+<p class="">这时候使用加号拼接字符串就显得有些捉襟见肘，我们需要的是构建一个固定模式的复杂字符串，之后把变量拼接进去。字符串格式化可以很好的解决此类问题，目前我们使用最广泛的的格式化称为字符串内插（Interpolated），顾名思义，就是可以把变量插入到字符串的任意一个位置。要实现字符串内插，只需要在需要内插的位置使用一对花括号，在内部可以填写任何表达式，这个表达式的结果将会被自动插入到字符串的指定位置中。例如我们现在使用字符串内插语法来重写这个路径生成功能。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">public</span> <span class="tok-type">string</span> <span class="tok-function">GetPath</span>(<span class="tok-type">string</span> path, <span class="tok-type">int</span> ran)
+{
+    <span class="tok-type">var</span> name = <span class="tok-keyword">new</span> <span class="tok-function">RanName</span>();
+    <span class="tok-comment">// 完整路径</span>
+    <span class="tok-type">string</span> fill = <span class="tok-string">$@&quot;{path}\assets\{name}.JPG&quot;</span>;
+    <span class="tok-comment">// 返回绝对路径</span>
+    <span class="tok-keyword">return</span> fill;
+}</code></pre></div>
+<p class="caption">清单4.10 改进的格式化输出</p>
+<p class="">在这个字符串前面，我们添加了两个符号，分别是@和$。@符号的意思是忽略字符串中的所有转义，将反斜杠符号以原样输出，这样我们就不需要写两个反斜杠了。而$符号，就是说明这个字符串中将会出现内插语法，要求编译器进行解析，如果不加这个符号，内插就不会被解析，字符串的内插会被原样输出。然后便可以在字符串中使用大括号符号来在字符串内插入表达式了。在这里我们的表达式就是相应的变量，在前面我们已经提到过，变量本身就是一个表达式，其值为变量的值。</p>
+<p class="">那么既然这个括号里插入的是一个表达式，那么我们就可以节省很多的代码了，还记得我们在第三章写过的计算机二级成绩判定程序吗？现在我们可以把这个switch表达式直接拼接到字符串里了。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">static</span> <span class="tok-type">void</span> <span class="tok-function">Main</span>()
+{
+    Console.<span class="tok-function">Write</span>(<span class="tok-string">&quot;请输入您的分数：&quot;</span>);
+    <span class="tok-type">var</span> score = Convert.<span class="tok-function">ToInt32</span>(Console.<span class="tok-function">ReadLine</span>());
+
+    Console.<span class="tok-function">WriteLine</span>(<span class="tok-string">$&quot;等级为： {score switch
+    {
+        &gt;= 90 =&gt; &quot;</span>优秀<span class="tok-string">&quot;,
+        &gt;= 80 =&gt; &quot;</span>良好<span class="tok-string">&quot;,
+        &gt;= 60 =&gt; &quot;</span>合格<span class="tok-string">&quot;,
+        _ =&gt; &quot;</span>不合格<span class="tok-string">&quot;
+    }}&quot;</span>);
+}</code></pre></div>
+<p class="caption">清单4.11 使用内插重写的计算机二级等级计算程序</p>
+<p class="">字符串的内插还有一些特殊用法，这些用法我们日后会见到。那么到现在为止，我们就讲完了顺序表的相关内容，请尝试解决一下本章开头的那个问题吧。</p>
+<div class="code-block"><div class="code-toolbar"><span>C#</span><button class="copy-code" type="button" data-i18n="copy">复制</button></div><pre><code><span class="tok-keyword">static</span> <span class="tok-type">void</span> <span class="tok-function">Main</span>()
+{
+    <span class="tok-type">var</span> n = Convert.<span class="tok-function">ToInt32</span>(Console.<span class="tok-function">ReadLine</span>());
+    <span class="tok-type">var</span> counts = <span class="tok-keyword">new</span> List&lt;<span class="tok-type">int</span>&gt;();
+    <span class="tok-type">var</span> atks = <span class="tok-keyword">new</span> List&lt;<span class="tok-type">int</span>&gt;();
+
+    <span class="tok-type">var</span> countTexts = Console.<span class="tok-function">ReadLine</span>().<span class="tok-function">Split</span>(<span class="tok-string">&#x27; &#x27;</span>);
+    <span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = <span class="tok-number">0</span>; i &lt; countTexts.Length; i++)
+        counts.<span class="tok-function">Add</span>(Convert.<span class="tok-function">ToInt32</span>(countTexts[i]));
+
+    <span class="tok-type">var</span> atkTexts = Console.<span class="tok-function">ReadLine</span>().<span class="tok-function">Split</span>(<span class="tok-string">&#x27; &#x27;</span>);
+    <span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = <span class="tok-number">0</span>; i &lt; countTexts.Length; i++)
+        atks.<span class="tok-function">Add</span>(Convert.<span class="tok-function">ToInt32</span>(atkTexts[i]));
+
+    <span class="tok-type">var</span> sum = <span class="tok-number">0</span>;
+    <span class="tok-keyword">for</span> (<span class="tok-type">int</span> i = <span class="tok-number">0</span>; i &lt; n; i++)
+        sum += counts[i] * atks[i];
+    Console.<span class="tok-function">WriteLine</span>(sum);
+}</code></pre></div>
+<p class="caption">清单4.12 本章开头问题的答案</p>
+<figure class="book-figure"><img src="assets/images/figure-ee867d04e364.png" alt="原书插图" loading="lazy"><figcaption>原书插图</figcaption></figure>
+<p class="">上面我们所认识的结构都有一个特点，就是里面的元素一个挨着一个，是顺序的。但是作为一个线性表而言，他是否可以不是顺序的呢？我们来看这样一个问题。</p>
+<figure class="book-figure"><img src="assets/images/figure-3758c2679bae.png" alt="原书插图" loading="lazy"><figcaption>原书插图</figcaption></figure>
+<figure class="book-figure"><img src="assets/images/figure-26ffc0f10bc1.png" alt="原书插图" loading="lazy"><figcaption>原书插图</figcaption></figure>
+<p class="">复兴号CR400AF是我国研制的新一代高速动车组，由中车青岛四方研发，最高运行时速可达350公里。</p>
+<p class="">某机务段的调度系统需要维护一列正在编组的CR400AF动车组列车，开始时，列车中只有编号为 1的车厢。接下来，调度系统会收到m条操作：输入为1 x y：将新车厢y接到车厢x的正后方；输入为2 x y：将新车厢y接到车厢x的正前方；输入为3 x：将车厢 x从列车中摘除。所有操作完成后，请输出从车头到车尾的车厢编号。输入第一行一个整数m，表示操作数量。接下来m行，每行表示一条操作，格式如题目描述所示。</p>
+<figure class="book-figure"><img src="assets/images/figure-735d695d5032.png" alt="图4.7 车厢插入" loading="lazy"><figcaption>图4.7 车厢插入</figcaption></figure>
+<p class="">我们尝试使用顺序表来使用这个问题，来看操作1：将新车厢 y 接到车厢x的正前方，这个操作看似容易，实则在数据量变大时将变成一场灾难。如下图所示，我们在车厢C5之前插入一节新车厢C7，那么需移动的元素是________个。</p>
+<p class="caption">图4.7 车厢插入</p>
+<figure class="book-figure"><img src="assets/images/figure-13386f63ae5f.png" alt="图4.7 将车厢插入的具体过程" loading="lazy"><figcaption>图4.7 将车厢插入的具体过程</figcaption></figure>
+<figure class="book-figure"><img src="assets/images/figure-8fc2b7e7dcb8.png" alt="图4.7 将车厢插入的具体过程" loading="lazy"><figcaption>图4.7 将车厢插入的具体过程</figcaption></figure>
+<figure class="book-figure"><img src="assets/images/figure-98befe40a9d7.png" alt="图4.7 将车厢插入的具体过程" loading="lazy"><figcaption>图4.7 将车厢插入的具体过程</figcaption></figure>
+<p class="">答案是显而易见的，需要移动的车厢数量是1个，也就是说需要移动的是车厢C7，将其插入列车即可。如果你这么想，可就掉进陷阱了，我们刚才提到了一个“插入”操作，而这个操作其实是我们臆想出来的。每当我们想当然的找出一个“基础”操作时，都可以试图对其进行分解，来确认一下它是不是可以被直接完成。例如对于列表追加元素，直接把元素放到列表的最后面，整个列表结构不变，这是显而易见的。而刚才我们要做的是在中间插入元素，而列表的每一个位置都已经有元素了，所以必须先把车厢C5和C6各自向后挪一个位置，才能腾出一个空位来给C7车厢插入。</p>
+<p class="caption">图4.7 将车厢插入的具体过程</p>
+<p class="">那么，为什么会出现这个问题呢？这个问题正是由于顺序表中的元素是一个紧挨着另一个的强关联特性所引起的，我们需要一个每个元素只与前后两个元素的位置相关，而没有“一个紧挨着另一个”特性的结构。这样说起来很拗口并且很难理解，我们用图表示一下这个结构。</p>
+<figure class="book-figure"><img src="assets/images/figure-c59ca50e0e76.png" alt="图4.8 解关联后的结构" loading="lazy"><figcaption>图4.8 解关联后的结构</figcaption></figure>
+<p class="caption">图4.8 解关联后的结构</p>
+<p class="">就像九转大肠一样，这个结构保留了一些顺序表的原味，也就是每个元素与其前面和后面的元素连接在一起，但是也有了一些新东西，也就是这个连接不再是固定的，而是变成了可以活动的。这种结构被称为链表（LinkedList），相信你第一次看到这种东西，现在脸上的表情也会跟品鉴九转大肠的评委一样。不过这没关系，我们会从只有操作1的情境下开始，逐步的使用链表来解决这个问题。</p>
+<figure class="book-figure"><img src="assets/images/figure-69644b637882.png" alt="图4.9 用链表将车厢插入的具体过程" loading="lazy"><figcaption>图4.9 用链表将车厢插入的具体过程</figcaption></figure>
+<p class="">首先来看操作1，输入为1 x y：将新车厢y接到车厢x的正后方。我们来看一下链表是如何完成这个插入过程的，模拟使用链表把一节新车厢C7插入到原有车厢C4之后的过程。</p>
+<p class="caption">图4.9 用链表将车厢插入的具体过程</p>
+<p class="">看到上面我们在干什么了吗？没错，我们直接将C4车厢原本指向C5车厢的箭头指向了新车厢C7，之后再将C7指向原有的C5车厢，这要只需要两次操作就完成了插入。同时这个过程已经明确的告诉了我们，在这个结构中，维护某个元素的后继元素是非常重要的。既然车厢有n节，那么我们需要一个长度为n的顺序表next来维护所有元素的后继车厢。</p>
+<p class="">那么既然要创建一个顺序表，我们就要对它进行初始化。刚开始的状态是什么？只有一节车厢，且后继没有车厢，所以next数组只有一项，且值为0代表后续没有车厢。</p>
+<p class="">接下来我们来思考插入操作，就跟我们看到的一样，插入操作共有两个步骤。第一步：将新元素接到预期元素的后面去。例如当我们拿到操作中给定的x y时，就需要把y接到x的后面去，也就是令next[x] = y即可。</p>
+<p class="">但是这样真的可以吗？诚然，这符合我们的逻辑顺序，但是我们还需要进行第二步，在继续之前，请读图并思考，我们应该会把什么放到新元素的后面去？这对我们下一步的理解非常重要。</p>
+<p class="">（A）x  （B）y  （C）next[x]  （D）next[y]</p>
+<p class="">刚开始学到这里的朋友们很容易我们应该把x接到y后面，事实上，我们应该把原来元素x的后继元素next[x]拿到新元素y的后面去。如果进行刚刚的那一步操作，next[x]就会被覆盖，那么第二步操作就无法进行了。我们当然可以通过一个临时变量暂存一下next[x]，但是这里有一个更加简单的办法，就是把第一步跟第二步倒过来。我们先把原来元素的后继元素拿到新元素的后面去，也就是执行语句   【1】   ，之后再把y接到x的后面去即可，也就是执行语句   【2】   。</p>
+<div class="answer-strip" aria-label="填空参考答案"><span class="answer-chip">【1】next[y] = next[x]</span><span class="answer-chip">【2】next[x] = y</span></div>
+<p class="">考虑到大家可能还对这个过程有所疑惑，我们取一个局部视角，配合着next数组再次观察一下C4车厢附近到底发生了什么。</p>
+<p class="caption">图4.10 插入过程与数组的相应关系</p>
+<p class="">看到上面我们在干什么了吗？</p></div>
+  <button class="completion-button" type="button" data-complete="chapter-4"><span data-i18n="markComplete">标记本章已读</span></button>
+</article><nav class="page-pager" aria-label="章节翻页"><a class="pager-link prev" href="project-1.html"><span data-i18n="previous">上一篇</span></a><span></span></nav>
+    <footer class="site-footer"><span>Arabidopsis Zopiclone / 著</span><a href="LICENSE">AGPL-3.0</a></footer>
+  </main>
+</body>
+</html>

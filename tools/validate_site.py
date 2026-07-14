@@ -1,0 +1,103 @@
+from __future__ import annotations
+
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from PIL import Image
+
+
+class AssetParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.assets: list[str] = []
+        self.has_title = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if tag == "title":
+            self.has_title = True
+        for key in ("href", "src"):
+            value = values.get(key)
+            if value:
+                self.assets.append(value)
+
+
+def main() -> None:
+    root = Path(sys.argv[1]).resolve()
+    html_files = sorted(root.glob("*.html"))
+    if not html_files:
+        raise SystemExit("No HTML pages found")
+
+    errors: list[str] = []
+    math_count = 0
+    syntax_token_count = 0
+    answer_strip_count = 0
+    forbidden_formula_assets = {
+        "figure-54530ed22898.png",
+        "figure-bf9ce9a46eae.png",
+        "figure-eb6d4cd61bb6.png",
+        "figure-280c1a9c7f98.png",
+    }
+
+    for page in html_files:
+        source = page.read_text(encoding="utf-8")
+        parser = AssetParser()
+        parser.feed(source)
+        math_count += source.count("<math ")
+        syntax_token_count += source.count('class="tok-')
+        answer_strip_count += source.count('class="answer-strip"')
+        if not parser.has_title:
+            errors.append(f"{page.name}: missing title")
+        if "<html lang=" not in source:
+            errors.append(f"{page.name}: missing document language")
+        if re.search(r"\.(wmf|emf|wdp|jxr)(?:[\"?#])", source, re.I):
+            errors.append(f"{page.name}: browser-incompatible vector/image reference")
+        if any(asset in source for asset in forbidden_formula_assets):
+            errors.append(f"{page.name}: formula rendered as a fragile bitmap")
+        if 'class="math-block"' in source:
+            errors.append(f"{page.name}: formula detached from its source paragraph")
+        for asset in parser.assets:
+            parsed = urlsplit(asset)
+            if parsed.scheme or asset.startswith(("#", "mailto:")):
+                continue
+            target = (page.parent / unquote(parsed.path)).resolve()
+            if not target.exists():
+                errors.append(f"{page.name}: missing {asset}")
+
+    if math_count < 4:
+        errors.append(f"Expected at least 4 MathML formulas, found {math_count}")
+    if syntax_token_count == 0:
+        errors.append("No syntax-highlighted C# tokens found")
+    if answer_strip_count == 0:
+        errors.append("No structured fill-in answer strips found")
+
+    for chapter_name, required_values in {
+        "chapter-2.html": (1, 2, 3),
+        "chapter-3.html": (1, 2, 3, 4, 5),
+    }.items():
+        source = (root / chapter_name).read_text(encoding="utf-8")
+        values = {int(value) for value in re.findall(r'<li value="(\d+)"', source)}
+        missing = set(required_values) - values
+        if missing:
+            errors.append(f"{chapter_name}: exercise numbering is missing {sorted(missing)}")
+
+    for image_path in (root / "assets" / "images").glob("*"):
+        try:
+            with Image.open(image_path) as image:
+                image.verify()
+        except Exception as exc:
+            errors.append(f"{image_path.relative_to(root)}: invalid image ({exc})")
+
+    if errors:
+        print("Site validation failed:")
+        for error in errors:
+            print(f"- {error}")
+        raise SystemExit(1)
+    print(f"Validated {len(html_files)} HTML pages with {math_count} MathML formulas.")
+
+
+if __name__ == "__main__":
+    main()

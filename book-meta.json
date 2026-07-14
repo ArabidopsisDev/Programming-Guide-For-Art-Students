@@ -1,0 +1,72 @@
+{
+  "preface": {
+    "file": "preface.html",
+    "characters": 59,
+    "code_blocks": 0,
+    "tables": 0,
+    "images": 0,
+    "read_minutes": 2,
+    "exercise_time_zh": "无习题",
+    "status": "published"
+  },
+  "part-1": {
+    "file": "part-1.html",
+    "characters": 568,
+    "code_blocks": 0,
+    "tables": 0,
+    "images": 0,
+    "read_minutes": 2,
+    "exercise_time_zh": "无习题",
+    "status": "published"
+  },
+  "chapter-1": {
+    "file": "chapter-1.html",
+    "characters": 5676,
+    "code_blocks": 4,
+    "tables": 0,
+    "images": 7,
+    "read_minutes": 22,
+    "exercise_time_zh": "约 10 分钟",
+    "status": "published"
+  },
+  "chapter-2": {
+    "file": "chapter-2.html",
+    "characters": 9353,
+    "code_blocks": 8,
+    "tables": 4,
+    "images": 2,
+    "read_minutes": 37,
+    "exercise_time_zh": "约 45–60 分钟",
+    "status": "published"
+  },
+  "chapter-3": {
+    "file": "chapter-3.html",
+    "characters": 7124,
+    "code_blocks": 21,
+    "tables": 8,
+    "images": 3,
+    "read_minutes": 52,
+    "exercise_time_zh": "约 90–120 分钟",
+    "status": "published"
+  },
+  "project-1": {
+    "file": "project-1.html",
+    "characters": 23,
+    "code_blocks": 0,
+    "tables": 0,
+    "images": 0,
+    "read_minutes": 2,
+    "exercise_time_zh": "待内容合并",
+    "status": "draft"
+  },
+  "chapter-4": {
+    "file": "chapter-4.html",
+    "characters": 6693,
+    "code_blocks": 13,
+    "tables": 5,
+    "images": 18,
+    "read_minutes": 42,
+    "exercise_time_zh": "源稿尚未含章末习题",
+    "status": "draft"
+  }
+}
