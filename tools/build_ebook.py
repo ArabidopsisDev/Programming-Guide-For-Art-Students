@@ -666,7 +666,16 @@ def page_shell(*, title: str, current: str, main: str, description: str, prev_li
   </aside>
   <div class="sidebar-scrim" hidden></div>
   <main id="main" class="page-main">{main}{pager}
-    <footer class="site-footer"><span>Arabidopsis / <span class="lang-zh">著</span><span class="lang-en">Author</span></span><a href="LICENSE">AGPL-3.0</a></footer>
+    <footer class="site-footer">
+      <span>Arabidopsis / <span class="lang-zh">著</span><span class="lang-en">Author</span></span>
+      <span class="footer-links">
+        <a class="github-link" href="https://github.com/ArabidopsisDev/Programming-Guide-For-Art-Students" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.29-5.27-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.05 0 0 .97-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.71 5.38-5.29 5.67.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+          <span class="lang-zh">GitHub 仓库</span><span class="lang-en">GitHub repository</span>
+        </a>
+        <a href="LICENSE">AGPL-3.0</a>
+      </span>
+    </footer>
   </main>
 </body>
 </html>'''
@@ -879,7 +888,11 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
 .page-pager { max-width: 870px; margin: 40px auto; padding: 30px 48px 70px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; }
 .pager-link { text-decoration: none; font-family: var(--sans); }
 .pager-link.next { text-align: right; }
-.site-footer { max-width: 870px; margin: auto; padding: 26px 48px 42px; border-top: 1px solid var(--line); color: var(--muted); display: flex; justify-content: space-between; font: 11px var(--sans); }
+.site-footer { max-width: 870px; margin: auto; padding: 26px 48px 42px; border-top: 1px solid var(--line); color: var(--muted); display: flex; justify-content: space-between; gap: 18px; font: 11px var(--sans); }
+.footer-links { display: flex; align-items: center; gap: 18px; }
+.site-footer a { text-underline-offset: 3px; }
+.github-link { display: inline-flex; align-items: center; gap: 6px; }
+.github-link svg { width: 15px; height: 15px; flex: 0 0 auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 .lang-en { display: none; }
 [data-lang="en"] .lang-zh { display: none; }
@@ -999,7 +1012,7 @@ README = '''# 文科生如何学好编程
 - 章节按知识路径展开，兼顾概念讲解、代码清单、图示、例题与章末练习
 - 每章标注学习难度、预计阅读时间和预计习题完成时间
 - 多页面纸书风阅读界面，适配桌面端、移动端、夜间模式与打印
-- 中英双语导航、章节标题与章节摘要，正文保留中文写作原貌
+- 中英双语导航、章节标题、正文、表格与图注；代码和插图保持原稿内容
 - 插图、表格与公式保留在正文语义位置；公式使用 Times New Roman 风格的 MathML
 - C# 代码使用跨平台等宽字体与离线语法着色
 - 目录搜索、阅读进度、代码复制与本地已读标记
@@ -1056,6 +1069,7 @@ git push -u origin main
 ├─ .github/workflows/pages.yml
 ├─ .github/workflows/weekly-sync.yml
 ├─ tools/                       # 可重复生成、校验与同步状态
+├─ translations/en.json         # 英文正文翻译缓存（按源文哈希保存）
 ├─ requirements.txt
 ├─ LICENSE
 └─ 文科生如何学好编程.docx      # 原始稿件
@@ -1114,7 +1128,10 @@ def write_outputs() -> None:
         (OUT / section.filename).write_text(render_section_page(section, position), encoding="utf-8")
     (OUT / "README.md").write_text(README, encoding="utf-8")
     (OUT / ".github" / "workflows" / "pages.yml").write_text(WORKFLOW, encoding="utf-8")
-    (OUT / ".gitignore").write_text(".DS_Store\nThumbs.db\n.vscode/\n.idea/\n", encoding="utf-8")
+    (OUT / ".gitignore").write_text(
+        ".DS_Store\nThumbs.db\n.vscode/\n.idea/\n__pycache__/\n*.py[cod]\n~$*.docx\n",
+        encoding="utf-8",
+    )
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     stats = {
         section.slug: {

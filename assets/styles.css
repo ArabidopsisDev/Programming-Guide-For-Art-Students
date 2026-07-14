@@ -130,7 +130,11 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
 .page-pager { max-width: 870px; margin: 40px auto; padding: 30px 48px 70px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; }
 .pager-link { text-decoration: none; font-family: var(--sans); }
 .pager-link.next { text-align: right; }
-.site-footer { max-width: 870px; margin: auto; padding: 26px 48px 42px; border-top: 1px solid var(--line); color: var(--muted); display: flex; justify-content: space-between; font: 11px var(--sans); }
+.site-footer { max-width: 870px; margin: auto; padding: 26px 48px 42px; border-top: 1px solid var(--line); color: var(--muted); display: flex; justify-content: space-between; gap: 18px; font: 11px var(--sans); }
+.footer-links { display: flex; align-items: center; gap: 18px; }
+.site-footer a { text-underline-offset: 3px; }
+.github-link { display: inline-flex; align-items: center; gap: 6px; }
+.github-link svg { width: 15px; height: 15px; flex: 0 0 auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 .lang-en { display: none; }
 [data-lang="en"] .lang-zh { display: none; }
