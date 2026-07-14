@@ -3,7 +3,7 @@
   --line: #d8d0c4; --accent: #8e3028; --accent-soft: #efe0db; --code: #20201e;
   --sidebar: 270px; --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, serif;
   --sans: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-  --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace;
+  --mono: Consolas, "Cascadia Mono", "Cascadia Code", "SFMono-Regular", Menlo, Monaco, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", monospace;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -107,6 +107,7 @@ button, input { font: inherit; }
 .code-toolbar { display: flex; justify-content: space-between; padding: 8px 13px; color: #b7b4ae; border-bottom: 1px solid #373733; font: 11px var(--sans); }
 .copy-code { color: inherit; border: 0; background: none; cursor: pointer; }
 .code-block pre { margin: 0; padding: 18px 20px; overflow: auto; font: 13px/1.65 var(--mono); tab-size: 4; }
+.code-block pre, .code-block code, .code-block code span, code, kbd, samp, .answer-chip { font-family: var(--mono) !important; }
 .tok-keyword { color: #d99a72; font-weight: 650; }
 .tok-type { color: #7fb5c8; }
 .tok-string { color: #b8c987; }
