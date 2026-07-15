@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -36,6 +37,9 @@ def main() -> None:
     math_count = 0
     syntax_token_count = 0
     answer_strip_count = 0
+    code_listing_count = 0
+    captioned_listing_count = 0
+    uncaptioned_listing_count = 0
     forbidden_formula_assets = {
         "figure-54530ed22898.png",
         "figure-bf9ce9a46eae.png",
@@ -50,6 +54,19 @@ def main() -> None:
         math_count += source.count("<math ")
         syntax_token_count += source.count('class="tok-')
         answer_strip_count += source.count('class="answer-strip"')
+        listings = re.findall(r'<figure class="code-listing"[^>]*>.*?</figure>', source, flags=re.DOTALL)
+        code_listing_count += len(listings)
+        captioned_listing_count += sum('data-captioned="true"' in listing for listing in listings)
+        uncaptioned_listing_count += sum('data-captioned="false"' in listing for listing in listings)
+        if source.count('class="code-block"') != len(listings):
+            errors.append(f"{page.name}: a code block is not bound to a code-listing figure")
+        if re.search(r'<p class="caption"><span class="lang-zh">清单\s*\d', source):
+            errors.append(f"{page.name}: a listing caption is orphaned as a body paragraph")
+        for listing in listings:
+            captioned = 'data-captioned="true"' in listing
+            has_caption = bool(re.search(r'<figcaption><span class="lang-zh">清单\s*\d', listing))
+            if captioned != has_caption:
+                errors.append(f"{page.name}: code listing caption binding is inconsistent")
         if page.name != "index.html" and 'class="chapter-body"' in source and 'class="lang-en"' not in source:
             errors.append(f"{page.name}: missing English content layer")
         if re.search(r'data-image-count="(?!1")\d+"', source):
@@ -80,6 +97,32 @@ def main() -> None:
         errors.append("No syntax-highlighted C# tokens found")
     if answer_strip_count == 0:
         errors.append("No structured fill-in answer strips found")
+
+    listing_audit_path = root / "tools" / "listing-audit.json"
+    if listing_audit_path.exists():
+        listing_audit = json.loads(listing_audit_path.read_text(encoding="utf-8"))
+        book_meta = json.loads((root / "book-meta.json").read_text(encoding="utf-8"))
+        entries = listing_audit.get("listings", [])
+        expected_captioned = sum(bool(entry.get("captioned")) for entry in entries)
+        expected_uncaptioned = len(entries) - expected_captioned
+        if code_listing_count != len(entries):
+            errors.append(f"Expected {len(entries)} bound code listings, found {code_listing_count}")
+        if captioned_listing_count != expected_captioned or uncaptioned_listing_count != expected_uncaptioned:
+            errors.append(
+                "Listing caption totals do not match the source audit "
+                f"({captioned_listing_count}/{uncaptioned_listing_count} vs "
+                f"{expected_captioned}/{expected_uncaptioned})"
+            )
+        for entry in entries:
+            caption = entry.get("caption", "")
+            if not caption:
+                continue
+            page_name = next(
+                (item.get("file") for key, item in book_meta.items() if key == entry.get("section")),
+                None,
+            )
+            if page_name and html.escape(caption) not in (root / page_name).read_text(encoding="utf-8"):
+                errors.append(f"{page_name}: missing audited listing caption {caption}")
 
     for chapter_name, required_values in {
         "chapter-2.html": (1, 2, 3),

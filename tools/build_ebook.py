@@ -434,9 +434,20 @@ def parse_document() -> None:
             formulas = [path.split(":", 1)[1] for path in paths if path.startswith("formula:")]
             image_group = [path for path in paths if not path.startswith("formula:")]
             is_caption = bool(re.match(r"^图\s*\d", text))
+            is_code_caption = bool(re.match(r"^清单\s*\d", text))
             next_index, next_text = next_nonempty.get(paragraph_index, (-1, ""))
             next_is_caption = bool(re.match(r"^图\s*\d", next_text))
             caption = text if is_caption else (next_text if next_is_caption else "")
+
+            # In Word, each formal code listing is a table followed by a
+            # "清单 X.X" caption paragraph. Keep them as one semantic block so
+            # responsive layout and print pagination cannot separate or move
+            # the caption away from its code.
+            if is_code_caption and not formulas and not image_group:
+                previous = active_section.blocks[-1] if active_section.blocks else None
+                if previous and previous.get("kind") == "code" and not previous.get("caption"):
+                    previous["caption"] = text
+                    continue
 
             if not text and not formulas and not image_group:
                 continue
@@ -594,10 +605,20 @@ def render_blocks(section: Section) -> str:
                 f'<div class="figure-stack">{"".join(images)}</div>{figcaption}</figure>'
             )
         elif block["kind"] == "code":
+            raw_caption = block.get("caption", "")
+            translated_caption = english_text(raw_caption) if raw_caption else ""
+            code_source = "\n".join(line.rstrip() for line in block["code"].splitlines())
+            figcaption = (
+                f'<figcaption><span class="lang-zh">{html.escape(raw_caption)}</span>'
+                f'<span class="lang-en">{html.escape(translated_caption)}</span></figcaption>'
+                if raw_caption else ""
+            )
             parts.append(
+                f'<figure class="code-listing" data-captioned="{"true" if raw_caption else "false"}">'
                 '<div class="code-block"><div class="code-toolbar"><span>C#</span>'
                 '<button class="copy-code" type="button" data-i18n="copy">复制</button></div>'
-                f'<pre><code>{highlight_csharp(block["code"])}</code></pre></div>'
+                f'<pre><code>{highlight_csharp(code_source)}</code></pre></div>'
+                f'{figcaption}</figure>'
             )
         elif block["kind"] == "table":
             parts.append(render_table(block["rows"]))
@@ -862,6 +883,9 @@ button, input { font: inherit; }
 .math-display { display: block; margin: 1.2em 0; overflow-x: auto; text-align: center; }
 .math-display math { margin: auto; font-family: "Times New Roman", Times, serif; font-size: 1.42em; }
 .math-fallback { display: none; font-family: "Times New Roman", Times, serif; font-style: italic; }
+.code-listing { margin: 28px 0; break-inside: avoid; page-break-inside: avoid; }
+.code-listing .code-block { margin: 0; }
+.code-listing figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
 .code-block { margin: 28px 0; background: var(--code); color: #e9e7e2; border-radius: 2px; overflow: hidden; }
 .code-toolbar { display: flex; justify-content: space-between; padding: 8px 13px; color: #b7b4ae; border-bottom: 1px solid #373733; font: 11px var(--sans); }
 .copy-code { color: inherit; border: 0; background: none; cursor: pointer; }
@@ -1147,6 +1171,27 @@ def write_outputs() -> None:
         for section in SECTIONS
     }
     (OUT / "book-meta.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "tools").mkdir(parents=True, exist_ok=True)
+    listing_entries = []
+    for section in SECTIONS:
+        section_position = 0
+        for block in section.blocks:
+            if block.get("kind") != "code":
+                continue
+            section_position += 1
+            code_lines = [line.strip() for line in block.get("code", "").splitlines() if line.strip()]
+            listing_entries.append({
+                "section": section.slug,
+                "position": section_position,
+                "caption": block.get("caption", ""),
+                "captioned": bool(block.get("caption")),
+                "first_line": code_lines[0] if code_lines else "",
+            })
+    (OUT / "tools" / "listing-audit.json").write_text(json.dumps({
+        "source": SOURCE.name,
+        "policy": "Code tables and their following 清单 captions are emitted as one indivisible figure.",
+        "listings": listing_entries,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     source_hash = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
     script_hash = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     state_path = OUT / "tools" / "source-state.json"

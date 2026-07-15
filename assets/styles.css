@@ -104,6 +104,9 @@ button, input { font: inherit; }
 .math-display { display: block; margin: 1.2em 0; overflow-x: auto; text-align: center; }
 .math-display math { margin: auto; font-family: "Times New Roman", Times, serif; font-size: 1.42em; }
 .math-fallback { display: none; font-family: "Times New Roman", Times, serif; font-style: italic; }
+.code-listing { margin: 28px 0; break-inside: avoid; page-break-inside: avoid; }
+.code-listing .code-block { margin: 0; }
+.code-listing figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
 .code-block { margin: 28px 0; background: var(--code); color: #e9e7e2; border-radius: 2px; overflow: hidden; }
 .code-toolbar { display: flex; justify-content: space-between; padding: 8px 13px; color: #b7b4ae; border-bottom: 1px solid #373733; font: 11px var(--sans); }
 .copy-code { color: inherit; border: 0; background: none; cursor: pointer; }

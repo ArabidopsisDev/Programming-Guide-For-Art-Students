@@ -11,7 +11,7 @@ python tools/build_ebook.py "文科生如何学好编程.docx" .
 python tools/validate_site.py .
 ```
 
-生成器会更新章节 HTML、媒体资源、`book-meta.json` 和 `tools/source-state.json`。`source-state.json` 保存源文件与生成器的 SHA-256、最近一次成功更新时间、已登记公式和生成页面列表，可用于判断工作进度。
+生成器会更新章节 HTML、媒体资源、`book-meta.json`、`tools/source-state.json` 和 `tools/listing-audit.json`。`source-state.json` 保存源文件与生成器的 SHA-256、最近一次成功更新时间、已登记公式和生成页面列表，可用于判断工作进度；`listing-audit.json` 逐项记录代码块与“清单”题注的绑定关系，验证脚本会据此阻止题注再次脱离代码块。
 
 英文正文保存在 `translations/en.json`，以原文摘要为键。Word 新增或改写段落后，先运行：
 
