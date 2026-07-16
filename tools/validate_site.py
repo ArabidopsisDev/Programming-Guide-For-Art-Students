@@ -16,15 +16,27 @@ class AssetParser(HTMLParser):
         super().__init__()
         self.assets: list[str] = []
         self.has_title = False
+        self.section_stack: list[bool] = []
+        self.exercise_inside_study_zone = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
         if tag == "title":
             self.has_title = True
+        if tag == "section":
+            classes = set((values.get("class") or "").split())
+            is_study_zone = "study-zone" in classes
+            if "exercise-set" in classes and any(self.section_stack):
+                self.exercise_inside_study_zone = True
+            self.section_stack.append(is_study_zone)
         for key in ("href", "src"):
             value = values.get(key)
             if value:
                 self.assets.append(value)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "section" and self.section_stack:
+            self.section_stack.pop()
 
 
 def main() -> None:
@@ -69,6 +81,8 @@ def main() -> None:
                 errors.append(f"{page.name}: code listing caption binding is inconsistent")
         if page.name != "index.html" and 'class="chapter-body"' in source and 'class="lang-en"' not in source:
             errors.append(f"{page.name}: missing English content layer")
+        if parser.exercise_inside_study_zone:
+            errors.append(f"{page.name}: exercises must remain outside all study zones")
         if re.search(r'data-image-count="(?!1")\d+"', source):
             errors.append(f"{page.name}: a visual composition is split into multiple HTML images")
         if re.search(r'<p class="caption"><span class="lang-zh">图\s*\d', source):
@@ -97,6 +111,22 @@ def main() -> None:
         errors.append("No syntax-highlighted C# tokens found")
     if answer_strip_count == 0:
         errors.append("No structured fill-in answer strips found")
+
+    expected_zones = {
+        "chapter-1.html": ["foundation", "core"],
+        "chapter-2.html": ["foundation", "core", "extension"],
+        "chapter-3.html": ["foundation", "core", "extension"],
+        "chapter-4.html": ["foundation", "core", "extension"],
+    }
+    for chapter_name, expected in expected_zones.items():
+        source = (root / chapter_name).read_text(encoding="utf-8")
+        actual = re.findall(r'data-study-zone="([a-z]+)"', source)
+        if actual != expected:
+            errors.append(f"{chapter_name}: expected study zones {expected}, found {actual}")
+    index_source = (root / "index.html").read_text(encoding="utf-8")
+    for zone in ("foundation", "core", "extension"):
+        if f"method-zone-{zone}" not in index_source:
+            errors.append(f"index.html: missing {zone} study-zone explanation")
 
     listing_audit_path = root / "tools" / "listing-audit.json"
     if listing_audit_path.exists():

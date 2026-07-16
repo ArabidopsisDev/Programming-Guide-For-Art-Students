@@ -13,6 +13,8 @@ python tools/validate_site.py .
 
 生成器会更新章节 HTML、媒体资源、`book-meta.json`、`tools/source-state.json` 和 `tools/listing-audit.json`。`source-state.json` 保存源文件与生成器的 SHA-256、最近一次成功更新时间、已登记公式和生成页面列表，可用于判断工作进度；`listing-audit.json` 逐项记录代码块与“清单”题注的绑定关系，验证脚本会据此阻止题注再次脱离代码块。
 
+章节的基础、核心和扩展分区在 `build_ebook.py` 的 `StudyZone` 配置中维护，并以正文段落开头作为稳定锚点。Word 更新导致锚点消失时，构建会主动失败，避免分区标签静默跑到错误位置；章末练习始终位于学习区之外。
+
 英文正文保存在 `translations/en.json`，以原文摘要为键。Word 新增或改写段落后，先运行：
 
 ```powershell

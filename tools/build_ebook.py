@@ -92,6 +92,16 @@ SUPPRESSED_PARAGRAPH_INDICES = {327}
 
 
 @dataclass
+class StudyZone:
+    kind: str
+    color_zh: str
+    color_en: str
+    title_zh: str
+    title_en: str
+    start_prefix: str = ""
+
+
+@dataclass
 class Section:
     slug: str
     filename: str
@@ -115,6 +125,7 @@ class Section:
     data_tables: int = 0
     image_count: int = 0
     read_minutes: int = 0
+    zones: list[StudyZone] = field(default_factory=list)
 
 
 SECTIONS = [
@@ -136,6 +147,10 @@ SECTIONS = [
         "为“编程”祛魅：安装开发环境，认识 C# 项目结构、代码块、命名空间、类、函数与 .NET。",
         "Demystify programming by setting up the tools and meeting the basic structure of a C# program: blocks, namespaces, classes, functions, and .NET.",
         30, 72, "初识", "Getting started", "约 10 分钟", "About 10 min", skip_indices={30, 32, 33},
+        zones=[
+            StudyZone("foundation", "绿色", "Green", "基础学习区", "Foundation Zone"),
+            StudyZone("core", "蓝色", "Blue", "核心学习区", "Core Zone", "这些看似复杂的代码实际上分为三个层级"),
+        ],
     ),
     Section(
         "chapter-2", "chapter-2.html", "第二章", "Chapter 2", "用变量和运算描绘世间万物",
@@ -143,6 +158,11 @@ SECTIONS = [
         "从数据类型与变量出发，进入输入、转换、运算符、布尔逻辑和小型控制台程序。",
         "Move from data types and variables to input, conversion, operators, Boolean logic, and small console programs.",
         74, 166, "入门", "Beginner", "约 45–60 分钟", "About 45–60 min", skip_indices={74, 76, 77},
+        zones=[
+            StudyZone("foundation", "绿色", "Green", "基础学习区", "Foundation Zone"),
+            StudyZone("core", "蓝色", "Blue", "核心学习区", "Core Zone", "变量除了可以直接用固定值创建外"),
+            StudyZone("extension", "红色", "Red", "扩展学习区", "Extension Zone", "在数据类型表中，最难理解的可能是布尔类型"),
+        ],
     ),
     Section(
         "chapter-3", "chapter-3.html", "第三章", "Chapter 3", "流程控制是程序设计的心脏",
@@ -150,6 +170,11 @@ SECTIONS = [
         "通过 if、switch、while 与 for 控制程序路径，并用一组渐进练习完成从语句到小系统的跨越。",
         "Control a program's path with if, switch, while, and for, then bridge from individual statements to a small system through progressive exercises.",
         168, 258, "入门", "Beginner", "约 90–120 分钟", "About 90–120 min", skip_indices={168, 170, 171},
+        zones=[
+            StudyZone("foundation", "绿色", "Green", "基础学习区", "Foundation Zone"),
+            StudyZone("core", "蓝色", "Blue", "核心学习区", "Core Zone", "作为一个售票系统而言"),
+            StudyZone("extension", "红色", "Red", "扩展学习区", "Extension Zone", "那么while表达式由于有了上位替代"),
+        ],
     ),
     Section(
         "project-1", "project-1.html", "项目实战一", "Project I", "项目实战一", "Practical Project I",
@@ -163,6 +188,11 @@ SECTIONS = [
         "从数组、列表、字符串处理走向链表与搜索思维。源稿在链表插入过程处暂止。",
         "Move from arrays, lists, and string processing toward linked lists and search-oriented thinking. The source currently stops during linked-list insertion.",
         270, 9999, "基础", "Foundational", "源稿尚未含章末习题", "No end-of-chapter exercises yet", status="draft", skip_indices={270, 272, 273},
+        zones=[
+            StudyZone("foundation", "绿色", "Green", "基础学习区", "Foundation Zone"),
+            StudyZone("core", "蓝色", "Blue", "核心学习区", "Core Zone", "数组最大的缺点就是长度是固定的"),
+            StudyZone("extension", "红色", "Red", "扩展学习区", "Extension Zone", "上面我们所认识的结构都有一个特点"),
+        ],
     ),
 ]
 
@@ -527,13 +557,73 @@ def render_table(rows: list[list[str]]) -> str:
     return "".join(parts)
 
 
+def zone_start_map(section: Section) -> dict[int, StudyZone]:
+    starts: dict[int, StudyZone] = {}
+    search_from = 0
+    for position, zone in enumerate(section.zones):
+        if position == 0 and not zone.start_prefix:
+            block_index = 0
+        else:
+            block_index = next(
+                (
+                    index
+                    for index, block in enumerate(section.blocks[search_from:], search_from)
+                    if block.get("kind") == "paragraph"
+                    and block.get("text", "").startswith(zone.start_prefix)
+                ),
+                -1,
+            )
+            if block_index < 0:
+                raise RuntimeError(
+                    f"Study-zone anchor not found in {section.slug}: {zone.start_prefix}"
+                )
+        starts[block_index] = zone
+        search_from = block_index + 1
+    return starts
+
+
+def render_zone_start(section: Section, zone: StudyZone) -> str:
+    label_id = f"{section.slug}-{zone.kind}-zone"
+    return f'''<section class="study-zone study-zone-{zone.kind}" data-study-zone="{zone.kind}" aria-labelledby="{label_id}">
+<h2 class="study-zone-label" id="{label_id}">
+  <span class="lang-zh"><span class="zone-color-name">{zone.color_zh}</span><span class="zone-divider" aria-hidden="true">｜</span><strong>{zone.title_zh}</strong></span>
+  <span class="lang-en"><span class="zone-color-name">{zone.color_en}</span><span class="zone-divider" aria-hidden="true">｜</span><strong>{zone.title_en}</strong></span>
+</h2>'''
+
+
 def render_blocks(section: Section) -> str:
     parts: list[str] = []
     list_open = False
     exercises_open = False
     quote_open = False
+    zone_open = False
+    zone_starts = zone_start_map(section)
     numbering: dict[str, int] = {}
-    for block in section.blocks:
+    for block_index, block in enumerate(section.blocks):
+        is_exercise_heading = block.get("kind") == "paragraph" and block.get("text") == "练习题"
+        if is_exercise_heading and zone_open:
+            if list_open:
+                parts.append("</ol>")
+                list_open = False
+            if quote_open:
+                parts.append("</blockquote>")
+                quote_open = False
+            parts.append("</section>")
+            zone_open = False
+        if block_index in zone_starts:
+            if list_open:
+                parts.append("</ol>")
+                list_open = False
+            if exercises_open:
+                parts.append("</section>")
+                exercises_open = False
+            if quote_open:
+                parts.append("</blockquote>")
+                quote_open = False
+            if zone_open:
+                parts.append("</section>")
+            parts.append(render_zone_start(section, zone_starts[block_index]))
+            zone_open = True
         if block["kind"] != "paragraph" and list_open:
             parts.append("</ol>")
             list_open = False
@@ -628,6 +718,8 @@ def render_blocks(section: Section) -> str:
         parts.append("</section>")
     if quote_open:
         parts.append("</blockquote>")
+    if zone_open:
+        parts.append("</section>")
     return "\n".join(parts)
 
 
@@ -765,6 +857,18 @@ def render_index() -> str:
   <div class="contents-head"><div><p>CONTENTS</p><h2 data-i18n="contents">章节目录</h2></div>
     <div class="book-stats"><span>4 <small data-i18n="chapters">章</small></span><span>{total_minutes} <small data-i18n="minutes">分钟正文</small></span><span>{total_figures} <small data-i18n="illustrations">幅插图</small></span></div>
   </div>
+  <section class="study-method" aria-labelledby="study-method-title">
+    <div class="study-method-copy">
+      <p>LEARNING MAP</p>
+      <h3 id="study-method-title"><span class="lang-zh">三区学习法</span><span class="lang-en">Three-Zone Learning</span></h3>
+      <div><span class="lang-zh">章节正文按认知深度划分；有的章节包含两个区，有的包含三个区。练习题始终独立成块，不计入任何学习区。</span><span class="lang-en">Chapter content is divided by depth. A chapter may contain two or three zones, while exercises always remain a separate section.</span></div>
+    </div>
+    <div class="study-method-zones">
+      <div class="method-zone method-zone-foundation"><div><span class="lang-zh">绿色｜基础学习区</span><span class="lang-en">Green｜Foundation Zone</span></div><p><span class="lang-zh">最基础的概念和内容</span><span class="lang-en">Essential concepts and first steps</span></p></div>
+      <div class="method-zone method-zone-core"><div><span class="lang-zh">蓝色｜核心学习区</span><span class="lang-en">Blue｜Core Zone</span></div><p><span class="lang-zh">本章必须掌握的核心内容</span><span class="lang-en">The chapter's essential working knowledge</span></p></div>
+      <div class="method-zone method-zone-extension"><div><span class="lang-zh">红色｜扩展学习区</span><span class="lang-en">Red｜Extension Zone</span></div><p><span class="lang-zh">高难度内容和思维训练</span><span class="lang-en">Advanced ideas and deeper reasoning</span></p></div>
+    </div>
+  </section>
   <label class="chapter-search"><span class="sr-only">搜索章节</span><input type="search" id="chapter-search" placeholder="搜索章节 / Search chapters"></label>
   <div class="chapter-grid">{''.join(cards)}</div>
   <p class="source-note"><span class="lang-zh">时间为零基础读者的参考值，按中文正文约 430 字/分钟，并计入代码清单、表格与插图的停留时间。项目实战一与第四章在源稿中尚未完成。</span><span class="lang-en">Times are estimates for a first-time reader and include pauses for code, tables, and figures. Project I and Chapter 4 are incomplete in the source manuscript.</span></p>
@@ -780,6 +884,7 @@ def render_index() -> str:
 CSS = r''':root {
   --paper: #f3efe6; --sheet: #fffdf8; --ink: #25231f; --muted: #6f6a61;
   --line: #d8d0c4; --accent: #8e3028; --accent-soft: #efe0db; --code: #20201e;
+  --zone-foundation: #2f7d57; --zone-core: #286f9f; --zone-extension: #a33a34;
   --sidebar: 270px; --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, serif;
   --sans: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   --mono: Consolas, "Cascadia Mono", "Cascadia Code", "SFMono-Regular", Menlo, Monaco, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", monospace;
@@ -831,6 +936,17 @@ button, input { font: inherit; }
 .book-stats { display: flex; gap: 28px; font: 24px var(--sans); }
 .book-stats span { display: flex; gap: 6px; align-items: baseline; }
 .book-stats small { color: var(--muted); font-size: 11px; }
+.study-method { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0, 1.7fr); gap: 48px; margin: 34px 0 42px; padding: 28px 0 30px; border-bottom: 1px solid var(--line); }
+.study-method-copy > p { margin: 0 0 8px; color: var(--accent); font: 10px var(--sans); letter-spacing: .16em; }
+.study-method-copy h3 { margin: 0 0 12px; font-size: 25px; font-weight: 600; }
+.study-method-copy > div { color: var(--muted); font-size: 13px; line-height: 1.75; }
+.study-method-zones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.method-zone { --zone-color: var(--muted); min-width: 0; padding: 13px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--zone-color); background: rgba(255,255,255,.2); }
+.method-zone-foundation { --zone-color: var(--zone-foundation); }
+.method-zone-core { --zone-color: var(--zone-core); }
+.method-zone-extension { --zone-color: var(--zone-extension); }
+.method-zone > div { color: var(--zone-color); font: 650 12px/1.4 var(--sans); }
+.method-zone p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .chapter-search { display: block; margin: 30px 0 22px; }
 .chapter-search input { width: 100%; background: transparent; color: var(--ink); border: 0; border-bottom: 1px solid var(--line); padding: 10px 2px; outline: none; font-family: var(--sans); }
 .chapter-search input:focus { border-color: var(--accent); }
@@ -861,8 +977,17 @@ button, input { font: inherit; }
 .original-note { display: none; margin: 18px 0 0; color: var(--muted); font: 12px/1.6 var(--sans); }
 [data-lang="en"] .original-note { display: block; }
 .chapter-body { padding-top: 50px; font-size: 17px; line-height: 2; }
-.chapter-body > p { margin: 0 0 1.15em; text-align: justify; text-justify: inter-ideograph; }
-[data-lang="en"] .chapter-body > p { text-align: left; overflow-wrap: anywhere; }
+.chapter-body > p, .study-zone > p { margin: 0 0 1.15em; text-align: justify; text-justify: inter-ideograph; }
+[data-lang="en"] .chapter-body > p, [data-lang="en"] .study-zone > p { text-align: left; overflow-wrap: anywhere; }
+.study-zone { margin: 0; padding: 0; }
+.study-zone-label { --zone-color: var(--muted); display: flex; width: fit-content; align-items: center; margin: 66px 0 30px; padding: 9px 13px 9px 11px; border: 1px solid var(--line); border-left: 4px solid var(--zone-color); border-radius: 2px; background: var(--sheet); box-shadow: 0 5px 16px rgba(54,47,38,.06); font: 12px/1.25 var(--sans); letter-spacing: .025em; break-after: avoid; page-break-after: avoid; }
+.study-zone:first-child .study-zone-label { margin-top: 0; }
+.study-zone-foundation .study-zone-label { --zone-color: var(--zone-foundation); }
+.study-zone-core .study-zone-label { --zone-color: var(--zone-core); }
+.study-zone-extension .study-zone-label { --zone-color: var(--zone-extension); }
+.zone-color-name { color: var(--zone-color); font-weight: 700; }
+.zone-divider { margin: 0 .55em; color: var(--line); }
+.study-zone-label strong { font-weight: 650; }
 .chapter-body a { color: var(--accent); text-underline-offset: 3px; }
 .chapter-body .caption { color: var(--muted); font-size: 13px; text-align: center; margin: -.4rem 0 1.7rem; }
 .chapter-body .answer { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 17px 20px; text-align: left; font-size: 15px; }
@@ -921,7 +1046,7 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
 .lang-en { display: none; }
 [data-lang="en"] .lang-zh { display: none; }
 [data-lang="en"] .lang-en { display: inline; }
-[data-theme="ink"] { --paper: #1d1d1b; --sheet: #242421; --ink: #e7e2d7; --muted: #aaa49a; --line: #48453f; --accent: #d48175; --accent-soft: #3a2b28; --code: #121211; }
+[data-theme="ink"] { --paper: #1d1d1b; --sheet: #242421; --ink: #e7e2d7; --muted: #aaa49a; --line: #48453f; --accent: #d48175; --accent-soft: #3a2b28; --code: #121211; --zone-foundation: #70b890; --zone-core: #70acd2; --zone-extension: #dc7b73; }
 [data-theme="ink"] .sidebar { background: #191917; }
 [data-theme="ink"] th { background: #302f2b; }
 [data-theme="ink"] .book-figure img { background: #f8f7f3; }
@@ -938,6 +1063,7 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
   .page-main { margin: 54px 0 0; }
   .cover { min-height: calc(100vh - 54px); }
   .chapter-grid { grid-template-columns: 1fr; }
+  .study-method { grid-template-columns: 1fr; gap: 24px; }
   .chapter-meta { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
@@ -952,12 +1078,14 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
   .contents-section { padding: 62px 18px; }
   .contents-head { align-items: flex-start; flex-direction: column; }
   .book-stats { font-size: 18px; gap: 14px; }
+  .study-method-zones { grid-template-columns: 1fr; }
   .chapter-card { padding: 24px 20px; min-height: auto; }
   .chapter { padding: 60px 20px 20px; }
   .chapter-header h1 { font-size: 38px; }
   [data-lang="en"] .chapter-header h1 { font-size: 34px; letter-spacing: 0; overflow-wrap: anywhere; }
   .chapter-meta { grid-template-columns: 1fr 1fr; }
   .chapter-body { font-size: 16px; line-height: 1.92; }
+  .study-zone-label { margin: 52px 0 24px; padding: 8px 11px 8px 9px; }
   .exercise-set { margin-left: -10px; margin-right: -10px; padding: 28px 16px; }
   .answer-chip { min-width: calc(50% - 6px); flex: 1 1 auto; }
   .page-pager, .site-footer { padding-left: 20px; padding-right: 20px; }
@@ -968,6 +1096,7 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
   .chapter { max-width: none; padding: 0; }
   body { background: white; color: black; }
   .chapter-body { font-size: 11pt; }
+  .study-zone-label { box-shadow: none; }
   .code-block { break-inside: avoid; }
   .book-figure, .table-wrap { break-inside: avoid; }
   .math-inline math, .math-display math { display: none; }
@@ -1034,6 +1163,7 @@ README = '''# 文科生如何学好编程
 
 - 以 C# 与 .NET 为学习载体，从零开始建立程序设计的基本概念
 - 章节按知识路径展开，兼顾概念讲解、代码清单、图示、例题与章末练习
+- 使用“三区学习法”区分基础、核心与扩展内容；各区仅以简洁标签提示，练习题保持独立
 - 每章标注学习难度、预计阅读时间和预计习题完成时间
 - 多页面纸书风阅读界面，适配桌面端、移动端、夜间模式与打印
 - 中英双语导航、章节标题、正文、表格与图注；代码和插图保持原稿内容
@@ -1153,7 +1283,7 @@ def write_outputs() -> None:
     (OUT / "README.md").write_text(README, encoding="utf-8")
     (OUT / ".github" / "workflows" / "pages.yml").write_text(WORKFLOW, encoding="utf-8")
     (OUT / ".gitignore").write_text(
-        ".DS_Store\nThumbs.db\n.vscode/\n.idea/\n__pycache__/\n*.py[cod]\n~$*.docx\n",
+        ".DS_Store\nThumbs.db\n.vscode/\n.idea/\n__pycache__/\n*.py[cod]\n~$*.docx\nwork/\n",
         encoding="utf-8",
     )
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
@@ -1167,6 +1297,7 @@ def write_outputs() -> None:
             "read_minutes": section.read_minutes,
             "exercise_time_zh": section.exercise_time_zh,
             "status": section.status,
+            "study_zones": [zone.kind for zone in section.zones],
         }
         for section in SECTIONS
     }
