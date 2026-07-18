@@ -13,7 +13,9 @@ python tools/validate_site.py .
 
 生成器会更新章节 HTML、媒体资源、`book-meta.json`、`tools/source-state.json` 和 `tools/listing-audit.json`。`source-state.json` 保存源文件与生成器的 SHA-256、最近一次成功更新时间、已登记公式和生成页面列表，可用于判断工作进度；`listing-audit.json` 逐项记录代码块与“清单”题注的绑定关系，验证脚本会据此阻止题注再次脱离代码块。
 
-章节的基础、核心和扩展分区在 `build_ebook.py` 的 `StudyZone` 配置中维护，并以正文段落开头作为稳定锚点。Word 更新导致锚点消失时，构建会主动失败，避免分区标签静默跑到错误位置；章末练习始终位于学习区之外。
+代码练习中的填空位以 Word 原稿的下划线格式为准：生成器只给这些位置添加网页下划线，普通的数组索引（如 `counts[i]`、`param[1]`）保持标准代码样式。不要通过搜索 `[数字]` 猜测填空位。
+
+章节的基础区和核心区在 `build_ebook.py` 的 `StudyZone` 配置中维护，并以正文段落开头作为稳定锚点。扩展区不按正文难度猜测：只有章节包含“接下来的内容非常困难”的注意图片时，才从该图片之后开始红色扩展区；没有该图片的章节保持绿、蓝两区。Word 更新导致锚点或提示图片失效时，构建会主动失败，避免分区标签静默跑到错误位置；章末练习始终位于学习区之外。
 
 英文正文保存在 `translations/en.json`，以原文摘要为键。Word 新增或改写段落后，先运行：
 
@@ -27,10 +29,12 @@ python tools/translate_with_deepseek.py "文科生如何学好编程.docx" "tran
 
 Word 中的箭头、文字框和结构图可能位于绘图层，无法通过解压 `.docx` 的媒体文件完整取得。当前这类插图以 Word 导出的 PDF 为视觉基准，整图保存在 `assets/images/figure-word-*.png`，生成器按原位置插入，并让题注只出现一次。
 
+纯算法框图和黑白结构线稿登记在 `build_ebook.py` 的 `LINE_ART_IMAGE_PATHS` 中，构建时会移除纸张白底，并在夜间模式自动反色。截图、照片、梗图、提示图和带有独立视觉背景的普通图片不要加入该列表。
+
 需要更新这些图时：
 
 1. 用 Microsoft Word 将最新文稿导出为 PDF；
-2. 用 Poppler 将第 5、7、8、24、38、43、45、46、50、51、53、54、55、56 页渲染为 240 DPI PNG，文件名格式为 `page-05-05.png`；
+2. 按 `extract_annotated_figures.py` 中 `CROPS_120_DPI` 与 `COMPOSITES_120_DPI` 登记的页码，用 Poppler 渲染为 240 DPI PNG，文件名格式为 `page-05-05.png`；
 3. 运行 `python tools/extract_annotated_figures.py <页面目录> assets/images`；
 4. 对照 PDF 检查裁切边界，再重建并验证网站。
 

@@ -30,6 +30,9 @@ TRANSLATION_FILE = OUT / "translations" / "en.json"
 TRANSLATION_DATA = json.loads(TRANSLATION_FILE.read_text(encoding="utf-8")) if TRANSLATION_FILE.exists() else {"translations": {}}
 EN_TRANSLATIONS = TRANSLATION_DATA.get("translations", {})
 MISSING_TRANSLATIONS: set[str] = set()
+CODE_BLANK_OPEN = "\ue000"
+CODE_BLANK_CLOSE = "\ue001"
+CODE_BLANK_RE = re.compile(r"(?:【\s*\d+\s*】|\[\s*\d+\s*\])")
 
 FORMULAS = {
     "54530ed22898": {
@@ -56,39 +59,83 @@ IMAGE_PATH_ALIASES = {
     "assets/images/figure-26ffc0f10bc1.png": "assets/images/figure-3758c2679bae.png",
 }
 
-FIGURE_PATH_OVERRIDES = {
-    # These figures contain Word drawing-layer annotations. The complete
-    # composition is cropped from the PDF reference instead of reconstructing
-    # it from the embedded bitmap fragments.
-    40: ["assets/images/figure-word-1-1.png"],
-    44: ["assets/images/figure-word-1-2.png"],
-    45: [],
-    237: ["assets/images/figure-word-treasure-grade.png"],
-    291: ["assets/images/figure-word-4-3.png"],
-    293: [],
-    341: ["assets/images/figure-word-4-7-simple.png"],
-    343: ["assets/images/figure-word-4-7-process.png"],
-    346: ["assets/images/figure-word-4-8.png"],
-    348: ["assets/images/figure-word-4-9.png"],
+# The red extension zone begins only after this warning card appears in the
+# manuscript. Chapters without one of these exact source assets remain
+# two-zone chapters (foundation + core).
+EXTENSION_NOTICE_IMAGE_PATHS = {
+    "assets/images/figure-ee867d04e364.png",
 }
+
+# Only monochrome algorithm diagrams and structural line art are made
+# transparent. Screenshots, memes, photos, warning cards, and other ordinary
+# illustrations intentionally keep their original backgrounds.
+LINE_ART_IMAGE_PATHS = {
+    "assets/images/figure-1ca741122399.png",
+    "assets/images/figure-b573db08b8ec.png",
+    "assets/images/figure-d7e97264790b.png",
+    "assets/images/figure-word-gravity.png",
+    "assets/images/figure-word-3-2.png",
+    "assets/images/figure-word-3-3.png",
+    "assets/images/figure-word-3-4.png",
+    "assets/images/figure-word-4-2.png",
+    "assets/images/figure-word-4-6-split.png",
+    "assets/images/figure-word-4-6-join.png",
+    "assets/images/figure-word-4-7-simple.png",
+    "assets/images/figure-word-4-7-process.png",
+    "assets/images/figure-word-4-8.png",
+    "assets/images/figure-word-4-9.png",
+    "assets/images/figure-word-4-10.png",
+    "assets/images/figure-word-4-12.png",
+    "assets/images/figure-word-4-13.png",
+    "assets/images/figure-word-4-14.png",
+    "assets/images/figure-word-4-15.png",
+}
+
+PROSE_CHARS_PER_MINUTE = 260
+THINKING_TIME_MULTIPLIER = 1.20
+CODE_BLOCK_MINUTES = 2.0
+TABLE_MINUTES = 1.25
+IMAGE_MINUTES = 0.75
+READ_TIME_STEP_MINUTES = 5
 
 CAPTION_FIGURE_PATHS = {
+    # These figures contain Word drawing-layer annotations. Map them by their
+    # captions rather than paragraph numbers so weekly manuscript insertions
+    # cannot silently move a crop onto the wrong paragraph.
+    "图1.1 安装Visual Studio与相关工作载荷": ["assets/images/figure-word-1-1.png"],
+    "图1.2 创建新项目流程": ["assets/images/figure-word-1-2.png"],
+    "图3.2 对于一棵树的木材量获得情况": ["assets/images/figure-word-3-2.png"],
+    "图3.3 进行全量循环进行搜索": ["assets/images/figure-word-3-3.png"],
+    "图3.4 进行收缩边界进行搜索": ["assets/images/figure-word-3-4.png"],
     "图4.2 顺序表结构": ["assets/images/figure-word-4-2.png"],
+    "图4.3  foreach循环与你.ppt": ["assets/images/figure-word-4-3.png"],
     "图4.6字符串的分割": ["assets/images/figure-word-4-6-split.png"],
     "图4.6字符串的拼接": ["assets/images/figure-word-4-6-join.png"],
-    "图4.10 插入过程与数组的相应关系": ["assets/images/figure-word-4-10.png"],
+    "图4.7 车厢插入": ["assets/images/figure-word-4-7-simple.png"],
+    "图4.8 将车厢插入的具体过程": ["assets/images/figure-word-4-7-process.png"],
+    "图4.9 解关联后的结构": ["assets/images/figure-word-4-8.png"],
+    "图4.10 用链表将车厢插入的具体过程": ["assets/images/figure-word-4-9.png"],
+    "图4.11 插入过程与数组的相应关系": ["assets/images/figure-word-4-10.png"],
+    "图4.12 顺序车厢的车厢号与next数组之间的关系": ["assets/images/figure-word-4-12.png"],
+    "图4.13 非顺序车厢的车厢号与next数组之间的关系": ["assets/images/figure-word-4-13.png"],
+    "图4.14 非顺序车厢的车厢号与next数组之间的关系": ["assets/images/figure-word-4-14.png"],
+    "图4.15 双向插入方法": ["assets/images/figure-word-4-15.png"],
 }
 
-POST_PARAGRAPH_FIGURES = {
-    150: {"paths": ["assets/images/figure-word-gravity.png"], "caption": ""},
-    # In Word this reaction image is floated beside the paragraph following
-    # Figure 4.8; its anchor happens to live in the caption paragraph.
-    347: {"paths": ["assets/images/figure-c59ca50e0e76.png"], "caption": ""},
+PARAGRAPH_PREFIX_FIGURE_PATHS = {
+    "在支付宝蚂蚁庄园的运动会中": ["assets/images/figure-word-treasure-grade.png"],
 }
 
-# Text that is part of a cropped Word drawing layer and would otherwise appear
-# twice in HTML (once as body text and once inside the complete figure).
-SUPPRESSED_PARAGRAPH_INDICES = {327}
+POST_PARAGRAPH_PREFIX_FIGURES = {
+    "重力系统是游戏中最重要的部分之一": {"paths": ["assets/images/figure-word-gravity.png"], "caption": ""},
+    # In Word this reaction image floats beside the paragraph following the
+    # de-associated train diagram.
+    "就像九转大肠一样": {"paths": ["assets/images/figure-c59ca50e0e76.png"], "caption": ""},
+}
+
+# Text already included in a complete PDF crop and therefore suppressed from
+# body output to avoid duplication.
+SUPPRESSED_PARAGRAPH_TEXTS = {r"D:\Apps\assets\hello.JPG"}
 
 
 @dataclass
@@ -99,6 +146,7 @@ class StudyZone:
     title_zh: str
     title_en: str
     start_prefix: str = ""
+    start_after_image_path: str = ""
 
 
 @dataclass
@@ -126,6 +174,9 @@ class Section:
     image_count: int = 0
     read_minutes: int = 0
     zones: list[StudyZone] = field(default_factory=list)
+    heading_marker: str = ""
+    preamble_paragraphs: int = 0
+    content_offset: int = 0
 
 
 SECTIONS = [
@@ -133,66 +184,70 @@ SECTIONS = [
         "preface", "preface.html", "前言", "Preface", "写在学习之前", "Before You Begin",
         "两句关于这本书的承诺：会讲得更细，也会更难。",
         "Two promises about this guide: it will go into more detail, and it will ask more of you.",
-        12, 17, "热身", "Warm-up", "无习题", "No exercises", skip_indices={12},
+        12, 17, "热身", "Warm-up", "无习题", "No exercises",
+        heading_marker="前言 / Preface", content_offset=2,
     ),
     Section(
         "part-1", "part-1.html", "第一部分", "Part I", "纯粹", "Purity",
         "抛开花哨外壳，从控制台与程序本身开始，建立一条平滑、可坚持的学习曲线。",
         "Leave the decorative shell aside. Begin with the console and build a steady, sustainable learning curve.",
-        22, 28, "热身", "Warm-up", "无习题", "No exercises", skip_indices={22, 23, 24},
+        22, 28, "热身", "Warm-up", "无习题", "No exercises",
+        heading_marker="第一部分", preamble_paragraphs=1, content_offset=3,
     ),
     Section(
         "chapter-1", "chapter-1.html", "第一章", "Chapter 1", "编程其实就是输入和输出",
         "Programming Is Input and Output",
         "为“编程”祛魅：安装开发环境，认识 C# 项目结构、代码块、命名空间、类、函数与 .NET。",
         "Demystify programming by setting up the tools and meeting the basic structure of a C# program: blocks, namespaces, classes, functions, and .NET.",
-        30, 72, "初识", "Getting started", "约 10 分钟", "About 10 min", skip_indices={30, 32, 33},
+        30, 72, "初识", "Getting started", "约 10 分钟", "About 10 min",
         zones=[
             StudyZone("foundation", "绿色", "Green", "基础学习区", "Foundation Zone"),
             StudyZone("core", "蓝色", "Blue", "核心学习区", "Core Zone", "这些看似复杂的代码实际上分为三个层级"),
         ],
+        heading_marker="第一章", preamble_paragraphs=2, content_offset=3,
     ),
     Section(
         "chapter-2", "chapter-2.html", "第二章", "Chapter 2", "用变量和运算描绘世间万物",
         "Describe the World with Variables and Operations",
         "从数据类型与变量出发，进入输入、转换、运算符、布尔逻辑和小型控制台程序。",
         "Move from data types and variables to input, conversion, operators, Boolean logic, and small console programs.",
-        74, 166, "入门", "Beginner", "约 45–60 分钟", "About 45–60 min", skip_indices={74, 76, 77},
+        74, 166, "入门", "Beginner", "约 45–60 分钟", "About 45–60 min",
         zones=[
             StudyZone("foundation", "绿色", "Green", "基础学习区", "Foundation Zone"),
             StudyZone("core", "蓝色", "Blue", "核心学习区", "Core Zone", "变量除了可以直接用固定值创建外"),
-            StudyZone("extension", "红色", "Red", "扩展学习区", "Extension Zone", "在数据类型表中，最难理解的可能是布尔类型"),
         ],
+        heading_marker="第二章", preamble_paragraphs=2, content_offset=3,
     ),
     Section(
         "chapter-3", "chapter-3.html", "第三章", "Chapter 3", "流程控制是程序设计的心脏",
         "Flow Control Is the Heart of Programming",
-        "通过 if、switch、while 与 for 控制程序路径，并用一组渐进练习完成从语句到小系统的跨越。",
-        "Control a program's path with if, switch, while, and for, then bridge from individual statements to a small system through progressive exercises.",
-        168, 258, "入门", "Beginner", "约 90–120 分钟", "About 90–120 min", skip_indices={168, 170, 171},
+        "通过 if、switch、while 与 for 控制程序路径，再进入单调性、边界收缩与二分搜索。",
+        "Control a program's path with if, switch, while, and for, then move into monotonicity, boundary contraction, and binary search.",
+        168, 258, "入门", "Beginner", "约 90–120 分钟", "About 90–120 min",
         zones=[
             StudyZone("foundation", "绿色", "Green", "基础学习区", "Foundation Zone"),
             StudyZone("core", "蓝色", "Blue", "核心学习区", "Core Zone", "作为一个售票系统而言"),
-            StudyZone("extension", "红色", "Red", "扩展学习区", "Extension Zone", "那么while表达式由于有了上位替代"),
         ],
+        heading_marker="第三章", preamble_paragraphs=2, content_offset=3,
     ),
     Section(
         "project-1", "project-1.html", "项目实战一", "Project I", "项目实战一", "Practical Project I",
         "源稿中的项目章节尚待合并。本页保留原始占位信息，方便后续补稿。",
         "This project chapter is still awaiting its source content. The original placeholder is preserved for a future update.",
-        261, 269, "综合练习", "Guided project", "待内容合并", "Awaiting content", status="draft", skip_indices={261, 263},
+        261, 269, "综合练习", "Guided project", "待内容合并", "Awaiting content", status="draft",
+        heading_marker="项目实战一", preamble_paragraphs=2, content_offset=1,
     ),
     Section(
         "chapter-4", "chapter-4.html", "第四章", "Chapter 4", "线性表和搜索算法：从一到无穷大",
         "Linear Lists and Search Algorithms: From One to Infinity",
-        "从数组、列表、字符串处理走向链表与搜索思维。源稿在链表插入过程处暂止。",
-        "Move from arrays, lists, and string processing toward linked lists and search-oriented thinking. The source currently stops during linked-list insertion.",
-        270, 9999, "基础", "Foundational", "源稿尚未含章末习题", "No end-of-chapter exercises yet", status="draft", skip_indices={270, 272, 273},
+        "从数组、列表、字符串处理走向单向链表、双向链表与搜索思维。",
+        "Move from arrays, lists, and string processing toward singly linked lists, doubly linked lists, and search-oriented thinking.",
+        270, 9999, "基础", "Foundational", "源稿尚未含章末习题", "No end-of-chapter exercises yet", status="draft",
         zones=[
             StudyZone("foundation", "绿色", "Green", "基础学习区", "Foundation Zone"),
             StudyZone("core", "蓝色", "Blue", "核心学习区", "Core Zone", "数组最大的缺点就是长度是固定的"),
-            StudyZone("extension", "红色", "Red", "扩展学习区", "Extension Zone", "上面我们所认识的结构都有一个特点"),
         ],
+        heading_marker="第四章", preamble_paragraphs=2, content_offset=3,
     ),
 ]
 
@@ -211,6 +266,26 @@ def section_for_index(index: int) -> Section | None:
         if section.start <= index <= section.end:
             return section
     return None
+
+
+def locate_section_ranges(doc: DocumentType) -> None:
+    """Locate chapter ranges from stable headings instead of fragile indices."""
+    texts = [paragraph_text(paragraph).strip() for paragraph in doc.paragraphs]
+    boundaries: list[int] = []
+    for section in SECTIONS:
+        matches = [index for index, text in enumerate(texts) if text == section.heading_marker]
+        if len(matches) != 1:
+            raise RuntimeError(
+                f"Expected one heading {section.heading_marker!r}, found {len(matches)}. "
+                "Update the section marker before rebuilding."
+            )
+        heading_index = matches[0]
+        boundary = max(0, heading_index - section.preamble_paragraphs)
+        section.start = heading_index + section.content_offset
+        section.skip_indices.clear()
+        boundaries.append(boundary)
+    for position, section in enumerate(SECTIONS):
+        section.end = boundaries[position + 1] - 1 if position + 1 < len(boundaries) else len(texts) - 1
 
 
 def paragraph_text(paragraph: Paragraph) -> str:
@@ -264,7 +339,7 @@ CSHARP_TOKEN_RE = re.compile(
 )
 
 
-def highlight_csharp(code: str) -> str:
+def highlight_csharp_plain(code: str) -> str:
     parts: list[str] = []
     cursor = 0
     for match in CSHARP_TOKEN_RE.finditer(code):
@@ -284,6 +359,28 @@ def highlight_csharp(code: str) -> str:
         parts.append(f'<span class="{css}">{html.escape(value)}</span>' if css else html.escape(value))
         cursor = match.end()
     parts.append(html.escape(code[cursor:]))
+    return "".join(parts)
+
+
+def highlight_csharp(code: str) -> str:
+    """Highlight C# while preserving Word-underlined fill-in blanks."""
+    parts: list[str] = []
+    cursor = 0
+    blank_pattern = re.compile(
+        re.escape(CODE_BLANK_OPEN) + r"(.*?)" + re.escape(CODE_BLANK_CLOSE),
+        flags=re.DOTALL,
+    )
+    for match in blank_pattern.finditer(code):
+        parts.append(highlight_csharp_plain(code[cursor:match.start()]))
+        source = match.group(1)
+        marker = CODE_BLANK_RE.search(source)
+        blank_number = re.search(r"\d+", marker.group(0)).group(0) if marker else ""
+        parts.append(
+            f'<span class="code-blank" data-blank="{blank_number}" '
+            f'aria-label="填空 {blank_number}">{html.escape(source)}</span>'
+        )
+        cursor = match.end()
+    parts.append(highlight_csharp_plain(code[cursor:]))
     return "".join(parts)
 
 
@@ -346,11 +443,48 @@ def is_code_table(table: Table) -> bool:
     return numeric_column and any(signal in right for signal in code_signals)
 
 
+def code_cell_text(cell: _Cell) -> tuple[str, int]:
+    """Preserve Word underline formatting around code exercise blanks."""
+    lines: list[str] = []
+    blank_count = 0
+    for paragraph in cell.paragraphs:
+        parts: list[str] = []
+        group = ""
+        group_underlined: bool | None = None
+
+        def flush_group() -> None:
+            nonlocal group, blank_count
+            if not group:
+                return
+            if group_underlined and CODE_BLANK_RE.search(group):
+                parts.append(f"{CODE_BLANK_OPEN}{group}{CODE_BLANK_CLOSE}")
+                blank_count += len(CODE_BLANK_RE.findall(group))
+            else:
+                parts.append(group)
+            group = ""
+
+        runs = paragraph.runs
+        if not runs:
+            lines.append(paragraph.text)
+            continue
+        for run in runs:
+            underlined = bool(run.underline)
+            if group_underlined is None:
+                group_underlined = underlined
+            elif underlined != group_underlined:
+                flush_group()
+                group_underlined = underlined
+            group += run.text
+        flush_group()
+        lines.append("".join(parts))
+    return "\n".join(lines).strip(), blank_count
+
+
 def table_to_block(table: Table) -> dict:
     rows = [[cell.text.strip() for cell in row.cells] for row in table.rows]
     if is_code_table(table):
-        code = rows[0][1].replace("\r", "").strip("\n")
-        return {"kind": "code", "code": code}
+        code, blank_count = code_cell_text(table.cell(0, 1))
+        return {"kind": "code", "code": code.replace("\r", ""), "blank_count": blank_count}
     return {"kind": "table", "rows": rows}
 
 
@@ -433,8 +567,29 @@ def image_paths(paragraph: Paragraph, images_dir: Path) -> list[str]:
     return paths
 
 
+def prepare_line_art_assets() -> None:
+    """Turn white paper in monochrome diagrams into an adaptive alpha mask."""
+    for relative in sorted(LINE_ART_IMAGE_PATHS):
+        path = OUT / relative
+        if not path.exists() or path.suffix.lower() != ".png":
+            raise RuntimeError(f"Missing registered line-art asset: {relative}")
+        with Image.open(path) as source:
+            image = source.convert("RGBA")
+            converted: list[tuple[int, int, int, int]] = []
+            pixels = image.get_flattened_data() if hasattr(image, "get_flattened_data") else image.getdata()
+            for red, green, blue, alpha in pixels:
+                luminance = round(0.299 * red + 0.587 * green + 0.114 * blue)
+                ink_alpha = max(0, 255 - luminance)
+                if ink_alpha < 10:
+                    ink_alpha = 0
+                converted.append((0, 0, 0, min(alpha, ink_alpha)))
+            image.putdata(converted)
+            image.save(path, optimize=True)
+
+
 def parse_document() -> None:
     doc = Document(SOURCE)
+    locate_section_ranges(doc)
     assets = OUT / "assets"
     images = assets / "images"
     images.mkdir(parents=True, exist_ok=True)
@@ -453,19 +608,28 @@ def parse_document() -> None:
                 active_section = section
             if active_section is None or section is None or paragraph_index in active_section.skip_indices:
                 continue
-            if paragraph_index in SUPPRESSED_PARAGRAPH_INDICES:
-                continue
             text = paragraph_text(item)
+            if text.strip() in SUPPRESSED_PARAGRAPH_TEXTS:
+                continue
             paths = image_paths(item, images)
-            if paragraph_index in FIGURE_PATH_OVERRIDES:
-                paths = FIGURE_PATH_OVERRIDES[paragraph_index]
-            if text in CAPTION_FIGURE_PATHS:
-                paths = CAPTION_FIGURE_PATHS[text]
+            next_index, next_text = next_nonempty.get(paragraph_index, (-1, ""))
+            # A following caption may identify an anchored bitmap fragment,
+            # but a prose-only paragraph must not pull a later drawing-layer
+            # figure forward across intervening tables or shapes.
+            mapped_paths = CAPTION_FIGURE_PATHS.get(text) or (
+                CAPTION_FIGURE_PATHS.get(next_text) if paths else None
+            )
+            if mapped_paths:
+                paths = mapped_paths
+            else:
+                for prefix, prefix_paths in PARAGRAPH_PREFIX_FIGURE_PATHS.items():
+                    if text.startswith(prefix):
+                        paths = prefix_paths
+                        break
             formulas = [path.split(":", 1)[1] for path in paths if path.startswith("formula:")]
             image_group = [path for path in paths if not path.startswith("formula:")]
             is_caption = bool(re.match(r"^图\s*\d", text))
             is_code_caption = bool(re.match(r"^清单\s*\d", text))
-            next_index, next_text = next_nonempty.get(paragraph_index, (-1, ""))
             next_is_caption = bool(re.match(r"^图\s*\d", next_text))
             caption = text if is_caption else (next_text if next_is_caption else "")
 
@@ -508,10 +672,11 @@ def parse_document() -> None:
                     active_section.blocks.append({"kind": "image", "paths": additions, "caption": caption})
                 active_section.image_count += len(additions)
 
-            injected = POST_PARAGRAPH_FIGURES.get(paragraph_index)
-            if injected:
-                active_section.blocks.append({"kind": "image", **injected})
-                active_section.image_count += len(injected["paths"])
+            for prefix, injected in POST_PARAGRAPH_PREFIX_FIGURES.items():
+                if text.startswith(prefix):
+                    active_section.blocks.append({"kind": "image", **injected})
+                    active_section.image_count += len(injected["paths"])
+                    break
 
             if text and not is_caption:
                 active_section.text_chars += len(re.sub(r"\s+", "", text))
@@ -524,8 +689,37 @@ def parse_document() -> None:
                 active_section.data_tables += 1
 
     for section in SECTIONS:
-        raw = section.text_chars / 430 + section.code_blocks * 1.35 + section.data_tables * 0.8 + section.image_count * 0.25
-        section.read_minutes = max(1, int(math.ceil(raw / 2.5) * 2.5))
+        section.zones = [zone for zone in section.zones if zone.kind != "extension"]
+        notice_path = next(
+            (
+                path
+                for block in section.blocks
+                if block.get("kind") == "image"
+                for path in block.get("paths", [])
+                if path in EXTENSION_NOTICE_IMAGE_PATHS
+            ),
+            "",
+        )
+        if notice_path:
+            section.zones.append(
+                StudyZone(
+                    "extension", "红色", "Red", "扩展学习区", "Extension Zone",
+                    start_after_image_path=notice_path,
+                )
+            )
+
+        prose_minutes = section.text_chars / PROSE_CHARS_PER_MINUTE
+        raw = (
+            prose_minutes * THINKING_TIME_MULTIPLIER
+            + section.code_blocks * CODE_BLOCK_MINUTES
+            + section.data_tables * TABLE_MINUTES
+            + section.image_count * IMAGE_MINUTES
+        )
+        section.read_minutes = max(
+            READ_TIME_STEP_MINUTES,
+            int(math.ceil(raw / READ_TIME_STEP_MINUTES) * READ_TIME_STEP_MINUTES),
+        )
+    prepare_line_art_assets()
 
 
 def render_table(rows: list[list[str]]) -> str:
@@ -563,7 +757,7 @@ def zone_start_map(section: Section) -> dict[int, StudyZone]:
     for position, zone in enumerate(section.zones):
         if position == 0 and not zone.start_prefix:
             block_index = 0
-        else:
+        elif zone.start_prefix:
             block_index = next(
                 (
                     index
@@ -577,6 +771,24 @@ def zone_start_map(section: Section) -> dict[int, StudyZone]:
                 raise RuntimeError(
                     f"Study-zone anchor not found in {section.slug}: {zone.start_prefix}"
                 )
+        elif zone.start_after_image_path:
+            notice_index = next(
+                (
+                    index
+                    for index, block in enumerate(section.blocks[search_from:], search_from)
+                    if block.get("kind") == "image"
+                    and zone.start_after_image_path in block.get("paths", [])
+                ),
+                -1,
+            )
+            block_index = notice_index + 1 if notice_index >= 0 else -1
+            if block_index < 0 or block_index >= len(section.blocks):
+                raise RuntimeError(
+                    f"Extension-zone notice not found in {section.slug}: "
+                    f"{zone.start_after_image_path}"
+                )
+        else:
+            raise RuntimeError(f"Study-zone anchor is empty in {section.slug}: {zone.kind}")
         starts[block_index] = zone
         search_from = block_index + 1
     return starts
@@ -681,10 +893,17 @@ def render_blocks(section: Section) -> str:
             paths = block.get("paths", [])
             images = []
             for index, path in enumerate(paths, 1):
-                alt = raw_caption or "正文插图"
+                alt = raw_caption or (
+                    "高难度提示：接下来的内容非常困难"
+                    if path in EXTENSION_NOTICE_IMAGE_PATHS
+                    else "正文插图"
+                )
                 if len(paths) > 1:
                     alt = f"{alt}（{index}/{len(paths)}）"
-                images.append(f'<img src="{path}" alt="{html.escape(alt)}" loading="lazy">')
+                image_class = ' class="line-art-figure"' if path in LINE_ART_IMAGE_PATHS else ""
+                images.append(
+                    f'<img{image_class} src="{path}" alt="{html.escape(alt)}" loading="lazy">'
+                )
             figcaption = (
                 f'<figcaption><span class="lang-zh">{html.escape(raw_caption)}</span>'
                 f'<span class="lang-en">{html.escape(translated_caption)}</span></figcaption>'
@@ -809,7 +1028,7 @@ def render_section_page(section: Section, position: int) -> str:
       <div><dt data-i18n="difficulty">难度</dt><dd><span class="lang-zh">{section.difficulty_zh}</span><span class="lang-en">{section.difficulty_en}</span></dd></div>
       <div><dt data-i18n="readingTime">阅读时间</dt><dd><span class="lang-zh">约 {section.read_minutes} 分钟</span><span class="lang-en">About {section.read_minutes} min</span></dd></div>
       <div><dt data-i18n="exerciseTime">习题时间</dt><dd><span class="lang-zh">{section.exercise_time_zh}</span><span class="lang-en">{section.exercise_time_en}</span></dd></div>
-      <div><dt data-i18n="illustrations">插图</dt><dd>{section.image_count}</dd></div>
+      <div><dt data-i18n="characters">字数</dt><dd><span class="lang-zh">{section.text_chars:,} 字</span><span class="lang-en">{section.text_chars:,} chars</span></dd></div>
     </dl>
     {status}
   </header>
@@ -832,7 +1051,7 @@ def render_section_page(section: Section, position: int) -> str:
 
 def render_index() -> str:
     total_minutes = sum(section.read_minutes for section in SECTIONS if section.status == "published")
-    total_figures = sum(section.image_count for section in SECTIONS)
+    total_characters = sum(section.text_chars for section in SECTIONS)
     cards = []
     for section in SECTIONS:
         draft = '<span class="card-status"><span class="lang-zh">编写中</span><span class="lang-en">Draft</span></span>' if section.status == "draft" else ""
@@ -855,23 +1074,23 @@ def render_index() -> str:
 </section>
 <section class="contents-section">
   <div class="contents-head"><div><p>CONTENTS</p><h2 data-i18n="contents">章节目录</h2></div>
-    <div class="book-stats"><span>4 <small data-i18n="chapters">章</small></span><span>{total_minutes} <small data-i18n="minutes">分钟正文</small></span><span>{total_figures} <small data-i18n="illustrations">幅插图</small></span></div>
+    <div class="book-stats"><span>4 <small data-i18n="chapters">章</small></span><span>{total_minutes} <small data-i18n="minutes">分钟正文</small></span><span>{total_characters:,} <small data-i18n="characterUnit">字</small></span></div>
   </div>
   <section class="study-method" aria-labelledby="study-method-title">
     <div class="study-method-copy">
       <p>LEARNING MAP</p>
       <h3 id="study-method-title"><span class="lang-zh">三区学习法</span><span class="lang-en">Three-Zone Learning</span></h3>
-      <div><span class="lang-zh">章节正文按认知深度划分；有的章节包含两个区，有的包含三个区。练习题始终独立成块，不计入任何学习区。</span><span class="lang-en">Chapter content is divided by depth. A chapter may contain two or three zones, while exercises always remain a separate section.</span></div>
+      <div><span class="lang-zh">每章默认包含绿色基础区和蓝色核心区；只有原稿出现写着“接下来的内容非常困难”的提示图片时，后续内容才进入红色扩展区。练习题始终独立成块，不计入任何学习区。</span><span class="lang-en">Every chapter starts with the green Foundation Zone and blue Core Zone. A red Extension Zone appears only after the warning image stating that the following material is very difficult. Exercises always remain separate.</span></div>
     </div>
     <div class="study-method-zones">
       <div class="method-zone method-zone-foundation"><div><span class="lang-zh">绿色｜基础学习区</span><span class="lang-en">Green｜Foundation Zone</span></div><p><span class="lang-zh">最基础的概念和内容</span><span class="lang-en">Essential concepts and first steps</span></p></div>
       <div class="method-zone method-zone-core"><div><span class="lang-zh">蓝色｜核心学习区</span><span class="lang-en">Blue｜Core Zone</span></div><p><span class="lang-zh">本章必须掌握的核心内容</span><span class="lang-en">The chapter's essential working knowledge</span></p></div>
-      <div class="method-zone method-zone-extension"><div><span class="lang-zh">红色｜扩展学习区</span><span class="lang-en">Red｜Extension Zone</span></div><p><span class="lang-zh">高难度内容和思维训练</span><span class="lang-en">Advanced ideas and deeper reasoning</span></p></div>
+      <div class="method-zone method-zone-extension"><div><span class="lang-zh">红色｜扩展学习区</span><span class="lang-en">Red｜Extension Zone</span></div><p><span class="lang-zh">仅在高难度提示图片之后出现</span><span class="lang-en">Used only after the difficulty warning image</span></p></div>
     </div>
   </section>
   <label class="chapter-search"><span class="sr-only">搜索章节</span><input type="search" id="chapter-search" placeholder="搜索章节 / Search chapters"></label>
   <div class="chapter-grid">{''.join(cards)}</div>
-  <p class="source-note"><span class="lang-zh">时间为零基础读者的参考值，按中文正文约 430 字/分钟，并计入代码清单、表格与插图的停留时间。项目实战一与第四章在源稿中尚未完成。</span><span class="lang-en">Times are estimates for a first-time reader and include pauses for code, tables, and figures. Project I and Chapter 4 are incomplete in the source manuscript.</span></p>
+  <p class="source-note"><span class="lang-zh">时间为零基础读者的参考值：中文正文按约 260 字/分钟计算，并额外预留 20% 的理解和思考时间；代码清单、表格与插图另计停留时间。项目实战一与第四章在源稿中尚未完成。</span><span class="lang-en">Times assume a first-time reader at roughly 260 Chinese characters per minute, add 20% for comprehension and reflection, and include separate pauses for code, tables, and figures. Project I and Chapter 4 are incomplete in the source manuscript.</span></p>
 </section>'''
     return page_shell(
         title="目录",
@@ -1004,6 +1223,7 @@ button, input { font: inherit; }
 .list-continuation { margin: -.45em 0 1em 1.95em !important; color: var(--muted); }
 .book-figure { margin: 32px auto; text-align: center; }
 .book-figure img { display: block; max-width: 100%; max-height: 760px; width: auto; height: auto; margin: auto; object-fit: contain; background: white; }
+.book-figure img.line-art-figure { background: transparent; }
 .book-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .math-inline { display: inline-flex; align-items: baseline; max-width: 100%; margin: 0 .22em; vertical-align: -.25em; white-space: nowrap; }
 .math-inline math { font-family: "Times New Roman", Times, serif; font-size: 1.13em; }
@@ -1024,6 +1244,7 @@ button, input { font: inherit; }
 .tok-number { color: #cba6d8; }
 .tok-comment { color: #8d8b85; font-style: italic; }
 .tok-function { color: #dfc878; }
+.code-blank { display: inline-block; min-width: 4.5em; padding: 0 .35em .08em; border-bottom: 1.5px solid currentColor; color: #f0d58a; line-height: 1.25; text-align: center; vertical-align: baseline; }
 .table-wrap { overflow-x: auto; margin: 28px 0; }
 table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,.35); font-size: 14px; line-height: 1.55; }
 th, td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: middle; }
@@ -1052,6 +1273,7 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
 [data-theme="ink"] .sidebar { background: #191917; }
 [data-theme="ink"] th { background: #302f2b; }
 [data-theme="ink"] .book-figure img { background: #f8f7f3; }
+[data-theme="ink"] .book-figure img.line-art-figure { background: transparent; filter: invert(1); opacity: .92; }
 @media (max-width: 900px) {
   :root { --sidebar: 0px; }
   .reading-progress { left: 0; top: 54px; }
@@ -1111,8 +1333,8 @@ th { background: #e7e0d5; font-family: var(--sans); font-weight: 600; }
 JS = r'''(() => {
   const root = document.documentElement;
   const dict = {
-    zh: { skip: '跳到正文', theme: '夜间阅读', start: '开始阅读', contents: '章节目录', chapters: '章', minutes: '分钟正文', media: '项媒体', difficulty: '难度', readingTime: '阅读时间', exerciseTime: '习题时间', illustrations: '插图', copy: '复制', copied: '已复制', previous: '上一篇', next: '下一篇', markComplete: '标记本章已读', completed: '本章已读' },
-    en: { skip: 'Skip to content', theme: 'Night reading', start: 'Start reading', contents: 'Contents', chapters: 'chapters', minutes: 'min reading', media: 'media items', difficulty: 'Level', readingTime: 'Reading', exerciseTime: 'Exercises', illustrations: 'Figures', copy: 'Copy', copied: 'Copied', previous: 'Previous', next: 'Next', markComplete: 'Mark as read', completed: 'Completed' }
+    zh: { skip: '跳到正文', theme: '夜间阅读', start: '开始阅读', contents: '章节目录', chapters: '章', minutes: '分钟正文', media: '项媒体', difficulty: '难度', readingTime: '阅读时间', exerciseTime: '习题时间', characters: '字数', characterUnit: '字', copy: '复制', copied: '已复制', previous: '上一篇', next: '下一篇', markComplete: '标记本章已读', completed: '本章已读' },
+    en: { skip: 'Skip to content', theme: 'Night reading', start: 'Start reading', contents: 'Contents', chapters: 'chapters', minutes: 'min reading', media: 'media items', difficulty: 'Level', readingTime: 'Reading', exerciseTime: 'Exercises', characters: 'Characters', characterUnit: 'characters', copy: 'Copy', copied: 'Copied', previous: 'Previous', next: 'Next', markComplete: 'Mark as read', completed: 'Completed' }
   };
   const applyLanguage = (lang) => {
     root.dataset.lang = lang; root.lang = lang === 'zh' ? 'zh-CN' : 'en'; localStorage.setItem('ebook-lang', lang);
@@ -1165,7 +1387,7 @@ README = '''# 文科生如何学好编程
 
 - 以 C# 与 .NET 为学习载体，从零开始建立程序设计的基本概念
 - 章节按知识路径展开，兼顾概念讲解、代码清单、图示、例题与章末练习
-- 使用“三区学习法”区分基础、核心与扩展内容；各区仅以简洁标签提示，练习题保持独立
+- 使用“三区学习法”区分基础与核心内容；仅当原稿出现高难度提示图片时加入扩展区，练习题保持独立
 - 每章标注学习难度、预计阅读时间和预计习题完成时间
 - 多页面纸书风阅读界面，适配桌面端、移动端、夜间模式与打印
 - 中英双语导航、章节标题、正文、表格与图注；代码和插图保持原稿内容
@@ -1176,9 +1398,9 @@ README = '''# 文科生如何学好编程
 
 ## 内容状态
 
-本书目前发布 4 章。`项目实战一` 正在合并，第四章写至链表插入过程，后续内容将随写作进度持续更新。
+本书目前发布 4 章。`项目实战一` 正在合并；第四章已更新至双向链表，并开始进入特殊线性表的搜索问题。后续内容将随写作进度持续更新。
 
-阅读时间按零基础读者估算：中文正文约 430 字/分钟，并为代码清单、表格和插图追加阅读时间。习题时间根据题目数量与综合程度给出区间，仅供参考。
+阅读时间按零基础读者估算：中文正文按约 260 字/分钟计算，并额外预留 20% 的理解和思考时间；代码清单、表格和插图另行追加停留时间。习题时间根据题目数量与综合程度给出区间，仅供参考。
 
 ## 本地预览
 
@@ -1318,11 +1540,12 @@ def write_outputs() -> None:
                 "position": section_position,
                 "caption": block.get("caption", ""),
                 "captioned": bool(block.get("caption")),
+                "blank_count": block.get("blank_count", 0),
                 "first_line": code_lines[0] if code_lines else "",
             })
     (OUT / "tools" / "listing-audit.json").write_text(json.dumps({
         "source": SOURCE.name,
-        "policy": "Code tables and their following 清单 captions are emitted as one indivisible figure.",
+        "policy": "Code tables and their following 清单 captions are emitted as one indivisible figure; Word-underlined fill-in blanks remain visibly underlined.",
         "listings": listing_entries,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     source_hash = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
@@ -1356,7 +1579,7 @@ def main() -> None:
             f"Missing {len(MISSING_TRANSLATIONS)} English translations. "
             f"Run tools/translate_with_deepseek.py first. Examples: {examples}"
         )
-    print(json.dumps({s.slug: {"minutes": s.read_minutes, "images": s.image_count, "code": s.code_blocks, "tables": s.data_tables} for s in SECTIONS}, ensure_ascii=False))
+    print(json.dumps({s.slug: {"minutes": s.read_minutes, "characters": s.text_chars, "images": s.image_count, "code": s.code_blocks, "tables": s.data_tables} for s in SECTIONS}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

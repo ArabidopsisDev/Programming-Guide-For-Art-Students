@@ -1,8 +1,8 @@
 {
   "source": "文科生如何学好编程.docx",
-  "source_sha256": "fe7b6856f0d8f443924e275752eea12cf3c593496eaec09e7be991586cc582f5",
-  "builder_sha256": "88c42a17b56f407e7fca7f1f7098b01182326c30b4a3eb78fa387004c0771cbd",
-  "last_successful_update": "2026-07-17T02:36:16+00:00",
+  "source_sha256": "70d1c0a08d81d6cab5bec1b67a1bb152cd4298cc30502d4db70ab28bee924446",
+  "builder_sha256": "dbd70a0ab4f6722e0ff590b4a9137de11bc1aff83e0b99ad73d4708dc230480f",
+  "last_successful_update": "2026-07-18T06:32:22+00:00",
   "formula_mappings": [
     "280c1a9c7f98",
     "54530ed22898",

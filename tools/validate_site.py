@@ -4,6 +4,7 @@ import html
 import json
 import re
 import sys
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -50,6 +51,7 @@ def main() -> None:
     syntax_token_count = 0
     answer_strip_count = 0
     code_listing_count = 0
+    code_blank_count = 0
     captioned_listing_count = 0
     uncaptioned_listing_count = 0
     forbidden_formula_assets = {
@@ -65,6 +67,7 @@ def main() -> None:
         parser.feed(source)
         math_count += source.count("<math ")
         syntax_token_count += source.count('class="tok-')
+        code_blank_count += source.count('class="code-blank"')
         answer_strip_count += source.count('class="answer-strip"')
         listings = re.findall(r'<figure class="code-listing"[^>]*>.*?</figure>', source, flags=re.DOTALL)
         code_listing_count += len(listings)
@@ -87,6 +90,17 @@ def main() -> None:
             errors.append(f"{page.name}: a visual composition is split into multiple HTML images")
         if re.search(r'<p class="caption"><span class="lang-zh">图\s*\d', source):
             errors.append(f"{page.name}: figure caption is duplicated as a body paragraph")
+        figure_captions = [
+            html.unescape(re.sub(r"<[^>]+>", "", caption)).strip()
+            for caption in re.findall(
+                r'<figcaption><span class="lang-zh">(图\s*\d.*?)</span>',
+                source,
+                flags=re.DOTALL,
+            )
+        ]
+        duplicate_captions = [caption for caption, count in Counter(figure_captions).items() if count > 1]
+        if duplicate_captions:
+            errors.append(f"{page.name}: duplicate figure captions {duplicate_captions}")
         if not parser.has_title:
             errors.append(f"{page.name}: missing title")
         if "<html lang=" not in source:
@@ -112,17 +126,26 @@ def main() -> None:
     if answer_strip_count == 0:
         errors.append("No structured fill-in answer strips found")
 
-    expected_zones = {
-        "chapter-1.html": ["foundation", "core"],
-        "chapter-2.html": ["foundation", "core", "extension"],
-        "chapter-3.html": ["foundation", "core", "extension"],
-        "chapter-4.html": ["foundation", "core", "extension"],
+    extension_notice_assets = {
+        "assets/images/figure-ee867d04e364.png",
     }
-    for chapter_name, expected in expected_zones.items():
+    for chapter_name in ("chapter-1.html", "chapter-2.html", "chapter-3.html", "chapter-4.html"):
         source = (root / chapter_name).read_text(encoding="utf-8")
+        expected = ["foundation", "core"]
+        notice_positions = [
+            source.index(f'src="{asset}"')
+            for asset in extension_notice_assets
+            if f'src="{asset}"' in source
+        ]
+        if notice_positions:
+            expected.append("extension")
         actual = re.findall(r'data-study-zone="([a-z]+)"', source)
         if actual != expected:
             errors.append(f"{chapter_name}: expected study zones {expected}, found {actual}")
+        if notice_positions:
+            extension_position = source.find('data-study-zone="extension"')
+            if extension_position < max(notice_positions):
+                errors.append(f"{chapter_name}: extension zone must begin after the difficulty notice image")
     index_source = (root / "index.html").read_text(encoding="utf-8")
     for zone in ("foundation", "core", "extension"):
         if f"method-zone-{zone}" not in index_source:
@@ -135,6 +158,7 @@ def main() -> None:
         entries = listing_audit.get("listings", [])
         expected_captioned = sum(bool(entry.get("captioned")) for entry in entries)
         expected_uncaptioned = len(entries) - expected_captioned
+        expected_blanks = sum(int(entry.get("blank_count", 0)) for entry in entries)
         if code_listing_count != len(entries):
             errors.append(f"Expected {len(entries)} bound code listings, found {code_listing_count}")
         if captioned_listing_count != expected_captioned or uncaptioned_listing_count != expected_uncaptioned:
@@ -143,6 +167,8 @@ def main() -> None:
                 f"({captioned_listing_count}/{uncaptioned_listing_count} vs "
                 f"{expected_captioned}/{expected_uncaptioned})"
             )
+        if code_blank_count != expected_blanks:
+            errors.append(f"Expected {expected_blanks} underlined code blanks, found {code_blank_count}")
         for entry in entries:
             caption = entry.get("caption", "")
             if not caption:

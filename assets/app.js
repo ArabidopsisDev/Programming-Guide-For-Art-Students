@@ -1,8 +1,8 @@
 (() => {
   const root = document.documentElement;
   const dict = {
-    zh: { skip: '跳到正文', theme: '夜间阅读', start: '开始阅读', contents: '章节目录', chapters: '章', minutes: '分钟正文', media: '项媒体', difficulty: '难度', readingTime: '阅读时间', exerciseTime: '习题时间', illustrations: '插图', copy: '复制', copied: '已复制', previous: '上一篇', next: '下一篇', markComplete: '标记本章已读', completed: '本章已读' },
-    en: { skip: 'Skip to content', theme: 'Night reading', start: 'Start reading', contents: 'Contents', chapters: 'chapters', minutes: 'min reading', media: 'media items', difficulty: 'Level', readingTime: 'Reading', exerciseTime: 'Exercises', illustrations: 'Figures', copy: 'Copy', copied: 'Copied', previous: 'Previous', next: 'Next', markComplete: 'Mark as read', completed: 'Completed' }
+    zh: { skip: '跳到正文', theme: '夜间阅读', start: '开始阅读', contents: '章节目录', chapters: '章', minutes: '分钟正文', media: '项媒体', difficulty: '难度', readingTime: '阅读时间', exerciseTime: '习题时间', characters: '字数', characterUnit: '字', copy: '复制', copied: '已复制', previous: '上一篇', next: '下一篇', markComplete: '标记本章已读', completed: '本章已读' },
+    en: { skip: 'Skip to content', theme: 'Night reading', start: 'Start reading', contents: 'Contents', chapters: 'chapters', minutes: 'min reading', media: 'media items', difficulty: 'Level', readingTime: 'Reading', exerciseTime: 'Exercises', characters: 'Characters', characterUnit: 'characters', copy: 'Copy', copied: 'Copied', previous: 'Previous', next: 'Next', markComplete: 'Mark as read', completed: 'Completed' }
   };
   const applyLanguage = (lang) => {
     root.dataset.lang = lang; root.lang = lang === 'zh' ? 'zh-CN' : 'en'; localStorage.setItem('ebook-lang', lang);

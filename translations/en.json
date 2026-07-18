@@ -1,9 +1,9 @@
 {
   "meta": {
     "model": "deepseek-v4-flash",
-    "updated_at_utc": "2026-07-14T21:48:44+00:00",
-    "source_sha256": "fe7b6856f0d8f443924e275752eea12cf3c593496eaec09e7be991586cc582f5",
-    "source_strings": 342
+    "updated_at_utc": "2026-07-18T06:06:30+00:00",
+    "source_sha256": "70d1c0a08d81d6cab5bec1b67a1bb152cd4298cc30502d4db70ab28bee924446",
+    "source_strings": 396
   },
   "translations": {
     "2e7dfd744b345e436999": {
@@ -1373,6 +1373,246 @@
     "d0daebba5a7d22540685": {
       "source": "【2】复制",
       "en": "【2】Copy"
+    },
+    "041f8399283a1fe6e4d1": {
+      "source": "别忘了深呼吸。",
+      "en": "Don't forget to take a deep breath."
+    },
+    "4d55416d819310e31e75": {
+      "source": "在前面的学习中，我们已经认识到了如何通过循环重复的执行多个语句，因此循环就能够用于通过不断尝试来解决问题，例如我们来看这样一个问题。",
+      "en": "In previous lessons, we learned how to repeatedly execute multiple statements using loops. Therefore, loops can be used to solve problems through trial and error. For example, let's consider the following problem."
+    },
+    "a99612395124d8951d57": {
+      "source": "伐木工人光头强需要砍M米长的木材。对Mirko来说这是很简单的工作，因为他有一个漂亮的新伐木机，可以如野火一般砍伐森林。不过，Mirko 只被允许砍伐一排树。",
+      "en": "Lumberjack Bald Qiang needs to cut M meters of wood. For Mirko, this is a simple task because he has a nice new logging machine that can cut through the forest like wildfire. However, Mirko is only allowed to cut a row of trees."
+    },
+    "b493357881890f537f01": {
+      "source": "光头强的伐木机工作流程如下：光头强设置一个高度参数H（米），伐木机升起一个巨大的锯片到高度H，并锯掉所有树比H高的部分（当然，树木不高于H米的部分保持不变）。光头强就得到树木被锯下的部分。例如，如果一排树的高度分别为20,15,10和17，光头强把锯片升到15米的高度，切割后树木剩下的高度将是15,15,10和15，光头强将从第1棵树得到5米，从第4棵树得到2米，共得到7米木材。",
+      "en": "The workflow of Bald Qiang's logging machine is as follows: Bald Qiang sets a height parameter H (in meters), the machine raises a huge saw blade to height H, and saws off all parts of the trees higher than H (of course, the parts of trees not higher than H remain unchanged). Bald Qiang then obtains the sawed-off parts. For example, if the heights of a row of trees are 20, 15, 10, and 17, and Bald Qiang raises the saw blade to 15 meters, the remaining heights after cutting will be 15, 15, 10, and 15. Bald Qiang will get 5 meters from the first tree and 2 meters from the fourth tree, totaling 7 meters of wood."
+    },
+    "3935f1a29fbcfc765c6d": {
+      "source": "光头强非常关注生态保护，所以他不会砍掉过多的木材。这也是他尽可能高地设定伐木机锯片的原因。请帮助光头找到伐木机锯片的最大的整数高度 H，使得他能得到的木材至少为M米。换句话说，如果再升高1米，他将得不到M米木材。",
+      "en": "Bald Qiang is very concerned about ecological protection, so he will not cut too much wood. This is also why he sets the saw blade as high as possible. Please help Bald Qiang find the maximum integer height H for the saw blade such that he can obtain at least M meters of wood. In other words, if he raises it by another meter, he will not get M meters of wood."
+    },
+    "3bdf9375fc962bf549cd": {
+      "source": "树的数量共有5棵，它们的高度分别在变量a1，a2…a5中存储，保证每棵树的高度均不会超过100米。",
+      "en": "There are 5 trees in total, and their heights are stored in variables a1, a2, ..., a5 respectively. It is guaranteed that the height of each tree does not exceed 100 meters."
+    },
+    "c3fa91fba666337c02f5": {
+      "source": "很显然的，我们没有什么很好的方法一次就解出来H到底是多少，但是很爽的一点是我们已经学习了循环，所以我们可以一个个的试。首先直接把锯片升到最高，尽可能砍更少的木材，直到砍下来的总木材符合要求为止，通过这样的操作我们就可以尽可能的减少砍下来的木材。中国有句古话，叫“不撞南墙不回头”，很符合我们现在正在做的事情。",
+      "en": "Obviously, there is no good way to solve for H directly in one go, but the good thing is that we have learned loops, so we can try one by one. First, raise the saw blade to the highest possible to cut as little wood as possible, until the total wood cut meets the requirement. Through this operation, we can minimize the wood cut. There is an old Chinese saying: 'Not hitting the southern wall, not turning back,' which fits what we are doing now."
+    },
+    "d50c3828a572cb879b2b": {
+      "source": "那么我们将锯片升起H米，一共可以获得多少木材呢？对于一个大问题，我们可以先将其分解为小问题，一共获得的木材数就是在所有树上获得的木材长度之和，因此问题就转换为了我们可以在每棵树上获得多少的木材，这样就容易的多了。我们取第一棵树，简单的画个图看一下情况：",
+      "en": "So, if we raise the saw blade by H meters, how much wood can we obtain in total? For a big problem, we can first break it down into smaller problems. The total amount of wood obtained is the sum of the wood lengths obtained from all trees. Therefore, the problem is transformed into how much wood we can get from each tree, which is much easier. Let's take the first tree and draw a simple diagram to see the situation:"
+    },
+    "65165f725e4fa1bdeccb": {
+      "source": "图3.2 对于一棵树的木材量获得情况",
+      "en": "Figure 3.2 Wood obtained from a single tree"
+    },
+    "b0eef9d2ec59333c24a5": {
+      "source": "因此在每棵树上的我们可以获得的木材量是树的高度减去锯片的高度，因为共有5棵树，因此我们对着五棵树的木材量求和即可，如果获得的木材量大于M米，则终止循环，此时的H就是离地最高的高度了。",
+      "en": "Therefore, the amount of wood we can obtain from each tree is the tree's height minus the saw blade's height. Since there are 5 trees, we sum the wood amounts from these five trees. If the obtained wood is greater than or equal to M meters, we terminate the loop, and the current H is the highest height from the ground."
+    },
+    "0f1c79a9bf0fcf7c41ec": {
+      "source": "清单3.19 通过循环求解高度",
+      "en": "Listing 3.19 Solving for height using loops"
+    },
+    "1c9f3a727d37cd735a57": {
+      "source": "现在我们已经可以使用循环来作为尝试手段，来解决现实生活中的问题了。但是就这样暴力循环貌似有点蠢。这个问题存在一个比较特殊的性质，不知道你有没有感觉到，就是锯子越高、锯的越少；锯子越低，锯的越多，在整个过程中，锯子的高度与锯出来木头的数量是单调（Monotonous）的。我们再回顾一下我们用循环的目的是什么，就是为了通过遍历确定H的取值。锯子的高度与锯出来木头的数量是单调的，我们就可以投机取巧，尽可能少的遍历几个值。那么如何再能在线性问题上投机取巧呢？",
+      "en": "Now we can use loops as a trial method to solve real-life problems. But brute-force looping like this seems a bit stupid. This problem has a special property, which you might have noticed: the higher the saw blade, the less wood is cut; the lower the saw blade, the more wood is cut. Throughout the process, the height of the saw blade and the amount of wood cut are monotonous. Let's review why we use loops: to determine the value of H by traversal. Since the relationship between saw blade height and wood cut is monotonic, we can take shortcuts and traverse as few values as possible. So how can we take shortcuts on linear problems?"
+    },
+    "fbf46ed7bacee23a022b": {
+      "source": "我们现在思考现实生活中常见的一种线性问题，就是翻书，越往后翻，页码越大；越往前翻，页码越小。我们要讲书翻到150页，一般不会从第一页慢慢翻到150页，而是先使劲往后一翻翻到后面去，然后再往前翻，就这样来回翻个几次就找到目标页码了，而如果从头一页一页翻则需要150次。类似地，在这个砍树问题中，由于单调性的存在，我们也可以使用这种方法求解H。我们假设在某组数据下H的取值为93，来看两种搜索方式。",
+      "en": "Now let's think about a common linear problem in real life: flipping through a book. The further you flip forward, the larger the page number; the further you flip backward, the smaller the page number. If we want to turn to page 150, we usually don't start from page 1 and flip slowly to page 150. Instead, we first flip a large chunk to the back, then flip back, and after a few flips back and forth, we find the target page. If we flipped page by page from the beginning, it would take 150 times. Similarly, in this tree-cutting problem, due to monotonicity, we can also use this method to solve for H. Suppose H is 93 for a certain set of data. Let's look at two search methods."
+    },
+    "264186388f577bf61cbf": {
+      "source": "第一种搜索方式，从0开始不断搜索，需要94次，如下图所示，直至左边界贴到93，最终才能找到这个值。",
+      "en": "The first search method: start searching from 0, which requires 94 times, as shown in the figure below, until the left boundary touches 93, and finally find this value."
+    },
+    "753c482b6f6a62abca6d": {
+      "source": "图3.3 进行全量循环进行搜索",
+      "en": "Figure 3.3 Full loop search"
+    },
+    "c2598de2fb00c43f3b3c": {
+      "source": "接下来我们将介绍一种偷懒的方式，为方便记录，记W(H)为锯片高度为H时获得的总木头数量。取mid为当前边界的中点，每次将左边界或右边界收缩至中点，之后再多缩1，直到找到93。",
+      "en": "Next, we will introduce a lazy method. For convenience, let W(H) denote the total amount of wood obtained when the saw blade height is H. Take mid as the midpoint of the current boundaries, and each time shrink either the left or right boundary to the midpoint, then shrink by one more, until we find 93."
+    },
+    "4e0e132b2f363e4520d8": {
+      "source": "图3.4 进行收缩边界进行搜索",
+      "en": "Figure 3.4 Shrinking boundaries for search"
+    },
+    "4572fdcb34fb860716c0": {
+      "source": "这里有一个重要的逻辑陷阱，这个陷阱是笔者选择这个问题的重要原因。理论上来说，左边界要收缩，那不应该是当前的值小于待求量，所以收缩左边界，只取中点至右边界的部分吗？事实上，对于这个问题而言，锯片越低，砍出的木头越多，而非越少，所以左边界要收缩，应该是当前的值大于待求量，应该提高锯子的高度锯更少的木头。",
+      "en": "There is an important logical trap here, which is why the author chose this problem. Theoretically, if the left boundary needs to shrink, shouldn't it be because the current value is less than the target, so we shrink the left boundary and only keep the part from the midpoint to the right boundary? In fact, for this problem, the lower the saw blade, the more wood is cut, not less. So when the left boundary needs to shrink, it should be because the current value is greater than the target; we should raise the saw blade to cut less wood."
+    },
+    "9d9e4973f920da39d010": {
+      "source": "此时的左右边界均收缩至93，最后一次计算W(93) > M，计算结束，整个过程中我们仅仅进行了7次搜索就找到了这个边界93，这种一次将边界收缩一半的方式称为二分法（Dichotomy）。但是为什么不将左右边界收缩至mid，而是收缩至mid后再移动一个单位呢，是为了提高效率吗？实则不然，如果仅仅收缩至mid，可能会出现死循环的情况。我们可以看上面左边界为92，右边界为93的情况：此时的mid值为92，因此如果只更新至mid，则左边界无法继续收缩，而对于右边界而言，由于W(92) > M，自然无法继续收缩，因此这个循环会一直进行下去并卡死在这个状态。",
+      "en": "At this point, both left and right boundaries shrink to 93. The last calculation of W(93) > M ends the calculation. Throughout the process, we only performed 7 searches to find the boundary 93. This method of shrinking the boundary by half each time is called the dichotomy method. But why shrink the boundaries to mid and then move one more unit? Is it to improve efficiency? Actually, no. If we only shrink to mid, an infinite loop may occur. Consider the situation where the left boundary is 92 and the right boundary is 93: the mid value is 92. If we only update to mid, the left boundary cannot shrink further. For the right boundary, since W(92) > M, it naturally cannot shrink further. Therefore, the loop will continue indefinitely and get stuck in this state."
+    },
+    "10aead630641b6064214": {
+      "source": "那么，为什么我们偏偏是多收缩1，而不是2或者更多？还记得我们要计算的点是那个吗？对了，就是中点mid，以左边界向右收缩为例，我们通过计算中点的数据说明的是：中点及其左边的数据都不能满足要求，那么很自然地边界就可以跨过中点，恰好到达中点 + 1的位置。",
+      "en": "So, why do we shrink by exactly one more, not two or more? Remember what point we are calculating? That's right, the midpoint mid. Taking the left boundary shrinking to the right as an example, by calculating the data at the midpoint, we show that the midpoint and all points to its left do not meet the requirement. So naturally, the boundary can cross the midpoint and land exactly at mid + 1."
+    },
+    "d1448ab7b0f3a43d8d75": {
+      "source": "现在我们通过代码实现再过一遍整个二分过程，首先我们使用两个变量left和right来存储左边界和右边界，当左边界和右边界重合，则说明已经找到了边界点，退出循环。想一想，while语句和for语句哪个更适合这个场景？",
+      "en": "Now let's go through the entire dichotomy process again with code. First, we use two variables left and right to store the left and right boundaries. When the left and right boundaries coincide, it means we have found the boundary point and exit the loop. Think about it: which is more suitable for this scenario, a while statement or a for statement?"
+    },
+    "ac6378d9f9dccd2ec48c": {
+      "source": "清单3.20 二分的循环体",
+      "en": "Listing 3.20 Dichotomy loop body"
+    },
+    "03d7d04871184c4f8a5a": {
+      "source": "对于这个问题而言，之后我们的所有代码都会在这个while语句里面去写，我们就不再展示这个外层循环了。接下来，在   【1】   条件下，左边界收缩；在   【2】   条件下，右边界收缩，其中mid = (left + right) / 2。",
+      "en": "For this problem, all subsequent code will be written inside this while statement, so we will not show the outer loop again. Next, under condition 【1】, the left boundary shrinks; under condition 【2】, the right boundary shrinks, where mid = (left + right) / 2."
+    },
+    "0470a6a1e8904846d6f5": {
+      "source": "因此，我们首先计算mid的值，之后求解在锯片高度为mid的情况下，砍下的总木材量与待求量M的关系，如果大于M，说明锯的太多了，应该试试少锯一点，抬高锯子；否则如果小于M，说明锯的太少了，应该试试多锯一点，压低锯子。",
+      "en": "Therefore, we first calculate the value of mid, then determine the relationship between the total wood cut at saw blade height mid and the target M. If it is greater than M, it means too much wood has been cut; we should try cutting less by raising the saw blade. Otherwise, if it is less than M, it means too little wood has been cut; we should try cutting more by lowering the saw blade."
+    },
+    "8336c6a348f6b97da362": {
+      "source": "清单3.21 二分的循环体",
+      "en": "Listing 3.21 Dichotomy loop body"
+    },
+    "a87bc1a0591a438a7485": {
+      "source": "在循环完毕之后，我们直接输出一个右指针right，就得到了答案。通过这样的方式，我们就有效的减少了搜索次数，能够以高效的方式进行搜索。但是最后我们还需要再次进行强调，只有当确定关系是单调的时，才能应用二分法，例如我们需要找函数的最大值时，就不可以使用二分法，考虑一个开口向上的二次函数，这个函数是先减再增的，因此就无法使用二分法求解。",
+      "en": "After the loop ends, we directly output the right pointer right to get the answer. In this way, we effectively reduce the number of searches and can search efficiently. However, we must emphasize again that the dichotomy method can only be applied when the relationship is monotonic. For example, when we need to find the maximum value of a function, we cannot use the dichotomy method. Consider a quadratic function opening upward; this function first decreases and then increases, so the dichotomy method cannot be used to solve it."
+    },
+    "f92559b7b208e46ecde2": {
+      "source": "思考：这个问题可以用二分法解决吗？为什么？",
+      "en": "Think: Can this problem be solved using the dichotomy method? Why?"
+    },
+    "9dff25b5ed956d99ed60": {
+      "source": "某机务段的调度系统需要维护一列正在编组的CR400AF动车组列车，开始时，列车中只有编号为1的车厢。接下来，调度系统会收到m条操作：输入为1 x y：将新车厢y接到车厢x的正后方；输入为2 x y：将新车厢y接到车厢x的正前方；输入为3 x：将车厢 x从列车中摘除。所有操作完成后，请输出从车头到车尾的车厢编号。输入第一行一个整数m，表示操作数量。接下来m行，每行表示一条操作，格式如题目描述所示。",
+      "en": "A dispatch system at a locomotive depot needs to maintain a CR400AF EMU train being marshaled. Initially, the train has only carriage number 1. Then, the dispatch system receives m operations: input 1 x y: attach new carriage y directly behind carriage x; input 2 x y: attach new carriage y directly in front of carriage x; input 3 x: remove carriage x from the train. After all operations are completed, output the carriage numbers from the front to the rear of the train. The first line of input is an integer m, representing the number of operations. The next m lines each represent an operation, with the format as described in the problem."
+    },
+    "ab6033d6c028bb1cde7b": {
+      "source": "图4.8 将车厢插入的具体过程",
+      "en": "Figure 4.8 Detailed process of inserting a carriage"
+    },
+    "5383b4aa5129c622362e": {
+      "source": "图4.9 解关联后的结构",
+      "en": "Figure 4.9 Structure after disassociation"
+    },
+    "11e5301f210f63530db2": {
+      "source": "图4.10 用链表将车厢插入的具体过程",
+      "en": "Figure 4.10 Detailed process of inserting a carriage using a linked list"
+    },
+    "682af4b58f79fb9d1148": {
+      "source": "图4.11 插入过程与数组的相应关系",
+      "en": "Figure 4.11 Corresponding relationship between insertion process and array"
+    },
+    "2942763cf8137e87c9a0": {
+      "source": "看到上面我们在干什么了吗？首先，我们通过 next[y] = next[x] 把原来的车厢接到了新车厢后面，之后通过 next[x] = y 将原有车厢的后面接到新车厢上，到现在我们就完成了新车厢的插入，并且完全不需要移动其它元素。",
+      "en": "See what we did above? First, we connected the original carriage to the new carriage via next[y] = next[x], then connected the original carriage's rear to the new carriage via next[x] = y. Now we have completed the insertion of the new carriage without moving any other elements."
+    },
+    "ea73aa1a3f19722cf4dc": {
+      "source": "这时候你可能会有一个疑问，我们在此处为什么只是构建了一个next数组，似乎只是处理了车厢之间的关系，但是为什么没有一个数组记录车厢本身的信息？我们在前面的代码中总是有一个数组记录车厢的位次号，但是现在为什么只需要一个记录位置关系的数组？这是因为根据位置顺序完全可以由next数组给出，如果列车有一些其它的信息，例如车厢名称，那么就需要一个新数组顺序进行记录了。现在我们把上面已经实现的功能写出来，请完成下面的代码填空。",
+      "en": "At this point, you might have a question: why did we only construct a next array, which seems to only handle the relationships between carriages, but why is there no array to record the information of the carriages themselves? In previous code, we always had an array to record the sequence numbers of carriages, but now why do we only need an array to record positional relationships? This is because the positional order can be entirely given by the next array. If the train has other information, such as carriage names, then a new array would be needed to record them sequentially. Now let's write out the functionality we have implemented above. Please complete the code fill-in-the-blanks below."
+    },
+    "f0cfc2141b139b36a0ab": {
+      "source": "清单4.13 从车厢的后面插入车厢的过程1",
+      "en": "Listing 4.13 Process of inserting a carriage from behind (Part 1)"
+    },
+    "0f3012c2ff308d005c72": {
+      "source": "相信大家对于后面两个空已经不陌生了，如果还是没能填上，建议再看一遍前面的内容。那么第一空的m + 2是怎么来的呢？这个数据其实是一个上限，由三个部分拼起来，共进行m次操作，最多插入m节车厢；刚开始有1节车厢；车厢的编号从1开始，而顺序表的索引从0开始，所以还需要再开1的空间。",
+      "en": "I believe everyone is no longer unfamiliar with the last two blanks. If you still can't fill them, I suggest reviewing the previous content again. So how did the m + 2 in the first blank come about? This number is actually an upper bound, composed of three parts: a total of m operations, inserting at most m carriages; initially there is 1 carriage; carriage numbers start from 1, while sequential list indices start from 0, so an additional space is needed."
+    },
+    "3b1b221933a5ecb2bb30": {
+      "source": "在第19行有一个比较特殊的语法 var (x, y) = (param[1], param[2])，这种通过小括号包裹起来的一系列变量称作元组（Tuple），元素一一对应。我们在这里相当于把x赋值为param[1]，把y赋值为param[2]，当然这么做只是为了方便，依次赋值是完全可以的。",
+      "en": "On line 19, there is a special syntax var (x, y) = (param[1], param[2]). This series of variables enclosed in parentheses is called a tuple, with elements corresponding one-to-one. Here, we are essentially assigning x to param[1] and y to param[2]. Of course, this is just for convenience; assigning them sequentially is perfectly fine."
+    },
+    "012261264ba43753296e": {
+      "source": "接下来，我们要输出车厢的顺序了，也就是通过next数组构建出车厢的完整顺序。所以说我们只需要使用一个foreach循环依次输出next数组的元素就好了。等等…这输出的是什么，我们会看一下next数组的定义，next数组的第i项表示第i列列车后面的车厢，所以输出内容的是每一节车厢的后一节车厢，而不是所有车厢的顺序。那么为什么每一节车厢的后一节车厢不是车厢的顺序呢？因为有中间车厢的插入，这会对原有顺序造成破坏。我们将会通过插入前后的情况进行对比来进一步探讨这个问题，假设列车现在有4节顺序插入的车厢：",
+      "en": "Next, we need to output the order of carriages, i.e., construct the complete order of carriages using the next array. So we just need to use a foreach loop to output the elements of the next array sequentially. Wait... what does this output? Let's look at the definition of the next array: the i-th element of the next array indicates the carriage behind the i-th carriage. So the output is the next carriage of each carriage, not the order of all carriages. Why is the next carriage of each carriage not the order of carriages? Because the insertion of intermediate carriages disrupts the original order. We will further explore this issue by comparing the situation before and after insertion. Suppose the train now has 4 sequentially inserted carriages:"
+    },
+    "c3839c5330e1d149d195": {
+      "source": "图4.12 顺序车厢的车厢号与next数组之间的关系",
+      "en": "Figure 4.12 Relationship between carriage numbers and next array for sequential carriages"
+    },
+    "29819cf01bb88819f1ac": {
+      "source": "在这个示例中，next数组的顺序与车厢的顺序是一一对应的，只需要输出从1到next数组的第n – 1项就可以获得车厢的排列顺序。但是如果存在插入呢？例如我们现在把5号车厢插入到3和4之间。",
+      "en": "In this example, the order of the next array corresponds one-to-one with the order of carriages. We only need to output from 1 to the (n-1)-th element of the next array to get the arrangement order of carriages. But what if there is an insertion? For example, now we insert carriage 5 between 3 and 4."
+    },
+    "fceb3514a5f634e0bf19": {
+      "source": "图4.13 非顺序车厢的车厢号与next数组之间的关系",
+      "en": "Figure 4.13 Relationship between carriage numbers and next array for non-sequential carriages"
+    },
+    "c89becee7d5ac999a659": {
+      "source": "由于中间插入了一个车厢，破坏了原有的性质，所以现在next数组与车厢号已经不存在这种对应关系了，那么应该如何从第一个车厢开始找到车厢的顺序呢？我们已经提到过，如果一个过程看着过于复杂，我们可以取相邻的两个状态来看。那么在这里，我们就可以将问题分解为更简单的问题：取相邻的两个状态，如何通过当前的车厢找到下一个车厢？",
+      "en": "Since a carriage has been inserted in the middle, the original property is broken. So now there is no such correspondence between the next array and carriage numbers. How should we find the order of carriages starting from the first carriage? We have already mentioned that if a process seems too complex, we can look at two adjacent states. Here, we can decompose the problem into a simpler one: take two adjacent states, how do we find the next carriage from the current carriage?"
+    },
+    "a82388536ff35fe4467c": {
+      "source": "答案是很明确的，对于第i个车厢而言，它的下一个车厢就是next[i]，那么第i个车厢的下一个的下一个车厢呢？我们已经知道了第i个车厢的下一个车厢就是next[i]，那么next[i]的下一个车厢就应该是next[next[i]]。到这里问题就迎刃而解了，我们只需要不断的从next数组中拿到下一个车厢，然后将这个新车厢再次作为next数组的索引，通过不断迭代就能够构建出最终车厢的顺序。其过程如图4.14所示。",
+      "en": "The answer is clear: for the i-th carriage, its next carriage is next[i]. Then what about the carriage after the next one? We already know that the next carriage of the i-th carriage is next[i], so the carriage after next[i] should be next[next[i]]. At this point, the problem is solved. We just need to continuously get the next carriage from the next array, and then use this new carriage as the index of the next array again. By iterating repeatedly, we can construct the final order of carriages. The process is shown in Figure 4.14."
+    },
+    "d7290cb998d9acaef056": {
+      "source": "图4.14 非顺序车厢的车厢号与next数组之间的关系",
+      "en": "Figure 4.14 Relationship between carriage numbers and the next array for non-sequential carriages"
+    },
+    "f41d6a94d7d60454a161": {
+      "source": "那么既然顺序就是上面的框图里的数，为什么不直接遍历这个数组呢？因为这个数组是不存在的，我们全程都仅仅使用了next数组，上面的本身就是我们通过next数组构建的车厢顺序。",
+      "en": "Since the order is exactly the numbers in the diagram above, why not just traverse that array directly? Because that array does not exist; we only used the next array throughout. The diagram itself is the carriage order we constructed from the next array."
+    },
+    "0bc7d0e0310c047d75d8": {
+      "source": "清单4.14 构建车厢顺序",
+      "en": "Listing 4.14 Constructing the carriage order"
+    },
+    "5483ba6c86dcf29684ca": {
+      "source": "在实现功能1之前，我们再来回顾一下我们为什么要大费周章的写一个链表，这是因为链表可以在任意位置直接插入元素，而无需移动大量的元素。现在我们希望实现一个新功能，就是在一个车厢的前面插入新车厢，这个问题看起来很复杂，但实际上很容易转化为我们已知的问题。在某节车厢的前面插入一节新车厢，等同于在这节车厢的前面一节车厢的后面插入一节新车厢。这个问题的关键就在于我们需要得到这节车厢的前面一节车厢是什么。但是由于我们只能通过next数组知道一节车厢的后面是什么，而不知道它的前面是什么，因此我们需要类似获取车厢顺序一样，在next数组上进行迭代，直到找到对应车厢，同时使用一个变量记录当前遍历车厢的前一节车厢prev，在最坏的情况下，需要遍历整列车才能找到我们需要的车厢。",
+      "en": "Before implementing function 1, let's review why we went to the trouble of writing a linked list. The reason is that a linked list allows inserting elements at any position without moving a large number of elements. Now we want to implement a new function: inserting a new carriage in front of an existing carriage. This problem seems complicated, but it can actually be easily transformed into a problem we already know. Inserting a new carriage in front of a certain carriage is equivalent to inserting a new carriage after the carriage that precedes it. The key to this problem is that we need to know which carriage is in front of the given carriage. However, since we can only know what is behind a carriage through the next array, and not what is in front, we need to iterate over the next array, similar to obtaining the carriage order, until we find the target carriage. At the same time, we use a variable to record the previous carriage prev of the current traversal. In the worst case, we need to traverse the entire train to find the required carriage."
+    },
+    "3d9150b2bcf0f894e865": {
+      "source": "清单4.15 在某车厢的前面插入车厢",
+      "en": "Listing 4.15 Inserting a carriage in front of a given carriage"
+    },
+    "e703759c3c19efddf4cc": {
+      "source": "这个问题终于得到的解决，但是你还记得我们使用链表的目的是什么吗？没错，就是为了解决这些反复的查找和移动元素。那么每次插入都需要进行一次遍历，反而有些违背了这个规则。那么应该如何解决这个问题呢？既然我们可以使用一个next数组记录每节车厢的后一节车厢，那么一定也可以使用一个数组记录每节车厢的前一节车厢，因此我们考虑一个数组prev[]，该数组的第i项代表第i节车厢的前一节车厢，显然现在我们通过两个数组就能实现在前面和后面插入的功能。",
+      "en": "This problem is finally solved, but do you remember what our purpose was in using a linked list? That's right, it was to avoid repeated searching and moving of elements. However, each insertion now requires a traversal, which somewhat violates this principle. So how should we solve this problem? Since we can use a next array to record the next carriage of each carriage, we can certainly also use an array to record the previous carriage of each carriage. Therefore, we consider an array prev[], where the i-th element represents the previous carriage of the i-th carriage. Obviously, with these two arrays, we can now implement insertion both in front and behind."
+    },
+    "acf52bf1c26d673fd6e3": {
+      "source": "但是这里还有一个关键问题，现在如果我们使用prev数组在某节车厢的前面一节插入一节车厢，那么不但需要再prev数组里操作，还需要在next数组里操作，这两个数组信息都需要同步更新。也就是说，我们引入了prev数组，并不是为了替代next数组的作用，而是为了通过一次查询就找到具体的插入位置。因此，在某节车厢的前面插入一节车厢就不单单需要操作prev数组了，还需要操作next数组更新后面的插入信息。",
+      "en": "But there is still a key issue: if we now use the prev array to insert a carriage in front of a given carriage, we need to operate not only on the prev array but also on the next array. Both arrays need to be updated synchronously. That is, we introduced the prev array not to replace the next array, but to find the exact insertion position with a single query. Therefore, inserting a carriage in front of a given carriage requires operating not only on the prev array but also on the next array to update the subsequent insertion information."
+    },
+    "104a9958d8f2adf580d6": {
+      "source": "由于next数组记录的是第i节车厢前面的车厢，对于“在某节车厢的后面插入一节车厢”的问题，如果只有next数组，那么就需要从头遍历一遍，但是我们现在有了prev数组，我们需要的就是借助这个prev数组来省去查找的过程。",
+      "en": "Since the next array records the carriage in front of the i-th carriage, for the problem of \"inserting a carriage after a given carriage,\" if we only have the next array, we would need to traverse from the beginning. But now we have the prev array, and we need to use it to eliminate the search process."
+    },
+    "9cb6d52a7daf2ee31c66": {
+      "source": "现在我们以一个在前面插入车厢的实例来看一下这个过程是如何进行的，在图4.15中，我们将5号车厢插入到3号车厢的前面，来看一下在这个过程中应该如何同步next和prev数组。这里我们为方便起见，使用实线箭头代表next数组关系。虚线箭头代表prev数组关系。",
+      "en": "Now let's look at an example of inserting a carriage in front to see how this process works. In Figure 4.15, we insert carriage 5 in front of carriage 3, and see how to synchronize the next and prev arrays during this process. For convenience, we use solid arrows to represent the next array relationship and dashed arrows to represent the prev array relationship."
+    },
+    "ae0a347198a886ce8dca": {
+      "source": "图4.15 双向插入方法",
+      "en": "Figure 4.15 Bidirectional insertion method"
+    },
+    "c063898fef6ca26575be": {
+      "source": "借助于另一个数组的帮助，我们现在可以方便的完成插入了，这种结构被称为双向链表。当然我们还需要考虑更新顺序问题，由于这一部分难度不大，我们已经讲完了核心内容，具体实现就留作习题。当然链表这种东西要手写还是太复杂了，有没有什么办法避免手动操作数组呢？当然有的，C# 已经提供了内置的链表结构LinkedList<T>，该类型天然就是一个双向链表，实现了前插后插操作。使用这个链表，我们只需要解决一个问题，就是保存车厢编号与车厢节点的对应关系，因为链表是不支持直接索引的，所以我们需要使用一个数组来实现通过车厢编号索引车厢节点的功能，然后就可以直接完成操作了。",
+      "en": "With the help of another array, we can now easily perform insertions. This structure is called a doubly linked list. Of course, we also need to consider the order of updates. Since this part is not too difficult and we have already covered the core content, the specific implementation is left as an exercise. Of course, writing a linked list manually is still too complicated. Is there any way to avoid manually manipulating arrays? Yes, there is. C# already provides a built-in linked list structure LinkedList<T>, which is naturally a doubly linked list and implements front and back insertion operations. Using this linked list, we only need to solve one problem: saving the correspondence between carriage numbers and carriage nodes. Since linked lists do not support direct indexing, we need to use an array to implement the function of indexing carriage nodes by carriage number, and then we can directly complete the operations."
+    },
+    "9254509d950601e71ab1": {
+      "source": "清单4.16 在某车厢的前面插入车厢",
+      "en": "Listing 4.16 Inserting a carriage in front of a given carriage"
+    },
+    "8a17e8a2f7b449d80168": {
+      "source": "链表不支持索引的原因很容易理解：顺序表的中间不可能被插入一个元素，因此所有元素的位置都是固定的，而链表的绝对顺序是不固定的，因此链表无法立即查找到索引对应的元素，必须从头开始迭代，我们在课后题中还将再次见到这一特性。",
+      "en": "The reason why linked lists do not support indexing is easy to understand: elements in a sequential list cannot be inserted in the middle, so all element positions are fixed. However, the absolute order of a linked list is not fixed, so the linked list cannot immediately find the element corresponding to an index; it must iterate from the beginning. We will encounter this feature again in the after-class exercises."
+    },
+    "9acaa8980771c2f60509": {
+      "source": "通过对于链表的手动模拟，相信你已经能够熟练掌握数组的操作了，前面我们铺垫了这么多，现在终于来到了这一章最困难的地方：用两种特殊的线性表来完成复杂的搜索。接下来我们来看另一个有趣的问题：",
+      "en": "Through the manual simulation of linked lists, I believe you have become proficient in array operations. After all the groundwork we have laid, we have finally arrived at the most difficult part of this chapter: using two special linear lists to complete complex searches. Next, let's look at another interesting problem:"
+    },
+    "bb7de117d21f37c9e159": {
+      "source": "有一种奇怪的电梯，大楼的每一层楼都可以停电梯，而且第i层楼上有一个数字Ki，电梯只有四个按钮：开，关，上，下，上下的层数等于当前楼层上的那个数字Ki。当然，如果不能满足要求，相应的按钮就会失灵。例如序列：3,3,1,2,5 代表了Ki的每一个元素（K1 = 3, K2 = 3, …），从 1 楼开始。在1楼，由于K1 = 3，按“上”可以到4楼，按“下”是不起作用的，因为没有−2楼。那么，从A楼到B楼至少要按几次按钮呢？",
+      "en": "There is a strange elevator. The elevator can stop at every floor of the building, and the i-th floor has a number Ki. The elevator has only four buttons: open, close, up, and down. The number of floors to go up or down is equal to the number Ki on the current floor. Of course, if the requirement cannot be met, the corresponding button will be disabled. For example, the sequence: 3, 3, 1, 2, 5 represents each element of Ki (K1 = 3, K2 = 3, …), starting from floor 1. On floor 1, since K1 = 3, pressing \"up\" can go to floor 4, and pressing \"down\" is ineffective because there is no floor -2. So, from floor A to floor B, how many button presses are needed at least?"
+    },
+    "20deb19d3865948aaa7f": {
+      "source": "【1】锯片在mid高度下，砍下的总木量小于需求量M。",
+      "en": "【1】The total amount of wood cut by the saw blade at height mid is less than the required amount M."
+    },
+    "06184b4c122680d386cb": {
+      "source": "【2】锯片在mid高度下，砍下的总木量大于需求量M。",
+      "en": "【2】The total amount of wood cut by the saw blade at height mid is greater than the required amount M."
     }
   }
 }

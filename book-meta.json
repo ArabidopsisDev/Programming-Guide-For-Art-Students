@@ -1,11 +1,11 @@
 {
   "preface": {
     "file": "preface.html",
-    "characters": 59,
+    "characters": 66,
     "code_blocks": 0,
     "tables": 0,
     "images": 0,
-    "read_minutes": 2,
+    "read_minutes": 5,
     "exercise_time_zh": "无习题",
     "status": "published",
     "study_zones": []
@@ -16,7 +16,7 @@
     "code_blocks": 0,
     "tables": 0,
     "images": 0,
-    "read_minutes": 2,
+    "read_minutes": 5,
     "exercise_time_zh": "无习题",
     "status": "published",
     "study_zones": []
@@ -27,7 +27,7 @@
     "code_blocks": 4,
     "tables": 0,
     "images": 2,
-    "read_minutes": 20,
+    "read_minutes": 40,
     "exercise_time_zh": "约 10 分钟",
     "status": "published",
     "study_zones": [
@@ -41,22 +41,21 @@
     "code_blocks": 8,
     "tables": 4,
     "images": 3,
-    "read_minutes": 37,
+    "read_minutes": 70,
     "exercise_time_zh": "约 45–60 分钟",
     "status": "published",
     "study_zones": [
       "foundation",
-      "core",
-      "extension"
+      "core"
     ]
   },
   "chapter-3": {
     "file": "chapter-3.html",
-    "characters": 7124,
-    "code_blocks": 21,
-    "tables": 8,
-    "images": 3,
-    "read_minutes": 52,
+    "characters": 9594,
+    "code_blocks": 24,
+    "tables": 9,
+    "images": 7,
+    "read_minutes": 110,
     "exercise_time_zh": "约 90–120 分钟",
     "status": "published",
     "study_zones": [
@@ -71,18 +70,18 @@
     "code_blocks": 0,
     "tables": 0,
     "images": 0,
-    "read_minutes": 2,
+    "read_minutes": 5,
     "exercise_time_zh": "待内容合并",
     "status": "draft",
     "study_zones": []
   },
   "chapter-4": {
     "file": "chapter-4.html",
-    "characters": 6669,
-    "code_blocks": 13,
-    "tables": 5,
-    "images": 15,
-    "read_minutes": 42,
+    "characters": 9698,
+    "code_blocks": 17,
+    "tables": 7,
+    "images": 19,
+    "read_minutes": 105,
     "exercise_time_zh": "源稿尚未含章末习题",
     "status": "draft",
     "study_zones": [
